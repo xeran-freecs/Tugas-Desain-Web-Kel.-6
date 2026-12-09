@@ -204,7 +204,7 @@ h1, h2, h3, p, figure { margin: 0; }
 .product-card__figure { height: 182px; overflow: hidden; }
 .product-card__figure img { width: 100%; height: 100%; object-fit: cover; }
 .product-card__body {
-  padding: 8px 12px 9px;
+  padding: 8px 16px 14px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -227,6 +227,7 @@ h1, h2, h3, p, figure { margin: 0; }
   display: flex;
   align-items: center;
   padding-top: 12px;
+  padding-right: 6px;
 }
 .product-card__price {
   font-size: 20px;
@@ -239,7 +240,7 @@ h1, h2, h3, p, figure { margin: 0; }
   background: none;
   border: 0;
   padding: 0;
-  margin-right: 12px;
+  margin-right: 6px;
   cursor: pointer;
   display: flex;
 }
@@ -394,14 +395,28 @@ h1, h2, h3, p, figure { margin: 0; }
 /* ----- Galeri ----- */
 .gallery { padding: 32px 29px 20px; }
 .gallery__main { position: relative; height: 327px; border-radius: 10px; overflow: hidden; }
-.gallery__main img { width: 100%; height: 100%; object-fit: cover; }
+.gallery__main > img { width: 100%; height: 100%; object-fit: cover; }
 .gallery__fav {
-  position: absolute; top: 18px; right: 25px;
-  width: 54px; height: 54px; border-radius: 50%;
+  position: absolute; 
+  top: 18px; 
+  right: 30px;
+  width: 54px; 
+  height: 54px; 
+  padding: 0;
+  border: 2px solid var(--color-text); 
+  border-radius: 50%;
   background: rgba(255, 255, 255, 0.6);
   border: 2px solid var(--color-text);
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; padding: 0;
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  cursor: pointer; 
+  padding: 0;
+}
+.gallery__fav img { 
+  width: 25px; 
+  height: 25px;
+  display: block;
 }
 .gallery__thumbs { display: flex; gap: 10px; margin-top: 10px; }
 .gallery__thumbs img { width: 80px; height: 80px; object-fit: cover; border-radius: 10px; }
@@ -603,4 +618,36 @@ h1, h2, h3, p, figure { margin: 0; }
   .catalog { padding: 16px 16px 32px; }
   .product-grid--catalog { grid-template-columns: 1fr; }
   .catalog-search__btn { width: 88px; }
+}
+
+/* =====================================================
+   VARIAN DETAIL PAKAIAN (detail-pakaian.html)
+   ===================================================== */
+.detail-page--pakaian { padding-bottom: 22px; }
+.back-link--small { font-size: 16px; gap: 6px; }
+.back-link--small img { width: 20px; height: 15px; }
+
+.specs__subtitle--size { margin-top: 18px; }
+.size-list { display: flex; gap: 8px; margin-top: 8px; }
+.size-option {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--color-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: #6B6B6B; background: var(--color-white);
+}
+.size-option--active {
+  background: var(--color-secondary);
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+.specs__list--size { margin-top: 11px; }
+.specs__note { font-size: 14px; line-height: 17px; color: #6B6B6B; margin-top: 6px; }
+.specs__subtitle--alert { margin-top: 15px; }
+.specs__alert {
+  background: #FFF09A;
+  border: 1px solid var(--color-secondary);
+  border-radius: 10px;
+  padding: 14px 17px;
+  margin: 5px 4px 0;
+  font-size: 18px; line-height: 24px;
 }

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jelajah Barang | KaMaUNJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style-kama.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="homepage.html" class="brand" aria-label="KaMaUNJ - Beranda">
+      <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ" width="165" height="54">
+    </a>
+
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <ul class="main-nav__list">
+        <li><a href="homepage.html" class="main-nav__link">Beranda</a></li>
+        <li><a href="jelajah.html" class="main-nav__link main-nav__link--active" aria-current="page">Jelajah</a></li>
+        <li><a href="#favorit" class="main-nav__link">Favorit</a></li>
+        <li><a href="#chat" class="main-nav__link">Chat &amp; Tawaran</a></li>
+      </ul>
+    </nav>
+
+    <section class="header-actions" aria-label="Aksi akun">
+      <a href="#notifikasi" class="header-actions__bell" aria-label="Notifikasi">
+        <img src="img/icon/notif.png" alt="Notifikasi" width="20" height="20">
+      </a>
+      <a href="#jual" class="btn btn--accent btn--sell">
+          <img src="img/icon/tambah.png" alt="Jual" width="28" height="28">Jual
+      </a>
+      <a href="#profil" class="btn btn--accent btn--profile">
+        <img src="img/icon/profile.png" alt="Profil Saya" width="28" height="28">Profil Saya
+      </a>
+    </section>
+  </header>
+
+  <main class="catalog">
+
+    <aside class="filter" aria-label="Filter dan titik COD">
+      <section class="filter__panel" aria-labelledby="filter-title">
+        <h1 id="filter-title" class="filter__title">Filter</h1>
+        <h2 class="filter__heading">Kategori</h2>
+        <p class="filter__categories">Fashion • Buku Kuliah • Peralatan Kos • Elektronik</p>
+
+        <form class="filter__form" action="#">
+          <label for="ukuran" class="filter__label">Ukuran</label>
+          <select id="ukuran" class="filter__field">
+            <option>Semua ukuran</option>
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+          </select>
+
+          <label for="harga" class="filter__label">Rentang harga</label>
+          <input type="text" id="harga" class="filter__field" value="Rp 0 - Rp 500.000">
+
+          <button type="submit" class="filter__submit">Terapkan</button>
+        </form>
+      </section>
+
+      <section class="cod-map" aria-labelledby="cod-title">
+        <h2 id="cod-title" class="cod-map__title">Titik COD Kampus</h2>
+        <figure class="cod-map__figure">
+          <img src="img/icon/peta.png" alt="Peta titik COD di kampus UNJ">
+        </figure>
+        <p class="cod-map__caption">Perpustakaan • Gedung Dewi Sartika • Kantin Blok M • Pendopo Gedung Elektro</p>
+      </section>
+    </aside>
+
+    <section class="catalog__content" aria-label="Daftar barang">
+      <form class="catalog-search" role="search" action="#">
+        <label for="cari" class="visually-hidden">Cari barang</label>
+        <input type="search" id="cari" class="catalog-search__input" placeholder="Cari budget kantongmu...">
+        <button type="submit" class="catalog-search__btn">Cari</button>
+      </form>
+
+      <p class="catalog__count">128 barang ditemukan <span class="catalog__sep">|</span> urut: terbaru</p>
+
+      <ul class="product-grid product-grid--catalog">
+        <li>
+          <article class="product-card">
+            <figure class="product-card__figure"><img src="img/product/kabel_roll.jpeg" alt="Kabel roll putih dengan empat lubang colokan"></figure>
+            <section class="product-card__body">
+              <h3 class="product-card__title">Kabel Roll</h3>
+              <p class="product-card__meta">Jimmy • Elektronik • Bisa nego</p>
+              <footer class="product-card__footer">
+                <p class="product-card__price">Rp 30.000</p>
+                <button type="button" class="product-card__fav" aria-label="Tambah Kabel Roll ke favorit">
+                  <img src="img/icon/heart.png" alt="" width="20" height="20"></button>
+                <a href="detail_pembeli_elektronik.html" class="btn btn--tiny">Detail</a>
+              </footer>
+            </section>
+          </article>
+        </li>
+        <li>
+          <article class="product-card">
+            <figure class="product-card__figure"><img src="img/product/buku_tokyo&perayaankesedihan.jpeg" alt="Buku Tokyo dan Perayaan Kesedihan"></figure>
+            <section class="product-card__body">
+              <h3 class="product-card__title">Buku Tokyo dan Perayaan Kesedihan</h3>
+              <p class="product-card__meta">Dea • Buku • Bisa nego</p>
+              <footer class="product-card__footer">
+                <p class="product-card__price">Rp 25.000</p>
+                <button type="button" class="product-card__fav" aria-label="Tambah Buku Tokyo dan Perayaan Kesedihan ke favorit">
+                  <img src="img/icon/heart.png" alt="" width="20" height="20"></button>
+                <a href="#detail-buku-tokyo" class="btn btn--tiny">Detail</a>
+              </footer>
+            </section>
+          </article>
+        </li>
+        <li>
+          <article class="product-card">
+            <figure class="product-card__figure"><img src="img/product/tas_rajut.jpeg" alt="Tas rajut hitam dengan pita putih"></figure>
+            <section class="product-card__body">
+              <h3 class="product-card__title">Tas Rajut</h3>
+              <p class="product-card__meta">Nisa • Fashion • Bisa nego</p>
+              <footer class="product-card__footer">
+                <p class="product-card__price">Rp 65.000</p>
+                <button type="button" class="product-card__fav" aria-label="Tambah Tas Rajut ke favorit">
+                  <img src="img/icon/heart.png" alt="" width="20" height="20"></button>
+                <a href="#detail-tas-rajut" class="btn btn--tiny">Detail</a>
+              </footer>
+            </section>
+          </article>
+        </li>
+        <li>
+          <article class="product-card">
+            <figure class="product-card__figure"><img src="img/product/apar_unj.jpeg" alt="Alat pemadam api ringan (APAR) merah"></figure>
+            <section class="product-card__body">
+              <h3 class="product-card__title">APAR</h3>
+              <p class="product-card__meta">Raya • Keselamatan • Tidak nego</p>
+              <footer class="product-card__footer">
+                <p class="product-card__price">Rp 219.000</p>
+                <button type="button" class="product-card__fav" aria-label="Tambah APAR ke favorit">
+                  <img src="img/icon/heart.png" alt="" width="20" height="20"></button>
+                <a href="#detail-apar" class="btn btn--tiny">Detail</a>
+              </footer>
+            </section>
+          </article>
+        </li>
+        <li>
+          <article class="product-card">
+            <figure class="product-card__figure"><img src="img/product/kipas.png" alt="Kipas genggam portabel berwarna hitam dan tosca"></figure>
+            <section class="product-card__body">
+              <h3 class="product-card__title">Kipas</h3>
+              <p class="product-card__meta">Runa • Elektronik • Tidak nego</p>
+              <footer class="product-card__footer">
+                <p class="product-card__price">Rp 20.000</p>
+                <button type="button" class="product-card__fav" aria-label="Tambah Kipas ke favorit">
+                  <img src="img/icon/heart.png" alt="" width="20" height="20"></button>
+                <a href="#detail-kipas" class="btn btn--tiny">Detail</a>
+              </footer>
+            </section>
+          </article>
+        </li>
+        <li>
+          <article class="product-card">
+            <figure class="product-card__figure"><img src="img/product/parfum.png" alt="Botol parfum Bonavie berisi cairan keemasan"></figure>
+            <section class="product-card__body">
+              <h3 class="product-card__title">Parfum</h3>
+              <p class="product-card__meta">Nafisyah • Fashion • Bisa nego</p>
+              <footer class="product-card__footer">
+                <p class="product-card__price">Rp 50.000</p>
+                <button type="button" class="product-card__fav" aria-label="Tambah Parfum ke favorit">
+                  <img src="img/icon/heart.png" alt="" width="20" height="20"></button>
+                <a href="#detail-parfum" class="btn btn--tiny">Detail</a>
+              </footer>
+            </section>
+          </article>
+        </li>
+        <li>
+          <article class="product-card">
+            <figure class="product-card__figure"><img src="img/product/tas.png" alt="Tas punggung motif merah muda"></figure>
+            <section class="product-card__body">
+              <h3 class="product-card__title">Tas</h3>
+              <p class="product-card__meta">Tomhas • Perlengkapan Kampus • Bisa nego</p>
+              <footer class="product-card__footer">
+                <p class="product-card__price">Rp 305.000</p>
+                <button type="button" class="product-card__fav" aria-label="Tambah Tas ke favorit">
+                  <img src="img/icon/heart.png" alt="" width="20" height="20"></button>
+                <a href="#detail-tas" class="btn btn--tiny">Detail</a>
+              </footer>
+            </section>
+          </article>
+        </li>
+        <li>
+          <article class="product-card">
+            <figure class="product-card__figure"><img src="img/product/mouse.png" alt="Mouse nirkabel putih di atas alas hijau"></figure>
+            <section class="product-card__body">
+              <h3 class="product-card__title">Mouse</h3>
+              <p class="product-card__meta">Kayra • Elektronik • Tidak nego</p>
+              <footer class="product-card__footer">
+                <p class="product-card__price">Rp 78.000</p>
+                <button type="button" class="product-card__fav" aria-label="Tambah Mouse ke favorit">
+                  <img src="img/icon/heart.png" alt="" width="20" height="20"></button>
+                <a href="#detail-mouse" class="btn btn--tiny">Detail</a>
+              </footer>
+            </section>
+          </article>
+        </li>
+        <li>
+          <article class="product-card">
+            <figure class="product-card__figure"><img src="img/product/baju.jpeg" alt="Kemeja motif cokelat dan krem"></figure>
+            <section class="product-card__body">
+              <h3 class="product-card__title">Kemeja</h3>
+              <p class="product-card__meta">Nisa • Fashion • Bisa nego</p>
+              <footer class="product-card__footer">
+                <p class="product-card__price">Rp 40.000</p>
+                <button type="button" class="product-card__fav" aria-label="Tambah Kemeja ke favorit">
+                  <img src="img/icon/heart.png" alt="" width="20" height="20"></button>
+                <a href="detail_pembeli_baju.html" class="btn btn--tiny">Detail</a>
+              </footer>
+            </section>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <section class="site-footer__main">
+      <article class="footer-brand">
+        <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ" width="132" height="60">
+        <p class="footer-brand__text">Jual beli barang preloved antar mahasiswa UNJ.</p>
+        <ul class="footer-social">
+          <li><a href="#instagram" aria-label="Instagram"><img src="img/icon/instagram.png" alt="" width="40" height="40"></a></li>
+          <li><a href="#whatsapp" aria-label="WhatsApp"><img src="img/icon/whatsapp.png" alt="" width="44" height="44"></a></li>
+          <li><a href="#email" aria-label="Email"><img src="img/icon/email.png" alt="" width="44" height="32"></a></li>
+        </ul>
+      </article>
+
+      <nav class="footer-col footer-col--company" aria-labelledby="f-perusahaan">
+        <h2 id="f-perusahaan" class="footer-col__title">Perusahaan</h2>
+        <ul class="footer-col__list">
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#tim">Tim pengembang</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col footer-col--feature" aria-labelledby="f-fitur">
+        <h2 id="f-fitur" class="footer-col__title">Fitur</h2>
+        <ul class="footer-col__list">
+          <li><a href="katalog.html">Jelajah barang</a></li>
+          <li><a href="#chat">Chat dan tawaran</a></li>
+          <li><a href="#cod">Titik COD kampus</a></li>
+          <li><a href="#jual">Jual barang</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="f-bantuan">
+        <h2 id="f-bantuan" class="footer-col__title">Bantuan</h2>
+        <ul class="footer-col__list">
+          <li><a href="#pusat-bantuan">Pusat bantuan</a></li>
+          <li><a href="#cod-aman">Cara COD aman</a></li>
+          <li><a href="#panduan">Panduan jual beli</a></li>
+          <li><a href="#lapor">Lapor masalah</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="f-kebijakan">
+        <h2 id="f-kebijakan" class="footer-col__title">Kebijakan</h2>
+        <ul class="footer-col__list">
+          <li><a href="#privasi">Kebijakan privasi</a></li>
+          <li><a href="#syarat">Syarat dan ketentuan</a></li>
+          <li><a href="#ktm">Verifikasi KTM</a></li>
+          <li><a href="#komunitas">Komunitas</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <section class="site-footer__bottom">
+      <small>2026 KaMaUNJ. Universitas Negeri Jakarta</small>
+      <p class="site-footer__lang">Bahasa Indonesia</p>
+    </section>
+  </footer>
+
+</body>
+</html>

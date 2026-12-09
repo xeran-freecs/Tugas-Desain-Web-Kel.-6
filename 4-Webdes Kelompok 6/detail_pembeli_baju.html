@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kemeja - Detail Barang | KaMaUNJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style-kama.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="homepage.html" class="brand" aria-label="KaMaUNJ - Beranda">
+      <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ" width="800" height="800">
+    </a>
+
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <ul class="main-nav__list">
+        <li><a href="homepage.html" class="main-nav__link">Beranda</a></li>
+        <li><a href="homepage.html#jelajah" class="main-nav__link main-nav__link--active" aria-current="page">Jelajah</a></li>
+        <li><a href="#favorit" class="main-nav__link">Favorit</a></li>
+        <li><a href="#chat" class="main-nav__link">Chat &amp; Tawaran</a></li>
+      </ul>
+    </nav>
+
+    <section class="header-actions" aria-label="Aksi akun">
+      <a href="#notifikasi" class="header-actions__bell" aria-label="Notifikasi">
+        <img src="img/icon/notif.png" alt="" width="20" height="20"></a>
+      <a href="#jual" class="btn btn--accent btn--sell">
+        <img src="img/icon/tambah.png" alt="" width="28" height="28">Jual
+      </a>
+      <a href="#profil" class="btn btn--accent btn--profile">
+        <img src="img/icon/profile.png" alt="" width="28" height="28">Profil Saya
+      </a>
+    </section>
+  </header>
+
+  <main class="detail-page detail-page--pakaian">
+    <a href="jelajah.html" class="back-link back-link--small">
+      <img src="img/icon/back.png" alt="" width="10" height="10">Kembali
+    </a>
+
+    <section class="detail-layout">
+
+      <section class="detail-main" aria-label="Informasi barang">
+
+        <article class="panel gallery" aria-label="Foto barang">
+          <figure class="gallery__main">
+            <img src="img/product/baju.jpeg" alt="Kemeja flanel motif cokelat dan krem">
+            <button type="button" class="gallery__fav" aria-label="Tambah Kemeja ke favorit">
+              <img src="img/icon/heart_detail.png" alt="" width="25" height="25"></button>
+          </figure>
+          <ul class="gallery__thumbs">
+            <li><img src="img/product/baju.jpeg" alt="Kemeja tampak depan" width="80" height="80"></li>
+            <li><img src="img/product/baju.jpeg" alt="Kemeja tampak close-up motif" width="80" height="80"></li>
+            <li><img src="img/product/baju.jpeg" alt="Kemeja tampak samping" width="80" height="80"></li>
+          </ul>
+        </article>
+
+        <article class="panel specs">
+          <h2 class="panel__title">Detail barang</h2>
+          <dl class="specs__list">
+            <dt>Kategori</dt><dd>Pakaian • Kemeja</dd>
+            <dt>Merek</dt><dd>Uniqlo</dd>
+            <dt>Untuk</dt><dd>Unisex</dd>
+            <dt>Kondisi</dt><dd>Bekas - Baik</dd>
+            <dt>Bahan</dt><dd>Flanel katun</dd>
+            <dt>Warna</dt><dd>Putih polos</dd>
+            <dt>Metode</dt><dd>COD di kampus</dd>
+            <dt>Kekurangan</dt><dd>Ada noda</dd>
+          </dl>
+
+          <h3 class="specs__subtitle specs__subtitle--size">Ukuran</h3>
+          <ul class="size-list" aria-label="Ukuran tersedia">
+            <li class="size-option">S</li>
+            <li class="size-option size-option--active" aria-current="true">M</li>
+            <li class="size-option">L</li>
+          </ul>
+          <dl class="specs__list specs__list--size">
+            <dt>Lingkar dada</dt><dd>98 cm</dd>
+            <dt>Panjang</dt><dd>70 cm</dd>
+          </dl>
+          <p class="specs__note">Ukuran tiap merek bisa berbeda. Bandingkan dengan baju yang kamu punya.</p>
+
+          <h3 class="specs__subtitle specs__subtitle--alert">Ukuran</h3>
+          <p class="specs__alert">Ada noda kecil di lengan kiri, terlihat pada foto ke-(sekian)</p>
+        </article>
+
+        <article class="panel description">
+          <h2 class="panel__title">Deskripsi barang</h2>
+          <p class="description__text">Kemeja flanel uniqlo ukuran M, dipakai beberapa kali untuk kuliah. Bahan tebal dan nyaman, cocok untuk ruang kelas ber-AC. Sudah dicuci bersih, hanya ada noda kecil di bagian lengan.</p>
+        </article>
+      </section>
+
+      <aside class="detail-side" aria-label="Penawaran dan penjual">
+
+        <article class="panel offer">
+          <h1 class="offer__name">Kemeja</h1>
+          <p class="offer__price">Rp 40.000</p>
+          <p class="offer__badges">
+            <span class="badge badge--filled">Tersedia</span>
+            <span class="badge badge--outline">Bisa nego</span>
+            <small class="offer__checked">di cek 2 jam lalu</small>
+          </p>
+          <form class="offer__form" action="#">
+            <label for="tawaran" class="offer__label">Tawaran Anda (Rp)</label>
+            <input type="number" id="tawaran" class="offer__input" placeholder="misal. 25000">
+            <p class="offer__hint">Isi angka di bawah Rp 40.000. Pesan tawaran terkirim otomatis ke penjual</p>
+            <p class="offer__actions">
+              <button type="submit" class="btn-sq btn-sq--accent">Kirim tawaran</button>
+              <button type="button" class="btn-sq btn-sq--primary">Ajak COD</button>
+            </p>
+          </form>
+        </article>
+
+        <article class="panel status">
+          <h2 class="side-title">Status tawaran harga</h2>
+          <section class="status__card">
+            <p class="status__label">Tawaran harga</p>
+            <p class="status__amount">Rp 30.000</p>
+            <p class="status__info">Harga awal Rp 40.000 hemat Rp 10.000</p>
+          </section>
+          <p class="status__note">Chat pembeli terbuka, tawaran tampil sebagai kartu, kolom tawar ini akan dinonaktifkan sampai penjual menjawab</p>
+        </article>
+
+        <article class="panel cod">
+          <h2 class="side-title">Titik COD</h2>
+          <p class="cod__spot"><strong>Es teh poci kantin biru</strong> • utama</p>
+          <p class="cod__spot"><strong>Pendopo gedung elektro</strong></p>
+          <p class="cod__note">Jam temu diatur melalui WhatsApp atau direct message setelah pesanan dikonfirmasi</p>
+        </article>
+
+        <aside class="tips">
+          <h2 class="tips__title">Tips COD barang listrik</h2>
+          <p class="tips__text">Colok dan tes semua lubang, periksa steker dan kabel, lalu bayar setelah yakin. Jangan transfer sebelum bertemu.</p>
+        </aside>
+
+        <article class="panel seller">
+          <figure class="seller__avatar" aria-hidden="true">N</figure>
+          <section class="seller__info">
+            <h2 class="seller__name">Nisa</h2>
+            <p class="seller__role">Penjual • FT 2025</p>
+          </section>
+          <a href="#chat" class="btn-sq btn-sq--accent btn-sq--small">Chat</a>
+        </article>
+
+        <a href="#laporkan" class="report-link">Laporkan barang ini</a>
+      </aside>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <section class="site-footer__main">
+      <article class="footer-brand">
+        <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ" width="132" height="60">
+        <p class="footer-brand__text">Jual beli barang preloved antar mahasiswa UNJ.</p>
+        <ul class="footer-social">
+          <li><a href="#instagram" aria-label="Instagram"><img src="img/icon/instagram.svg" alt="" width="40" height="40"></a></li>
+          <li><a href="#whatsapp" aria-label="WhatsApp"><img src="img/icon/whatsapp.svg" alt="" width="44" height="44"></a></li>
+          <li><a href="#email" aria-label="Email"><img src="img/icon/email.svg" alt="" width="44" height="32"></a></li>
+        </ul>
+      </article>
+
+      <nav class="footer-col footer-col--company" aria-labelledby="f-perusahaan">
+        <h2 id="f-perusahaan" class="footer-col__title">Perusahaan</h2>
+        <ul class="footer-col__list">
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#tim">Tim pengembang</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col footer-col--feature" aria-labelledby="f-fitur">
+        <h2 id="f-fitur" class="footer-col__title">Fitur</h2>
+        <ul class="footer-col__list">
+          <li><a href="#jelajah">Jelajah barang</a></li>
+          <li><a href="#chat">Chat dan tawaran</a></li>
+          <li><a href="#cod">Titik COD kampus</a></li>
+          <li><a href="#jual">Jual barang</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="f-bantuan">
+        <h2 id="f-bantuan" class="footer-col__title">Bantuan</h2>
+        <ul class="footer-col__list">
+          <li><a href="#pusat-bantuan">Pusat bantuan</a></li>
+          <li><a href="#cod-aman">Cara COD aman</a></li>
+          <li><a href="#panduan">Panduan jual beli</a></li>
+          <li><a href="#lapor">Lapor masalah</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="f-kebijakan">
+        <h2 id="f-kebijakan" class="footer-col__title">Kebijakan</h2>
+        <ul class="footer-col__list">
+          <li><a href="#privasi">Kebijakan privasi</a></li>
+          <li><a href="#syarat">Syarat dan ketentuan</a></li>
+          <li><a href="#ktm">Verifikasi KTM</a></li>
+          <li><a href="#komunitas">Komunitas</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <section class="site-footer__bottom">
+      <small>2026 KaMaUNJ. Universitas Negeri Jakarta</small>
+      <p class="site-footer__lang">Bahasa Indonesia</p>
+    </section>
+  </footer>
+
+</body>
+</html>

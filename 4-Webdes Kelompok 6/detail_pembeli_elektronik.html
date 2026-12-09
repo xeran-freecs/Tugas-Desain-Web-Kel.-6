@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kabel Roll - Detail Barang | KaMaUNJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style-kama.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="homepage.html" class="brand" aria-label="KaMaUNJ - Beranda">
+      <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ" width="800" height="800">
+    </a>
+
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <ul class="main-nav__list">
+        <li><a href="homepage.html" class="main-nav__link">Beranda</a></li>
+        <li><a href="homepage.html#jelajah" class="main-nav__link main-nav__link--active" aria-current="page">Jelajah</a></li>
+        <li><a href="#favorit" class="main-nav__link">Favorit</a></li>
+        <li><a href="#chat" class="main-nav__link">Chat &amp; Tawaran</a></li>
+      </ul>
+    </nav>
+
+    <section class="header-actions" aria-label="Aksi akun">
+      <a href="#notifikasi" class="header-actions__bell" aria-label="Notifikasi">
+        <img src="img/icon/notif.png" alt="Notifikasi" width="24" height="24">
+      </a>
+      <a href="#jual" class="btn btn--accent btn--sell">
+        <img src="img/icon/tambah.png" alt="Jual" width="24" height="24">Jual
+      </a>
+      <a href="#profil" class="btn btn--accent btn--profile">
+        <img src="img/icon/profile.png" alt="Profil" width="24" height="24">Profil Saya
+      </a>
+    </section>
+  </header>
+
+  <main class="detail-page">
+    <a href="jelajah.html" class="back-link">
+      <img src="img/icon/back.png" alt="" width="20" height="15">Kembali
+    </a>
+
+    <section class="detail-layout">
+
+      <section class="detail-main" aria-label="Informasi barang">
+
+        <article class="panel gallery" aria-label="Foto barang">
+          <figure class="gallery__main">
+            <img src="img/product/kabel_roll.jpeg" alt="Kabel roll putih dengan empat lubang colokan">
+            <button type="button" class="gallery__fav" aria-label="Tambah Kabel Roll ke favorit">
+              <img src="img/icon/heart_detail.png" alt="" width="25" height="25"></button>
+          </figure>
+          <ul class="gallery__thumbs">
+            <li><img src="img/kabel_roll.jpeg" alt="Kabel roll tampak depan" width="80" height="80"></li>
+            <li><img src="img/kabel_roll.jpeg" alt="Kabel roll tampak atas" width="80" height="80"></li>
+            <li><img src="img/kabel_roll.jpeg" alt="Kabel roll tampak samping" width="80" height="80"></li>
+          </ul>
+        </article>
+
+        <article class="panel specs">
+          <h2 class="panel__title">Detail barang</h2>
+          <dl class="specs__list">
+            <dt>Kategori</dt><dd>Elektronik • Kabel &amp; aksesori listrik</dd>
+            <dt>Kondisi</dt><dd>Bekas - baik • dipakai 1-2 tahun</dd>
+            <dt>Jumlah lubang</dt><dd>4</dd>
+            <dt>Panjang kabel</dt><dd>5 meter</dd>
+            <dt>Tipe steker</dt><dd>2 pin bulat</dd>
+            <dt>Daya maksimal</dt><dd>2500 Watt</dd>
+            <dt>Fitur</dt><dd>Kabel bisa digulung</dd>
+            <dt>Kelengkapan</dt><dd>Ada label SNI</dd>
+            <dt>Kekurangan</dt><dd>Kotor, ada goresan</dd>
+            <dt>Metode</dt><dd>COD di kampus</dd>
+          </dl>
+          <h3 class="specs__subtitle">Kondisi fisik &amp; keamanan</h3>
+          <ul class="chips">
+            <li class="chip">Kabel tidak terkelupas</li>
+            <li class="chip">Steker tidak longgar</li>
+            <li class="chip">Semua lubang berfungsi</li>
+            <li class="chip">Tidak ada bekas panas/terbakar</li>
+          </ul>
+        </article>
+
+        <article class="panel description">
+          <h2 class="panel__title">Deskripsi barang</h2>
+          <p class="description__text">Kabel roll 4 lubang dengan kabel bisa digulung dan panjang 5 meter. Pemakaian di kos sekitar 1 setengah tahun, masih berfungsi normal. Warna sudah kotor dan ada beberapa goresan kecil di casing.</p>
+        </article>
+      </section>
+
+      <aside class="detail-side" aria-label="Penawaran dan penjual">
+
+        <article class="panel offer">
+          <h1 class="offer__name">Kabel Roll</h1>
+          <p class="offer__price">Rp 30.000</p>
+          <p class="offer__badges">
+            <span class="badge badge--filled">Tersedia</span>
+            <span class="badge badge--outline">Bisa nego</span>
+            <small class="offer__checked">di cek 2 jam lalu</small>
+          </p>
+          <form class="offer__form" action="#">
+            <label for="tawaran" class="offer__label">Tawaran Anda (Rp)</label>
+            <input type="number" id="tawaran" class="offer__input" placeholder="misal. 25000">
+            <p class="offer__hint">Isi angka di bawah Rp 30.000. Pesan tawaran terkirim otomatis ke penjual</p>
+            <p class="offer__actions">
+              <button type="submit" class="btn-sq btn-sq--accent">Kirim tawaran</button>
+              <button type="button" class="btn-sq btn-sq--primary">Ajak COD</button>
+            </p>
+          </form>
+        </article>
+
+        <article class="panel status">
+          <h2 class="side-title">Status tawaran harga</h2>
+          <section class="status__card">
+            <p class="status__label">Tawaran harga</p>
+            <p class="status__amount">Rp 25.000</p>
+            <p class="status__info">Harga awal Rp 30.000 hemat Rp 5.000</p>
+          </section>
+          <p class="status__note">Chat pembeli terbuka, tawaran tampil sebagai kartu, kolom tawar ini akan dinonaktifkan sampai penjual menjawab</p>
+        </article>
+
+        <article class="panel cod">
+          <h2 class="side-title">Titik COD</h2>
+          <p class="cod__spot"><strong>Perpustakaan UNJ</strong> • utama</p>
+          <p class="cod__spot"><strong>Pendopo gedung elektro</strong></p>
+          <p class="cod__note">Jam temu diatur melalui WhatsApp atau direct message setelah pesanan dikonfirmasi</p>
+        </article>
+
+        <aside class="tips">
+          <h2 class="tips__title">Tips COD barang listrik</h2>
+          <p class="tips__text">Colok dan tes semua lubang, periksa steker dan kabel, lalu bayar setelah yakin. Jangan transfer sebelum bertemu.</p>
+        </aside>
+
+        <article class="panel seller">
+          <figure class="seller__avatar" aria-hidden="true">J</figure>
+          <section class="seller__info">
+            <h2 class="seller__name">Jimmy</h2>
+            <p class="seller__role">Penjual • FT 2025</p>
+          </section>
+          <a href="#chat" class="btn-sq btn-sq--accent btn-sq--small">Chat</a>
+        </article>
+
+        <a href="#laporkan" class="report-link">Laporkan barang ini</a>
+      </aside>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <section class="site-footer__main">
+      <article class="footer-brand">
+        <img src="img/logo_kecil.png" alt="Logo KaMaUNJ" width="132" height="60">
+        <p class="footer-brand__text">Jual beli barang preloved antar mahasiswa UNJ.</p>
+        <ul class="footer-social">
+          <li><a href="#instagram" aria-label="Instagram"><img src="img/instagram.png" alt="" width="40" height="40"></a></li>
+          <li><a href="#whatsapp" aria-label="WhatsApp"><img src="img/whatsapp.png" alt="" width="44" height="44"></a></li>
+          <li><a href="#email" aria-label="Email"><img src="img/email.png" alt="" width="44" height="32"></a></li>
+        </ul>
+      </article>
+
+      <nav class="footer-col footer-col--company" aria-labelledby="f-perusahaan">
+        <h2 id="f-perusahaan" class="footer-col__title">Perusahaan</h2>
+        <ul class="footer-col__list">
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#tim">Tim pengembang</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col footer-col--feature" aria-labelledby="f-fitur">
+        <h2 id="f-fitur" class="footer-col__title">Fitur</h2>
+        <ul class="footer-col__list">
+          <li><a href="#jelajah">Jelajah barang</a></li>
+          <li><a href="#chat">Chat dan tawaran</a></li>
+          <li><a href="#cod">Titik COD kampus</a></li>
+          <li><a href="#jual">Jual barang</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="f-bantuan">
+        <h2 id="f-bantuan" class="footer-col__title">Bantuan</h2>
+        <ul class="footer-col__list">
+          <li><a href="#pusat-bantuan">Pusat bantuan</a></li>
+          <li><a href="#cod-aman">Cara COD aman</a></li>
+          <li><a href="#panduan">Panduan jual beli</a></li>
+          <li><a href="#lapor">Lapor masalah</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="f-kebijakan">
+        <h2 id="f-kebijakan" class="footer-col__title">Kebijakan</h2>
+        <ul class="footer-col__list">
+          <li><a href="#privasi">Kebijakan privasi</a></li>
+          <li><a href="#syarat">Syarat dan ketentuan</a></li>
+          <li><a href="#ktm">Verifikasi KTM</a></li>
+          <li><a href="#komunitas">Komunitas</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <section class="site-footer__bottom">
+      <small>2026 KaMaUNJ. Universitas Negeri Jakarta</small>
+      <p class="site-footer__lang">Bahasa Indonesia</p>
+    </section>
+  </footer>
+
+</body>
+</html>

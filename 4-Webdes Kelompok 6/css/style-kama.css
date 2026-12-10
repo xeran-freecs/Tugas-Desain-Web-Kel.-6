@@ -406,12 +406,10 @@ h1, h2, h3, p, figure { margin: 0; }
   border: 2px solid var(--color-text); 
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.6);
-  border: 2px solid var(--color-text);
   display: flex; 
   align-items: center; 
   justify-content: center;
   cursor: pointer; 
-  padding: 0;
 }
 .gallery__fav img { 
   width: 25px; 
@@ -650,4 +648,283 @@ h1, h2, h3, p, figure { margin: 0; }
   padding: 14px 17px;
   margin: 5px 4px 0;
   font-size: 18px; line-height: 24px;
+}
+
+
+/* =====================================================
+   HALAMAN CHAT & TAWARAN (chat.html)
+   ===================================================== */
+
+.chat-page {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 24px 36px 52px;
+}
+
+/* ----- Inbox (kolom kiri) ----- */
+.inbox {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+  padding: 22px 18px 20px;
+}
+.inbox__title { font-family: var(--font-heading); font-weight: 700; font-size: 26px; line-height: 1.2; }
+
+.inbox__tab-list {
+  display: flex; gap: 4px; margin-top: 12px;
+  border-bottom: 1px solid #CFCFCF;
+}
+.inbox__tab {
+  display: block; padding: 8px 12px;
+  font-size: 16px; font-weight: 500; color: #6B6B6B;
+  border-bottom: 3px solid transparent; margin-bottom: -1px;
+}
+.inbox__tab:hover { color: var(--color-primary); }
+.inbox__tab--active { color: var(--color-primary); font-weight: 700; border-bottom-color: var(--color-primary); }
+
+.inbox__filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pill {
+  display: inline-flex; align-items: center;
+  padding: 4px 12px; border: 1px solid; border-radius: 9999px;
+  font-size: 14px; font-weight: 600;
+}
+.pill--yellow { background: var(--color-secondary); border-color: #D9BB00; color: var(--color-text); }
+.pill--gray { background: #EDEDED; border-color: #CFCFCF; color: #444; }
+
+.inbox__threads { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.thread {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px;
+  background: var(--color-white);
+  border: 1px solid #E2E2E2; border-left: 5px solid #CFCFCF;
+  border-radius: 10px;
+}
+.thread:hover { background: #FFFDF0; }
+.thread--yellow { border-left-color: var(--color-secondary); }
+.thread--green { border-left-color: var(--color-primary); }
+.thread--active {
+  background: var(--color-bg);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+.thread__avatar {
+  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 18px;
+}
+.thread__avatar--yellow { background: var(--color-secondary); color: var(--color-text); }
+.thread__avatar--green { background: var(--color-primary); color: var(--color-white); }
+
+.thread__info { min-width: 0; flex: 1; }
+.thread__name {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  font-family: var(--font-body); font-weight: 600; font-size: 15px; line-height: 19px;
+}
+.thread__text {
+  font-size: 14px; line-height: 18px; color: #333; margin-top: 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.thread__status { font-size: 13px; line-height: 16px; font-weight: 600; color: var(--color-primary); margin-top: 4px; }
+.thread__status--soft { font-weight: 400; color: #6B6B6B; }
+
+.tag {
+  display: inline-flex; align-items: center;
+  height: 20px; padding: 0 8px; border-radius: 6px;
+  font-size: 12px; font-weight: 600;
+  border: 1px solid var(--color-primary);
+}
+.tag--sell { background: var(--color-secondary); color: var(--color-text); }
+.tag--buy { background: #D5DFD3; color: var(--color-primary); }
+
+/* ----- Panel percakapan (kolom kanan) ----- */
+.chat {
+  display: flex; flex-direction: column;
+  min-height: 640px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.chat__header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 22px;
+  border-bottom: 1px solid #E2E2E2;
+}
+.chat__avatar {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+  background: var(--color-secondary); color: var(--color-text);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 20px;
+}
+.chat__who { margin-right: auto; }
+.chat__name { font-family: var(--font-heading); font-weight: 600; font-size: 18px; line-height: 1.2; }
+.chat__online {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--color-primary); margin-top: 2px;
+}
+.chat__online::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: #2E9E4F;
+}
+.chat__report {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid #B42318; border-radius: 8px;
+  color: #B42318; font-size: 14px; font-weight: 600;
+}
+.chat__report:hover { background: #FDECEA; }
+
+/* Kartu barang yang dibicarakan */
+.chat__product {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+  padding: 12px 22px;
+  background: var(--color-bg);
+  border-bottom: 1px solid #E2E2E2;
+}
+.chat__thumb { width: 50px; height: 50px; flex-shrink: 0; border-radius: 8px; overflow: hidden; }
+.chat__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.chat__product-info { margin-right: auto; }
+.chat__product-name { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: 20px; }
+.chat__product-name strong { font-weight: 700; }
+.chat__product-meta { font-size: 13px; font-style: italic; color: #6B6B6B; margin-top: 2px; }
+
+.chat__status-list { display: flex; gap: 6px; }
+.chip-status {
+  padding: 3px 10px;
+  background: var(--color-white);
+  border: 1px solid #CFCFCF; border-radius: 9999px;
+  font-size: 13px; color: #6B6B6B;
+}
+.chip-status--active {
+  background: #8CAA91; border-color: var(--color-primary);
+  color: var(--color-text); font-weight: 600;
+}
+.chat__manage { font-size: 14px; font-weight: 600; color: var(--color-primary); text-decoration: underline; }
+
+.chat__notice {
+  margin: 12px 22px 0;
+  padding: 10px 14px;
+  background: #FFF09A;
+  border: 1px solid var(--color-secondary);
+  border-radius: 8px;
+  font-size: 14px; line-height: 18px;
+}
+
+/* Riwayat pesan */
+.chat__messages {
+  flex: 1;
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 18px 22px;
+  max-height: 520px;
+  overflow-y: auto;
+}
+.chat__day {
+  align-self: center;
+  padding: 3px 12px;
+  background: #EDEDED; border-radius: 9999px;
+  font-size: 12px; color: #6B6B6B;
+}
+
+.auto-message {
+  align-self: center;
+  max-width: 460px;
+  padding: 10px 16px;
+  background: var(--color-bg);
+  border: 1px dashed var(--color-border);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 14px; line-height: 18px;
+}
+.auto-message__state { font-size: 13px; font-weight: 600; color: var(--color-primary); margin-top: 4px; }
+
+/* Kartu tawaran di dalam chat
+   (di-scope ke .chat__messages agar tidak bentrok dengan .offer milik halaman detail) */
+.chat__messages .offer {
+  align-self: flex-start;
+  display: flex; align-items: flex-end; gap: 8px;
+  padding: 0;
+}
+.chat__messages .offer__card {
+  min-width: 240px;
+  padding: 12px 16px;
+  background: var(--color-primary); color: var(--color-white);
+  border-radius: 12px 12px 12px 4px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+}
+.chat__messages .offer__title {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-body); font-weight: 600; font-size: 14px;
+}
+.chat__messages .offer__amount {
+  font-family: var(--font-heading); font-weight: 700; font-size: 26px; line-height: 1.2;
+  color: var(--color-secondary);
+  margin: 4px 0 2px;
+}
+.chat__messages .offer__note { font-size: 13px; line-height: 16px; opacity: 0.85; }
+.chat__messages .offer__time { font-size: 12px; color: #6B6B6B; white-space: nowrap; }
+.chat__messages .offer__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 0; }
+.offer__btn { min-width: 96px; }
+
+.btn-sq--danger { background: #B42318; color: var(--color-white); }
+.btn-sq:hover { filter: brightness(0.95); }
+
+/* Kolom ketik pesan */
+.chat__composer {
+  display: flex; gap: 10px;
+  padding: 14px 22px;
+  border-top: 1px solid #E2E2E2;
+  background: var(--color-white);
+}
+.chat__input {
+  flex: 1; min-width: 0; height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--color-border); border-radius: 9999px;
+  background: var(--color-white);
+  font-family: var(--font-body); font-size: 16px;
+}
+.chat__input::placeholder { color: #8A8A8A; }
+.chat__send {
+  height: 48px; padding: 0 26px;
+  border: 0; border-radius: 9999px; cursor: pointer;
+  background: var(--color-primary); color: var(--color-white);
+  font-family: var(--font-heading); font-weight: 600; font-size: 16px;
+}
+
+/* Fokus keyboard yang jelas */
+.inbox__tab:focus-visible,
+.pill:focus-visible,
+.thread:focus-visible,
+.chat__report:focus-visible,
+.chat__manage:focus-visible,
+.btn-sq:focus-visible,
+.chat__send:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+.chat__input:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+
+/* ----- Responsif chat ----- */
+@media (max-width: 1024px) {
+  .chat-page { grid-template-columns: 1fr; padding: 20px 32px 40px; }
+  .chat { min-height: 0; }
+}
+@media (max-width: 640px) {
+  .chat-page { padding: 16px 16px 32px; gap: 16px; }
+  .inbox { padding: 18px 14px; }
+  .chat__header { flex-wrap: wrap; padding: 14px 16px; }
+  .chat__product { padding: 12px 16px; }
+  .chat__status-list { width: 100%; }
+  .chat__notice { margin: 12px 16px 0; }
+  .chat__messages { padding: 14px 16px; max-height: none; }
+  .chat__messages .offer { flex-direction: column; align-items: flex-start; }
+  .chat__messages .offer__card { min-width: 0; width: 100%; }
+  .chat__messages .offer__actions { width: 100%; }
+  .offer__btn { flex: 1; min-width: 0; }
+  .chat__composer { padding: 12px 16px; }
+  .chat__send { padding: 0 18px; }
 }

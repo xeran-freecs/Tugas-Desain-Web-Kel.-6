@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Halaman Registrasi dan Unggah KTM KaMaUNJ - Kantong Mahasiswa UNJ">
+  <title>Registrasi & Unggah KTM - KaMaUNJ</title>
+  <link rel="stylesheet" href="coba.css">
+</head>
+<body>
+
+  <main>
+   
+    <aside aria-label="Tahapan Pendaftaran KaMaUNJ">
+      <figure>
+        <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ - Kantong Mahasiswa UNJ">
+      </figure>
+
+      <ol>
+        <li><a>Masuk dan Daftar</a></li>
+        <li aria-current="step">Registrasi & Unggah KTM</li>
+        <li><a>Status Verifikasi</a></li>
+        <li><a>Verifikasi Berhasil</a></li>
+      </ol>
+    </aside>
+
+    <!-- PANEL KANAN: FORMULIR REGISTRASI & UNGGAH KTM -->
+    <section aria-labelledby="judul-registrasi">
+      <h1 id="judul-registrasi">Registrasi & unggah KTM</h1>
+
+      <form action="status_verifikasi.html" method="get" enctype="multipart/form-data" aria-labelledby="judul-registrasi">
+        <fieldset>
+          <legend>Formulir Data Mahasiswa dan Unggah KTM</legend>
+
+          <p>
+            <label for="nama-lengkap">Nama lengkap</label>
+            <input type="text" id="nama-lengkap" name="nama_lengkap" autocomplete="name" required>
+            <img src="img/icon/icon-user.svg" alt="Ikon nama lengkap pengguna">
+          </p>
+
+          <p>
+            <label for="nim">NIM</label>
+            <input type="text" id="nim" name="nim" inputmode="numeric" required>
+            <img src="img/icon/icon-nim.svg" alt="Ikon kartu identitas NIM">
+          </p>
+
+          <p>
+            <label for="fakultas">Fakultas</label>
+            <input type="text" id="fakultas" name="fakultas" required>
+            <img src="img/icon/icon-fakultas.svg" alt="Ikon gedung fakultas">
+          </p>
+
+          <p>
+            <label for="program-studi">Program Studi</label>
+            <input type="text" id="program-studi" name="program_studi" required>
+            <img src="img/icon/icon-prodi.svg" alt="Ikon topi wisuda program studi">
+          </p>
+
+          <p>
+            <label for="unggah-ktm">Unggah KTM</label>
+            <input type="file" id="unggah-ktm" name="berkas_ktm" accept="image/*,.pdf" required>
+          </p>
+
+          <p>
+            <button type="submit">Verifikasi</button>
+          </p>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+</body>
+</html>

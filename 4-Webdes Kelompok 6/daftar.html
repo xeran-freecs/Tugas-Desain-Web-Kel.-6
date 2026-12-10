@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Halaman Pendaftaran Akun KaMaUNJ - Kantong Mahasiswa UNJ">
+  <title>Daftar - KaMaUNJ</title>
+  <link rel="stylesheet" href="coba.css">
+</head>
+<body>
+
+  <main>
+    <!-- PANEL KIRI: IDENTITAS MEREK & ALUR TAHAPAN -->
+    <aside aria-label="Tahapan Pendaftaran KaMaUNJ">
+      <figure>
+        <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ - Kantong Mahasiswa UNJ">
+      </figure>
+
+      <ol>
+        <li aria-current="step">Masuk dan Daftar</li>
+        <li><a>Registrasi & Unggah KTM</a></li>
+        <li><a>Status Verifikasi</a></li>
+        <li><a>Verifikasi Berhasil</a></li>
+      </ol>
+    </aside>
+
+    <!-- PANEL KANAN: FORMULIR PENDAFTARAN -->
+    <section aria-labelledby="judul-sambutan">
+      <h1 id="judul-sambutan">Selamat Datang di KaMaUNJ</h1>
+      <h2 id="subjudul-daftar">Daftar</h2>
+
+      <form action="registrasi.html" method="get" aria-labelledby="subjudul-daftar">
+        <fieldset>
+          <legend>Formulir Pendaftaran Akun KaMaUNJ</legend>
+
+          <p>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+            <img src="img/icon/icon-user.svg" alt="Ikon input email pengguna">
+          </p>
+
+          <p>
+            <label for="kata-sandi">Kata Sandi</label>
+            <input type="password" id="kata-sandi" name="kata_sandi" autocomplete="new-password" required>
+            <img src="img/icon/icon-lock.svg" alt="Ikon input kata sandi">
+          </p>
+
+          <p>
+            <label for="konfirmasi-kata-sandi">Konfirmasi Kata Sandi</label>
+            <input type="password" id="konfirmasi-kata-sandi" name="konfirmasi_kata_sandi" autocomplete="new-password" required>
+            <img src="img/icon/icon-lock.svg" alt="Ikon input konfirmasi kata sandi">
+          </p>
+
+          <p>
+            <button type="submit">Daftar</button>
+          </p>
+        </fieldset>
+      </form>
+
+      <p>
+        Sudah punya akun? <a href="masuk.html"><strong>Masuk</strong></a>
+      </p>
+    </section>
+  </main>
+
+</body>
+</html>

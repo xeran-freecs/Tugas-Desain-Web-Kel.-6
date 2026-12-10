@@ -144,11 +144,17 @@
           <time class="offer__time" datetime="10:29">10.29 AM</time>
         </section>
 
-        <p class="offer__actions">
-          <button type="button" class="btn-sq btn-sq--primary offer__btn">Terima</button>
-          <button type="button" class="btn-sq btn-sq--accent offer__btn">Counter</button>
-          <button type="button" class="btn-sq btn-sq--danger offer__btn">Tolak</button>
-        </p>
+       <ul class="offer__actions" aria-label="Aksi penawaran">
+          <li class="offer__action-item">
+            <a href="chat_konfirmasi_penjual.html" class="btn-sq btn-sq--primary offer__btn">Terima</a>
+          </li>
+          <li class="offer__action-item">
+            <button type="button" class="btn-sq btn-sq--accent offer__btn" data-action="counter">Counter</button>
+          </li>
+          <li class="offer__action-item">
+            <button type="button" class="btn-sq btn-sq--danger offer__btn" data-action="reject">Tolak</button>
+          </li>
+      </ul>
       </section>
 
       <form class="chat__composer" action="#">

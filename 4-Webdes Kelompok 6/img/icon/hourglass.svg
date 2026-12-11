@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 68" fill="none" aria-hidden="true">
+  <!-- Kaca jam pasir bagian atas -->
+  <path
+    d="M20 11H48V19.5C48 26.8 39.2 31.8 34 34C28.8 31.8 20 26.8 20 19.5V11Z"
+    fill="#F9E7C0"
+  />
+  <!-- Kaca jam pasir bagian bawah -->
+  <path
+    d="M20 57H48V48.5C48 41.2 39.2 36.2 34 34C28.8 36.2 20 41.2 20 48.5V57Z"
+    fill="#F9E4B7"
+  />
+
+  <!-- Pasir bagian atas (corong turun) -->
+  <path
+    d="M22.5 21.5C24.5 26.8 30.2 31.4 34 33.4C37.8 31.4 43.5 26.8 45.5 21.5H22.5Z"
+    fill="#FFBA3D"
+  />
+
+  <!-- Aliran pasir di tengah -->
+  <line
+    x1="34"
+    y1="33.2"
+    x2="34"
+    y2="53"
+    stroke="#FDC259"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  />
+
+  <!-- Tumpukan pasir di dasar bawah -->
+  <path
+    d="M24 56.5C27.2 51.8 30.8 49.5 34 49.5C37.2 49.5 40.8 51.8 44 56.5H24Z"
+    fill="#FDC561"
+  />
+
+  <!-- Tutup kayu atas -->
+  <rect
+    x="17"
+    y="5"
+    width="34"
+    height="6.5"
+    rx="3.25"
+    fill="#7B5B40"
+  />
+
+  <!-- Tutup kayu bawah -->
+  <rect
+    x="17"
+    y="56.5"
+    width="34"
+    height="6.5"
+    rx="3.25"
+    fill="#8E612D"
+  />
+</svg>

@@ -1,0 +1,1603 @@
+/* ==========================================================================
+1. VARIABEL WARNA & TIPOGRAFI (ROOT)
+   ========================================================================== */
+:root {
+  --hijau-utama: #1D562F;
+  --hijau-utama-hover: #164324;
+  --kuning-aksen: #FEDC00;
+  --kuning-aksen-hover: #E5C700;
+  --krem-latar: #FFFADA;
+  --hitam-teks: #1E241E;
+  --putih: #FFFFFF;
+  --abu-border: #8C8C8C;
+  --abu-teks-redup: #5C5C5C;
+
+  --font-judul: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-isi: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-pil: 9999px;
+  --radius-input: 12px;
+  --radius-kartu: 16px;
+}
+
+/* ==========================================================================
+2. RESET & KONFIGURASI DASAR
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100vh;
+  font-family: var(--font-isi);
+  background-color: var(--krem-latar);
+  color: var(--hitam-teks);
+  line-height: 1.5;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--hijau-utama);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+/* ==========================================================================
+3. TATA LETAK SPLIT-SCREEN UTAMA (MASUK, DAFTAR, REGISTRASI, VERIFIKASI)
+   ========================================================================== */
+main {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ==========================================================================
+4. PANEL KIRI: IDENTITAS MEREK & STEPPER (<aside>)
+   ========================================================================== */
+main > aside {
+  width: 38.2%; /* Proporsi 490px dari 1280px pada desain Figma */
+  min-width: 360px;
+  background-color: var(--hijau-utama);
+  color: var(--putih);
+  padding: 72px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+main > aside figure {
+  margin-bottom: 52px;
+  text-align: center;
+}
+
+main > aside figure img {
+  width: 260px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Daftar Tahapan (Stepper 1 - 4) */
+main > aside ol {
+  list-style: none;
+  counter-reset: tahap-counter;
+  width: 100%;
+  max-width: 270px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+main > aside ol li {
+  counter-increment: tahap-counter;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+main > aside ol li a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: inherit;
+  width: 100%;
+}
+
+main > aside ol li a:hover {
+  color: var(--kuning-aksen);
+}
+
+/* Lingkaran Nomor Stepper */
+main > aside ol li::before {
+  content: counter(tahap-counter);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--putih);
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+/* Status Tahap Aktif */
+main > aside ol li[aria-current="step"] {
+  font-weight: 600;
+  color: var(--putih);
+}
+
+main > aside ol li[aria-current="step"]::before {
+  background-color: var(--kuning-aksen);
+  border-color: var(--kuning-aksen);
+  color: var(--hitam-teks);
+}
+
+/* ==========================================================================
+5. PANEL KANAN: WADAH KONTEN AUTENTIKASI (<section>)
+   ========================================================================== */
+main > aside + section {
+  flex: 1;
+  background-color: var(--krem-latar);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 40px;
+}
+
+/* Pembatas Lebar Konten Formulir (Masuk, Daftar, Registrasi) */
+main > aside + section h1,
+main > aside + section h2,
+main > aside + section form {
+  width: 100%;
+  max-width: 470px;
+}
+
+main > aside + section h1 {
+  font-family: var(--font-judul);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--hitam-teks);
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+
+main > aside + section h2 {
+  font-family: var(--font-judul);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--hitam-teks);
+  margin-bottom: 22px;
+  padding-left: 16px;
+}
+
+/* Jarak Judul Khusus Halaman Registrasi (tanpa <h2>) */
+main > aside + section h1:has(+ form) {
+  margin-bottom: 24px;
+}
+
+/* ==========================================================================
+6. FORMULIR, INPUT TEKS, IKON & UNGGAH KTM
+   ========================================================================== */
+form fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+main > aside + section form fieldset {
+  padding-left: 16px;
+}
+
+/* Sembunyikan legend secara visual pada form autentikasi */
+main > aside + section form legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Wadah Setiap Baris Input (<p>) */
+form p {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+form label {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--hitam-teks);
+  margin-bottom: 6px;
+}
+
+form input[type="email"],
+form input[type="password"],
+form input[type="text"],
+form input[type="tel"],
+form input[type="number"],
+form select,
+form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 44px 10px 18px;
+  border: 1.5px solid var(--abu-border);
+  border-radius: var(--radius-input);
+  background-color: var(--putih);
+  font-family: var(--font-isi);
+  font-size: 0.95rem;
+  color: var(--hitam-teks);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+form textarea {
+  min-height: 92px;
+  padding-right: 18px;
+  resize: vertical;
+}
+
+form input[type="email"]:focus,
+form input[type="password"]:focus,
+form input[type="text"]:focus,
+form input[type="tel"]:focus,
+form input[type="number"]:focus,
+form select:focus,
+form textarea:focus {
+  border-color: var(--hijau-utama);
+  box-shadow: 0 0 0 3px rgba(29, 86, 47, 0.15);
+}
+
+/* Ikon di Sisi Kanan Dalam Kotak Input */
+form p img {
+  position: absolute;
+  right: 15px;
+  bottom: 13px;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Kotak Area Unggah KTM (<input type="file">) pada registrasi.html */
+form input[type="file"] {
+  width: 100%;
+  min-height: 112px;
+  padding: 36px 20px;
+  border: 1.5px dashed var(--abu-border);
+  border-radius: 14px;
+  background-color: var(--putih);
+  font-family: var(--font-isi);
+  font-size: 0.85rem;
+  color: var(--abu-teks-redup);
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+form input[type="file"]:hover,
+form input[type="file"]:focus {
+  border-color: var(--hijau-utama);
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+form input[type="file"]::file-selector-button {
+  padding: 6px 14px;
+  margin-right: 10px;
+  border: 1.5px solid var(--hijau-utama);
+  border-radius: var(--radius-pil);
+  background-color: var(--krem-latar);
+  color: var(--hijau-utama);
+  font-family: var(--font-judul);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+form input[type="file"]::file-selector-button:hover {
+  background-color: var(--hijau-utama);
+  color: var(--putih);
+}
+
+/* ==========================================================================
+7. TOMBOL SUBMIT & TAUTAN BAWAH FORMULIR AUTENTIKASI
+   ========================================================================== */
+main > aside + section form p:last-child {
+  margin-top: 26px;
+  margin-bottom: 14px;
+}
+
+/* Tombol Hijau Utama (Masuk & Daftar) */
+form button[type="submit"] {
+  width: 100%;
+  height: 44px;
+  background-color: var(--hijau-utama);
+  color: var(--putih);
+  border: none;
+  border-radius: var(--radius-pil);
+  font-family: var(--font-judul);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.14);
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+form button[type="submit"]:hover {
+  background-color: var(--hijau-utama-hover);
+}
+
+form button[type="submit"]:active {
+  transform: scale(0.99);
+}
+
+/* Tombol Kuning Khusus Halaman Registrasi ("Verifikasi") */
+form[action="status_verifikasi.html"] button[type="submit"] {
+  background-color: var(--kuning-aksen);
+  color: var(--hitam-teks);
+}
+
+form[action="status_verifikasi.html"] button[type="submit"]:hover {
+  background-color: var(--kuning-aksen-hover);
+}
+
+/* Teks "Belum punya akun? Daftar" & "Sudah punya akun? Masuk" */
+main > aside + section > form + p {
+  width: 100%;
+  max-width: 470px;
+  padding-left: 16px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--hitam-teks);
+}
+
+main > aside + section > form + p a {
+  color: var(--hijau-utama);
+  text-decoration: none;
+}
+
+main > aside + section > form + p a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+8. HALAMAN STATUS VERIFIKASI & VERIFIKASI BERHASIL (TANPA <form>)
+   ========================================================================== */
+main > aside + section > figure {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  border: 2.5px solid var(--hijau-utama);
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+main > aside + section > figure img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+main > aside + section > figure + h1 {
+  text-align: center;
+  font-size: 1.75rem;
+  margin-bottom: 8px;
+}
+
+main > aside + section > figure ~ p {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--hitam-teks);
+  margin-bottom: 18px;
+}
+
+main > aside + section > figure ~ p a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 210px;
+  height: 42px;
+  padding: 0 28px;
+  border-radius: var(--radius-pil);
+  font-family: var(--font-judul);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.14);
+}
+
+main > aside + section > figure ~ p a[href="berhasil_verifikasi.html"] {
+  background-color: var(--kuning-aksen);
+  color: var(--hitam-teks);
+}
+
+main > aside + section > figure ~ p a[href="berhasil_verifikasi.html"]:hover {
+  background-color: var(--kuning-aksen-hover);
+  transform: translateY(-1px);
+}
+
+main > aside + section > figure ~ p a[href="homepage.html"] {
+  background-color: var(--hijau-utama);
+  color: var(--putih);
+}
+
+main > aside + section > figure ~ p a[href="homepage.html"]:hover {
+  background-color: var(--hijau-utama-hover);
+  transform: translateY(-1px);
+}
+
+main > aside + section > figure ~ p:last-child:not(:has(a)) {
+  font-size: 0.8rem;
+  color: var(--abu-teks-redup);
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+9. HEADER NAVBAR UTAMA (PROFIL, PENGATURAN, & LAPAK SAYA 1-3)
+   ========================================================================== */
+body > header {
+  width: 100%;
+  background-color: var(--hijau-utama);
+  padding: 14px 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+body > header > a img {
+  height: 60px;
+  width: auto;
+}
+
+body > header nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Navigasi Tengah (Beranda, Jelajah, Favorit, Chat & Tawaran) */
+body > header nav[aria-label="Navigasi utama"] a {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: var(--radius-pil);
+  color: var(--putih);
+  font-family: var(--font-judul);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+body > header nav[aria-label="Navigasi utama"] a:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--kuning-aksen);
+}
+
+body > header nav[aria-label="Navigasi utama"] a[aria-current="page"] {
+  color: var(--kuning-aksen);
+  font-weight: 700;
+}
+
+/* Navigasi Aksi Kanan (Notifikasi, + Jual, Profil Saya) */
+body > header nav[aria-label="Aksi pengguna"] a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pil);
+  background-color: var(--kuning-aksen);
+  color: var(--hitam-teks);
+  font-family: var(--font-judul);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+body > header nav[aria-label="Aksi pengguna"] a:hover,
+body > header nav[aria-label="Aksi pengguna"] a[aria-current="page"] {
+  background-color: var(--putih);
+  color: var(--hijau-utama);
+}
+
+body > header nav[aria-label="Aksi pengguna"] li:first-child a {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: var(--kuning-aksen);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body > header nav[aria-label="Aksi pengguna"] li:first-child a:hover {
+  background-color: var(--putih);
+}
+
+body > header nav[aria-label="Aksi pengguna"] li:first-child a:hover {
+  background-color: var(--kuning-aksen);
+}
+
+body > header nav[aria-label="Aksi pengguna"] img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+10. LAYOUT UTAMA HALAMAN DENGAN HEADER (PROFIL, PENGATURAN, LAPAK SAYA)
+   ========================================================================== */
+body > header + main {
+  display: block;
+  max-width: 1120px;
+  min-height: auto;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+
+/* Navigasi Kembali (<- Kembali) */
+nav[aria-label="Navigasi kembali"] {
+  margin-bottom: 22px;
+}
+
+nav[aria-label="Navigasi kembali"] a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 0;
+  font-family: var(--font-judul);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--hitam-teks);
+}
+
+nav[aria-label="Navigasi kembali"] a:hover {
+  color: var(--hijau-utama);
+}
+
+/* ==========================================================================
+11. HALAMAN PROFIL DEPAN (profil.html)
+   ========================================================================== */
+/* Kartu Identitas Mahasiswa (Bagian Atas) */
+body > header + main > section[aria-labelledby="nama-pengguna"] {
+  width: 100%;
+  background-color: var(--putih);
+  border: 1.5px solid rgba(29, 86, 47, 0.18);
+  border-radius: var(--radius-kartu);
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+section[aria-labelledby="nama-pengguna"] figure img {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--abu-border);
+}
+
+section[aria-labelledby="nama-pengguna"] hgroup {
+  flex: 1;
+  min-width: 220px;
+}
+
+section[aria-labelledby="nama-pengguna"] h1 {
+  font-family: var(--font-judul);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--hitam-teks);
+  margin-bottom: 4px;
+}
+
+section[aria-labelledby="nama-pengguna"] hgroup p:first-of-type strong {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: var(--radius-pil);
+  background-color: var(--hijau-utama);
+  color: var(--putih);
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+section[aria-labelledby="nama-pengguna"] hgroup p:last-of-type {
+  font-size: 0.9rem;
+  color: var(--abu-teks-redup);
+}
+
+section[aria-labelledby="nama-pengguna"] > p a {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: var(--radius-pil);
+  background-color: var(--kuning-aksen);
+  color: var(--hitam-teks);
+  font-family: var(--font-judul);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+section[aria-labelledby="nama-pengguna"] > p a:hover {
+  background-color: var(--kuning-aksen-hover);
+  transform: translateY(-1px);
+}
+
+/* Grid 3 Kartu Bawah Profil: Lapak Saya, Favorit, Layanan & Pengaduan */
+body > header + main:has(> section[aria-labelledby="nama-pengguna"]) {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+body > header + main:has(> section[aria-labelledby="nama-pengguna"]) > section[aria-labelledby="nama-pengguna"] {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+section[aria-labelledby="judul-lapak-saya"],
+section[aria-labelledby="judul-favorit"],
+section[aria-labelledby="judul-layanan"] {
+  background-color: var(--putih);
+  border: 1.5px solid rgba(29, 86, 47, 0.18);
+  border-radius: var(--radius-kartu);
+  padding: 24px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+section[aria-labelledby="judul-lapak-saya"] h2,
+section[aria-labelledby="judul-favorit"] h2,
+section[aria-labelledby="judul-layanan"] h2 {
+  font-family: var(--font-judul);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--hitam-teks);
+  margin-bottom: 16px;
+}
+
+/* Daftar Item Lapak Saya */
+section[aria-labelledby="judul-lapak-saya"] ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+section[aria-labelledby="judul-lapak-saya"] article {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #E5E2D0;
+  border-radius: 12px;
+  background-color: var(--krem-latar);
+}
+
+section[aria-labelledby="judul-lapak-saya"] article img {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+section[aria-labelledby="judul-lapak-saya"] article h3 {
+  font-family: var(--font-judul);
+  font-size: 0.92rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+section[aria-labelledby="judul-lapak-saya"] article p {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--hijau-utama);
+}
+
+/* Pill Status Barang pada Kartu Lapak Saya */
+section[aria-labelledby="judul-lapak-saya"] article a {
+  padding: 5px 14px;
+  border-radius: var(--radius-pil);
+  font-family: var(--font-judul);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background-color: var(--hijau-utama);
+  color: var(--putih);
+}
+
+section[aria-labelledby="judul-lapak-saya"] article a[href="lapak_saya_2.html"] {
+  background-color: var(--kuning-aksen);
+  color: var(--hitam-teks);
+}
+
+section[aria-labelledby="judul-lapak-saya"] article a[href="lapak_saya_3.html"] {
+  background-color: #E2E5E2;
+  color: var(--abu-teks-redup);
+}
+
+/* Kartu Favorit */
+section[aria-labelledby="judul-favorit"] ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+section[aria-labelledby="judul-favorit"] li img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #E5E2D0;
+}
+
+/* Kartu Layanan & Pengaduan */
+section[aria-labelledby="judul-layanan"] p {
+  font-size: 0.88rem;
+  color: var(--abu-teks-redup);
+  margin-bottom: 16px;
+}
+
+section[aria-labelledby="judul-layanan"] p a {
+  display: inline-block;
+  padding: 9px 20px;
+  border-radius: var(--radius-pil);
+  background-color: var(--hijau-utama);
+  color: var(--putih);
+  font-family: var(--font-judul);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+section[aria-labelledby="judul-layanan"] p a:hover {
+  background-color: var(--hijau-utama-hover);
+}
+
+/* ==========================================================================
+12. HALAMAN PENGATURAN & KONTAK (pengaturan_kontak.html)
+   ========================================================================== */
+form[aria-label="Formulir Pengaturan dan Kontak"] {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+form[aria-label="Formulir Pengaturan dan Kontak"] fieldset {
+  background-color: var(--putih);
+  border: 1.5px solid rgba(29, 86, 47, 0.18);
+  border-radius: var(--radius-kartu);
+  padding: 24px 28px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+form[aria-label="Formulir Pengaturan dan Kontak"] legend {
+  float: left;
+  width: 100%;
+  font-family: var(--font-judul);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--hijau-utama);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #EAE6D3;
+}
+
+/* Baris Switch Notifikasi */
+form[aria-label="Formulir Pengaturan dan Kontak"] fieldset:last-of-type p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  margin-bottom: 4px;
+  border-bottom: 1px dashed #EAE6D3;
+}
+
+form[aria-label="Formulir Pengaturan dan Kontak"] fieldset:last-of-type p:last-child {
+  border-bottom: none;
+}
+
+form[aria-label="Formulir Pengaturan dan Kontak"] input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--hijau-utama);
+  cursor: pointer;
+}
+
+/* Tombol Simpan & Batal */
+form[aria-label="Formulir Pengaturan dan Kontak"] > p:last-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+form[aria-label="Formulir Pengaturan dan Kontak"] > p:last-child button[type="submit"] {
+  width: auto;
+  min-width: 150px;
+  padding: 0 28px;
+  background-color: var(--kuning-aksen);
+  color: var(--hitam-teks);
+}
+
+form[aria-label="Formulir Pengaturan dan Kontak"] > p:last-child button[type="submit"]:hover {
+  background-color: var(--kuning-aksen-hover);
+}
+
+form[aria-label="Formulir Pengaturan dan Kontak"] > p:last-child a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: var(--radius-pil);
+  border: 1.5px solid var(--abu-border);
+  background-color: var(--putih);
+  color: var(--hitam-teks);
+  font-family: var(--font-judul);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+form[aria-label="Formulir Pengaturan dan Kontak"] > p:last-child a:hover {
+  background-color: #F2EFE0;
+}
+
+/* ==========================================================================
+13. HALAMAN LAPAK SAYA 1, 2, DAN 3 (lapak_saya_1.html - lapak_saya_3.html)
+   ========================================================================== */
+main > article[aria-labelledby="judul-barang"] {
+  max-width: 860px;
+  margin: 0 auto;
+  background-color: var(--putih);
+  border: 1.5px solid rgba(29, 86, 47, 0.18);
+  border-radius: var(--radius-kartu);
+  padding: 32px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* Galeri 2 Foto Produk Sejajar */
+article[aria-labelledby="judul-barang"] > figure {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+article[aria-labelledby="judul-barang"] > figure img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid #E5E2D0;
+  background-color: #F7F7F7;
+}
+
+/* Header Info Barang & Badge Status */
+article[aria-labelledby="judul-barang"] > header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #EAE6D3;
+}
+
+article[aria-labelledby="judul-barang"] > header h1 {
+  font-family: var(--font-judul);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--hitam-teks);
+}
+
+article[aria-labelledby="judul-barang"] > header hgroup p strong {
+  font-size: 1.15rem;
+  color: var(--hijau-utama);
+}
+
+article[aria-labelledby="judul-barang"] > header hgroup p:last-child {
+  font-size: 0.82rem;
+  color: var(--abu-teks-redup);
+  margin-top: 2px;
+}
+
+article[aria-labelledby="judul-barang"] > header > p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+article[aria-labelledby="judul-barang"] > header > p span,
+article[aria-labelledby="judul-barang"] > header > p a {
+  padding: 6px 16px;
+  border-radius: var(--radius-pil);
+  font-family: var(--font-judul);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+article[aria-labelledby="judul-barang"] > header > p span {
+  background-color: var(--hijau-utama);
+  color: var(--putih);
+}
+
+article[aria-labelledby="judul-barang"] > header > p a {
+  background-color: var(--kuning-aksen);
+  color: var(--hitam-teks);
+}
+
+/* Tab Ubah Status (Tersedia / Dipesan / Terjual) */
+nav[aria-label="Ubah status lapak"] {
+  margin-bottom: 22px;
+}
+
+nav[aria-label="Ubah status lapak"] p {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+nav[aria-label="Ubah status lapak"] ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+nav[aria-label="Ubah status lapak"] a {
+  display: inline-block;
+  padding: 7px 20px;
+  border-radius: var(--radius-pil);
+  border: 1.5px solid var(--abu-border);
+  background-color: var(--putih);
+  color: var(--hitam-teks);
+  font-family: var(--font-judul);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+nav[aria-label="Ubah status lapak"] a:hover,
+nav[aria-label="Ubah status lapak"] a[aria-current="page"] {
+  background-color: var(--hijau-utama);
+  border-color: var(--hijau-utama);
+  color: var(--putih);
+}
+
+/* Banner Status Lapak Saya 1 */
+article[aria-labelledby="judul-barang"] > aside[aria-label="Informasi status barang"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  background-color: var(--krem-latar);
+  border: 1.5px solid var(--kuning-aksen);
+}
+
+article[aria-labelledby="judul-barang"] > aside[aria-label="Informasi status barang"] p {
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+article[aria-labelledby="judul-barang"] > aside[aria-label="Informasi status barang"] a {
+  padding: 7px 18px;
+  border-radius: var(--radius-pil);
+  background-color: var(--hijau-utama);
+  color: var(--putih);
+  font-family: var(--font-judul);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Form Edit Lapak (Lapak Saya 1) */
+#form-edit-lapak {
+  padding: 20px;
+  border-radius: 14px;
+  border: 1.5px solid #E5E2D0;
+  background-color: var(--krem-latar);
+}
+
+#form-edit-lapak legend {
+  font-family: var(--font-judul);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--hijau-utama);
+  margin-bottom: 14px;
+}
+
+#form-edit-lapak p:last-child {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  margin-bottom: 0;
+}
+
+#form-edit-lapak p:last-child button[type="submit"] {
+  width: auto;
+  padding: 0 24px;
+  height: 40px;
+}
+
+/* Kartu Pesanan Aktif (Lapak Saya 2) */
+section[aria-labelledby="judul-pesanan-aktif"] {
+  padding: 22px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  border: 1.5px solid var(--hijau-utama);
+  background-color: var(--krem-latar);
+}
+
+section[aria-labelledby="judul-pesanan-aktif"] h2 {
+  font-family: var(--font-judul);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+section[aria-labelledby="judul-pesanan-aktif"] > p:first-of-type {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  font-size: 0.92rem;
+}
+
+section[aria-labelledby="judul-pesanan-aktif"] > p:first-of-type img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--hijau-utama);
+  flex-shrink: 0;
+}
+
+/* Tombol Lanjut ke WhatsApp */
+section[aria-labelledby="judul-pesanan-aktif"] > p:nth-of-type(2) {
+  margin-bottom: 12px;
+}
+
+section[aria-labelledby="judul-pesanan-aktif"] > p:nth-of-type(2) a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 42px;
+  border-radius: var(--radius-pil);
+  background-color: var(--hijau-utama);
+  color: var(--putih);
+  font-family: var(--font-judul);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+section[aria-labelledby="judul-pesanan-aktif"] > p:nth-of-type(2) a:hover {
+  background-color: var(--hijau-utama-hover);
+}
+
+/* Tombol Tandai Selesai COD & Batalkan Pemesanan */
+section[aria-labelledby="judul-pesanan-aktif"] > p:nth-of-type(3) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+section[aria-labelledby="judul-pesanan-aktif"] > p:nth-of-type(3) a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-pil);
+  font-family: var(--font-judul);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+section[aria-labelledby="judul-pesanan-aktif"] > p:nth-of-type(3) a:first-child {
+  background-color: var(--kuning-aksen);
+  color: var(--hitam-teks);
+}
+
+section[aria-labelledby="judul-pesanan-aktif"] > p:nth-of-type(3) a:last-child {
+  background-color: var(--putih);
+  border: 1.5px solid var(--abu-border);
+  color: var(--hitam-teks);
+}
+
+/* Catatan Bawah Lapak Saya 2 */
+article[aria-labelledby="judul-barang"] > section[aria-labelledby="judul-pesanan-aktif"] + p {
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  background-color: var(--krem-latar);
+  border: 1px dashed var(--abu-border);
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--abu-teks-redup);
+}
+
+/* Ringkasan Transaksi & Penilaian Pembeli (Lapak Saya 3) */
+section[aria-labelledby="judul-ringkasan"],
+section[aria-labelledby="judul-penilaian"] {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  border: 1.5px solid #E5E2D0;
+  background-color: var(--krem-latar);
+}
+
+section[aria-labelledby="judul-ringkasan"] h2,
+section[aria-labelledby="judul-penilaian"] h2 {
+  font-family: var(--font-judul);
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+section[aria-labelledby="judul-ringkasan"] dl {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  row-gap: 10px;
+  font-size: 0.9rem;
+}
+
+section[aria-labelledby="judul-ringkasan"] dt {
+  color: var(--abu-teks-redup);
+  font-weight: 500;
+}
+
+section[aria-labelledby="judul-ringkasan"] dd {
+  font-weight: 600;
+  color: var(--hitam-teks);
+}
+
+/* Bintang Penilaian Pembeli */
+section[aria-labelledby="judul-penilaian"] p[aria-label^="Rating"] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+
+section[aria-labelledby="judul-penilaian"] p[aria-label^="Rating"] img {
+  width: 20px;
+  height: 20px;
+}
+
+section[aria-labelledby="judul-penilaian"] blockquote {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background-color: var(--putih);
+  border-left: 4px solid var(--kuning-aksen);
+  font-size: 0.9rem;
+  color: var(--hitam-teks);
+}
+
+/* Baris Tombol Aksi Bawah (Selesaikan, Arsipkan, Hapus) */
+article[aria-labelledby="judul-barang"] > p:last-child {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+article[aria-labelledby="judul-barang"] > p:last-child a,
+#form-edit-lapak p:last-child a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 22px;
+  border-radius: var(--radius-pil);
+  font-family: var(--font-judul);
+  font-size: 0.85rem;
+  font-weight: 600;
+  background-color: var(--putih);
+  border: 1.5px solid var(--hijau-utama);
+  color: var(--hijau-utama);
+}
+
+article[aria-labelledby="judul-barang"] > p:last-child a[href="profil.html"],
+#form-edit-lapak p:last-child a[href="profil.html"] {
+  border-color: #C93B3B;
+  color: #C93B3B;
+}
+
+article[aria-labelledby="judul-barang"] > p:last-child a[href="profil.html"]:hover,
+#form-edit-lapak p:last-child a[href="profil.html"]:hover {
+  background-color: #C93B3B;
+  color: var(--putih);
+}
+
+/* ==========================================================================
+14. HALAMAN FAVORIT (favorit.html)
+   ========================================================================== */
+section[aria-labelledby="judul-halaman-favorit"] {
+  width: 100%;
+}
+
+/* Sembunyikan judul h1 secara visual sesuai desain Figma namun tetap ramah pembaca layar */
+section[aria-labelledby="judul-halaman-favorit"] > h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Grid 3 Kartu Produk Favorit */
+section[aria-labelledby="judul-halaman-favorit"] > ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+section[aria-labelledby="judul-halaman-favorit"] article {
+  background-color: var(--putih);
+  border: 1.5px solid rgba(29, 86, 47, 0.25);
+  border-radius: var(--radius-kartu);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+section[aria-labelledby="judul-halaman-favorit"] article:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(29, 86, 47, 0.1);
+}
+
+/* Wadah Foto & Tombol Hati di Sudut Kanan Atas */
+section[aria-labelledby="judul-halaman-favorit"] figure {
+  position: relative;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #F4F4F4;
+}
+
+section[aria-labelledby="judul-halaman-favorit"] figure > a img {
+  width: 100%;
+  height: 195px;
+  object-fit: cover;
+}
+
+section[aria-labelledby="judul-halaman-favorit"] figure button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+
+section[aria-labelledby="judul-halaman-favorit"] figure button:hover {
+  transform: scale(1.1);
+}
+
+section[aria-labelledby="judul-halaman-favorit"] figure button img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* Baris Nama Produk & Pill Status (Tersedia / Dipesan / Terjual) */
+section[aria-labelledby="judul-halaman-favorit"] hgroup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+section[aria-labelledby="judul-halaman-favorit"] h2 {
+  font-family: var(--font-judul);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--hitam-teks);
+}
+
+section[aria-labelledby="judul-halaman-favorit"] h2 a {
+  color: var(--hitam-teks);
+}
+
+section[aria-labelledby="judul-halaman-favorit"] h2 a:hover {
+  color: var(--hijau-utama);
+}
+
+section[aria-labelledby="judul-halaman-favorit"] hgroup p strong {
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: var(--radius-pil);
+  font-family: var(--font-judul);
+  font-size: 0.74rem;
+  font-weight: 600;
+  background-color: var(--hijau-utama);
+  color: var(--putih);
+}
+
+/* Pill Kuning untuk Kartu ke-2 (Dipesan) */
+section[aria-labelledby="judul-halaman-favorit"] li:nth-child(2) hgroup p strong {
+  background-color: var(--kuning-aksen);
+  color: var(--hitam-teks);
+}
+
+/* Pill Abu-abu untuk Kartu ke-3 (Terjual) */
+section[aria-labelledby="judul-halaman-favorit"] li:nth-child(3) hgroup p strong {
+  background-color: #B8B8B8;
+  color: var(--hitam-teks);
+}
+
+/* Harga & Nama Penjual */
+section[aria-labelledby="judul-halaman-favorit"] article > p:first-of-type {
+  font-size: 0.92rem;
+  color: var(--hitam-teks);
+  margin-bottom: 2px;
+}
+
+section[aria-labelledby="judul-halaman-favorit"] article > p:last-of-type {
+  font-size: 0.84rem;
+  color: var(--abu-teks-redup);
+}
+
+/* Tombol "Hapus dari Favorit" di Bawah Grid Kartu */
+section[aria-labelledby="judul-halaman-favorit"] > p:last-child button {
+  padding: 10px 22px;
+  border: 1.5px solid rgba(29, 86, 47, 0.35);
+  border-radius: 10px;
+  background-color: var(--putih);
+  color: var(--hitam-teks);
+  font-family: var(--font-judul);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+section[aria-labelledby="judul-halaman-favorit"] > p:last-child button:hover {
+  border-color: #C93B3B;
+  color: #C93B3B;
+  background-color: #FFF5F5;
+}
+
+/* ==========================================================================
+15. FOOTER UTAMA KAMAUNJ (PROFIL, PENGATURAN, FAVORIT, & LAPAK SAYA 1-3)
+   ========================================================================== */
+body > footer {
+  width: 100%;
+  background-color: var(--hijau-utama);
+  color: rgba(255, 250, 218, 0.88);
+  padding: 48px 48px 24px;
+  display: grid;
+  grid-template-columns: 1.6fr repeat(4, 1fr);
+  gap: 28px;
+}
+
+body > footer section img {
+  height: 70px;
+  width: auto;
+  margin-bottom: 12px;
+}
+
+body > footer section p {
+  font-size: 0.86rem;
+  color: rgba(255, 250, 218, 0.88);
+  margin-bottom: 16px;
+  max-width: 240px;
+}
+
+body > footer section ul {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+}
+
+body > footer section ul a {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body > footer section ul img {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 0;
+}
+
+body > footer nav h3 {
+  font-family: var(--font-judul);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--kuning-aksen);
+  margin-bottom: 12px;
+}
+
+body > footer nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+body > footer nav a {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+body > footer nav a:hover {
+  color: var(--kuning-aksen);
+}
+
+body > footer > p {
+  padding-top: 20px;
+  margin-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+body > footer > p:first-of-type {
+  grid-column: 1 / 4;
+}
+
+body > footer > p:last-of-type {
+  grid-column: 4 / 6;
+  text-align: right;
+}
+
+/* ==========================================================================
+16. RESPONSIF UNTUK LAYAR TABLET & PONSEL (SEMUA HALAMAN)
+   ========================================================================== */
+@media (max-width: 920px) {
+  body > header {
+    padding: 14px 20px;
+    justify-content: center;
+  }
+
+  body > header + main:has(> section[aria-labelledby="nama-pengguna"]) {
+    grid-template-columns: 1fr;
+  }
+
+  section[aria-labelledby="judul-halaman-favorit"] > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  body > footer {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 36px 24px 20px;
+  }
+
+  body > footer > section,
+  body > footer > p:first-of-type,
+  body > footer > p:last-of-type {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+}
+
+@media (max-width: 860px) {
+  main {
+    flex-direction: column;
+  }
+
+  main > aside {
+    width: 100%;
+    min-width: unset;
+    padding: 40px 24px;
+  }
+
+  main > aside figure {
+    margin-bottom: 32px;
+  }
+
+  main > aside figure img {
+    width: 200px;
+  }
+
+  main > aside + section {
+    padding: 36px 24px 48px;
+  }
+
+  main > aside + section h2,
+  main > aside + section form fieldset,
+  main > aside + section > form + p {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  section[aria-labelledby="judul-halaman-favorit"] > ul {
+    grid-template-columns: 1fr;
+  }
+
+  article[aria-labelledby="judul-barang"] {
+    padding: 20px 16px;
+  }
+
+  article[aria-labelledby="judul-barang"] > figure,
+  section[aria-labelledby="judul-pesanan-aktif"] > p:nth-of-type(3) {
+    grid-template-columns: 1fr;
+  }
+
+  section[aria-labelledby="judul-ringkasan"] dl {
+    grid-template-columns: 1fr;
+    row-gap: 4px;
+  }
+
+  section[aria-labelledby="judul-ringkasan"] dd {
+    margin-bottom: 10px;
+  }
+
+  main > aside + section h1,
+  main > aside + section > figure + h1 {
+    font-size: 1.45rem;
+  }
+
+  body > footer {
+    grid-template-columns: 1fr;
+  }
+}

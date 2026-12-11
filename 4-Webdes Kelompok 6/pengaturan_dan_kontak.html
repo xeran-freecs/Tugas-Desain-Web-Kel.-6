@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Halaman Pengaturan Akun dan Kontak WhatsApp KaMaUNJ">
+  <title>Pengaturan dan Kontak - KaMaUNJ</title>
+  <link rel="stylesheet" href="coba.css">
+</head>
+<body>
+
+  <!-- HEADER & NAVIGASI UTAMA -->
+  <header>
+    <a href="homepage.html" aria-label="Beranda KaMaUNJ">
+      <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ - Kantong Mahasiswa UNJ">
+    </a>
+
+    <nav aria-label="Navigasi utama">
+      <ul>
+        <li><a href="homepage.html">Beranda</a></li>
+        <li><a href="jelajah.html">Jelajah</a></li>
+        <li><a href="favorit.html">Favorit</a></li>
+        <li><a href="chat_tawaran.html">Chat & Tawaran</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Aksi pengguna">
+      <ul>
+        <li>
+          <a href="notifikasi.html" aria-label="Notifikasi">
+            <img src="img/icon/notif.png" alt="Ikon notifikasi">
+          </a>
+        </li>
+        <li>
+          <a href="jual_produk.html">
+            <img src="img/icon/tambah.png" alt="Ikon tambah"> Jual
+          </a>
+        </li>
+        <li>
+          <a href="profil.html" aria-current="page">
+            <img src="img/icon/profile.png" alt="Ikon profil"> Profil Saya
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- KONTEN UTAMA PENGATURAN -->
+  <main>
+    <nav aria-label="Navigasi kembali">
+      <a href="profil_depan.html">← Kembali</a>
+    </nav>
+
+    <form action="profil_depan.html" method="get" aria-label="Formulir Pengaturan dan Kontak">
+      <!-- BAGIAN 1: PENGATURAN AKUN -->
+      <fieldset>
+        <legend>Pengaturan Akun</legend>
+
+        <p>
+          <label for="nama-lengkap">Nama Lengkap</label>
+          <input type="text" id="nama-lengkap" name="nama_lengkap" value="Siti Kholifatun Nisa" required>
+        </p>
+
+        <p>
+          <label for="email-kampus">Email Mahasiswa UNJ</label>
+          <input type="email" id="email-kampus" name="email" value="siti.kholifatun@mhs.unj.ac.id" readonly>
+        </p>
+      </fieldset>
+
+      <!-- BAGIAN 2: KONTAK WHATSAPP -->
+      <fieldset>
+        <legend>Kontak WhatsApp</legend>
+
+        <p>
+          <label for="nomor-wa">Nomor WhatsApp</label>
+          <input type="tel" id="nomor-wa" name="nomor_wa" placeholder="0812xxxxxxxx" required>
+        </p>
+
+        <p>
+          <label for="pesan-otomatis">Pesan Pembuka Otomatis</label>
+          <input type="text" id="pesan-otomatis" name="pesan_otomatis" value="Halo, saya tertarik dengan barang di KaMaUNJ">
+        </p>
+      </fieldset>
+
+      <!-- BAGIAN 3: NOTIFIKASI -->
+      <fieldset>
+        <legend>Notifikasi</legend>
+
+        <p>
+          <label for="notif-chat">Notifikasi Chat & Tawaran</label>
+          <input type="checkbox" id="notif-chat" name="notif_chat" checked>
+        </p>
+
+        <p>
+          <label for="notif-pesanan">Notifikasi Status Pesanan</label>
+          <input type="checkbox" id="notif-pesanan" name="notif_pesanan" checked>
+        </p>
+      </fieldset>
+
+      <!-- TOMBOL SIMPAN & BATAL -->
+      <p>
+        <button type="submit">Simpan</button>
+        <a href="profil.html">Batal</a>
+      </p>
+    </form>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <section aria-label="Tentang KaMaUNJ">
+      <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ">
+      <p>Jual beli barang preloved antar mahasiswa UNJ.</p>
+      <ul>
+        <li><a href="#" aria-label="Instagram KaMaUNJ"><img src="img/icon/instagram.png" alt="Instagram"></a></li>
+        <li><a href="#" aria-label="WhatsApp KaMaUNJ"><img src="img/icon/whatsapp.png" alt="WhatsApp"></a></li>
+        <li><a href="#" aria-label="Email KaMaUNJ"><img src="img/icon/email.png" alt="Email"></a></li>
+      </ul>
+    </section>
+
+    <nav aria-label="Perusahaan">
+      <h3>Perusahaan</h3>
+      <ul>
+        <li><a href="tentang.html">Tentang</a></li>
+        <li><a href="tim.html">Tim pengembang</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Fitur">
+      <h3>Fitur</h3>
+      <ul>
+        <li><a href="jelajah.html">Jelajah barang</a></li>
+        <li><a href="chat_tawaran.html">Chat dan tawaran</a></li>
+        <li><a href="titik_cod.html">Titik COD kampus</a></li>
+        <li><a href="jual_produk.html">Jual barang</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Bantuan">
+      <h3>Bantuan</h3>
+      <ul>
+        <li><a href="pusat_bantuan.html">Pusat bantuan</a></li>
+        <li><a href="cara_cod.html">Cara COD aman</a></li>
+        <li><a href="panduan_jual.html">Panduan jual beli</a></li>
+        <li><a href="lapor_masalah.html">Lapor masalah</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Kebijakan">
+      <h3>Kebijakan</h3>
+      <ul>
+        <li><a href="kebijakan_privasi.html">Kebijakan privasi</a></li>
+        <li><a href="syarat_ketentuan.html">Syarat dan ketentuan</a></li>
+        <li><a href="registrasi.html">Verifikasi KTM</a></li>
+        <li><a href="komunitas.html">Komunitas</a></li>
+      </ul>
+    </nav>
+
+    <p>© 2026 KaMaUNJ - Universitas Negeri Jakarta</p>
+    <p>Bahasa Indonesia</p>
+  </footer>
+
+</body>
+</html>

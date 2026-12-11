@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kelola Barang Lapak Saya (Terjual) - KaMaUNJ">
+  <title>Lapak Saya - Terjual | KaMaUNJ</title>
+  <link rel="stylesheet" href="coba.css">
+</head>
+<body>
+
+  <!-- HEADER & NAVIGASI UTAMA -->
+  <header>
+    <a href="homepage.html" aria-label="Beranda KaMaUNJ">
+      <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ - Kantong Mahasiswa UNJ">
+    </a>
+
+    <nav aria-label="Navigasi utama">
+      <ul>
+        <li><a href="homepage.html">Beranda</a></li>
+        <li><a href="jelajah.html">Jelajah</a></li>
+        <li><a href="favorit.html">Favorit</a></li>
+        <li><a href="chat_tawaran.html">Chat & Tawaran</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Aksi pengguna">
+      <ul>
+        <li>
+          <a href="notifikasi.html" aria-label="Notifikasi">
+            <img src="img/icon/notif.png alt="Ikon notifikasi">
+          </a>
+        </li>
+        <li>
+          <a href="jual_produk.html">
+            <img src="img/icon/tambah.png" alt="Ikon tambah"> Jual
+          </a>
+        </li>
+        <li>
+          <a href="profil.html" aria-current="page">
+            <img src="img/icon/profile.png" alt="Ikon profil"> Profil Saya
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- KONTEN UTAMA LAPAK SAYA 3 -->
+  <main>
+    <article aria-labelledby="judul-barang">
+      <nav aria-label="Navigasi kembali">
+        <a href="profil_depan.html">← Kembali</a>
+      </nav>
+
+      <!-- GALERI FOTO PRODUK -->
+      <figure>
+        <img src="img/product/kabel_roll.jpeg" alt="Foto utama Kabel Roll">
+        <img src="img/product/kabel_roll.jpeg" alt="Foto detail colokan Kabel Roll">
+      </figure>
+
+      <!-- INFORMASI & STATUS PRODUK -->
+      <header>
+        <hgroup>
+          <h1 id="judul-barang">Kabel Roll</h1>
+          <p><strong>Rp 35.000</strong></p>
+          <p>Diterbitkan 2 hari lalu • Kampus A UNJ</p>
+        </hgroup>
+
+        <p>
+          <span>Terjual</span>
+        </p>
+      </header>
+
+      <!-- NAVIGASI PINDAH STATUS LAPAK -->
+      <nav aria-label="Ubah status lapak">
+        <p>Ubah Status:</p>
+        <ul>
+          <li><a href="lapak_saya_1.html">Tersedia</a></li>
+          <li><a href="lapak_saya_2.html">Dipesan</a></li>
+          <li><a href="lapak_saya_3.html" aria-current="page">Terjual</a></li>
+        </ul>
+      </nav>
+
+      <!-- RINGKASAN TRANSAKSI -->
+      <section aria-labelledby="judul-ringkasan">
+        <h2 id="judul-ringkasan">Ringkasan Transaksi</h2>
+
+        <dl>
+          <dt>Pembeli</dt>
+          <dd>Naswa</dd>
+
+          <dt>Harga Deal</dt>
+          <dd>Rp 35.000</dd>
+
+          <dt>Tanggal Selesai</dt>
+          <dd><time datetime="2026-10-20">Senin, 20 Oktober 2026</time></dd>
+
+          <dt>Metode</dt>
+          <dd>COD di Kampus A UNJ (Perpustakaan UNJ)</dd>
+        </dl>
+      </section>
+
+      <!-- PENILAIAN PEMBELI -->
+      <section aria-labelledby="judul-penilaian">
+        <h2 id="judul-penilaian">Penilaian Pembeli</h2>
+
+        <p><strong>Naswa</strong> • Penilaian 5.0 / 5</p>
+
+        <p aria-label="Rating 5 dari 5 bintang">
+          <img src="img/icon/star-aktif.png" alt="Bintang 1">
+          <img src="img/icon/star-aktif.png" alt="Bintang 2">
+          <img src="img/icon/star-aktif.png" alt="Bintang 3">
+          <img src="img/icon/star-aktif.png" alt="Bintang 4">
+          <img src="img/icon/star-nonaktif.png" alt="Bintang 5">
+        </p>
+
+        <blockquote>
+          <p>Barangnya masih bagus banget, berfungsi normal, penjualnya juga ramah dan tepat waktu pas COD.</p>
+        </blockquote>
+      </section>
+
+      <!-- TOMBOL AKSI BAWAH -->
+      <p>
+        <a href="lapak_saya_1.html">Arsipkan Barang</a>
+        <a href="profil_depan.html">Hapus</a>
+      </p>
+    </article>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <section aria-label="Tentang KaMaUNJ">
+      <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ">
+      <p>Jual beli barang preloved antar mahasiswa UNJ.</p>
+      <ul>
+        <li><a href="#" aria-label="Instagram KaMaUNJ"><img src="img/icon/instagram.png" alt="Instagram"></a></li>
+        <li><a href="#" aria-label="WhatsApp KaMaUNJ"><img src="img/icon/whatsapp.png" alt="WhatsApp"></a></li>
+        <li><a href="#" aria-label="Email KaMaUNJ"><img src="img/icon/email.png" alt="Email"></a></li>
+      </ul>
+    </section>
+
+    <nav aria-label="Perusahaan">
+      <h3>Perusahaan</h3>
+      <ul>
+        <li><a href="tentang.html">Tentang</a></li>
+        <li><a href="tim.html">Tim pengembang</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Fitur">
+      <h3>Fitur</h3>
+      <ul>
+        <li><a href="jelajah.html">Jelajah barang</a></li>
+        <li><a href="chat_tawaran.html">Chat dan tawaran</a></li>
+        <li><a href="titik_cod.html">Titik COD kampus</a></li>
+        <li><a href="jual_produk.html">Jual barang</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Bantuan">
+      <h3>Bantuan</h3>
+      <ul>
+        <li><a href="pusat_bantuan.html">Pusat bantuan</a></li>
+        <li><a href="cara_cod.html">Cara COD aman</a></li>
+        <li><a href="panduan_jual.html">Panduan jual beli</a></li>
+        <li><a href="lapor_masalah.html">Lapor masalah</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Kebijakan">
+      <h3>Kebijakan</h3>
+      <ul>
+        <li><a href="kebijakan_privasi.html">Kebijakan privasi</a></li>
+        <li><a href="syarat_ketentuan.html">Syarat dan ketentuan</a></li>
+        <li><a href="registrasi.html">Verifikasi KTM</a></li>
+        <li><a href="komunitas.html">Komunitas</a></li>
+      </ul>
+    </nav>
+
+    <p>© 2026 KaMaUNJ - Universitas Negeri Jakarta</p>
+    <p>Bahasa Indonesia</p>
+  </footer>
+
+</body>
+</html>

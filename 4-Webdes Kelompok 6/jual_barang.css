@@ -1,0 +1,631 @@
+/* ==========================================================================
+1. DESIGN TOKENS & RESET FONDASI
+   ========================================================================== */
+:root {
+  --color-primary: #1D562F;
+  --color-primary-hover: #164324;
+  --color-secondary: #FEDC00;
+  --color-secondary-hover: #ebd000;
+  --color-bg: #FFFADA;
+  --color-surface: #FFFFFF;
+  --color-placeholder: #E5E5E5;
+  --color-text: #000000;
+  --color-text-muted: #555555;
+  --color-border: #8C8C8C;
+  --color-input-border: #A6A6A6;
+
+  --font-heading: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --container-max: 1120px;
+  --radius-card: 18px;
+  --radius-media: 12px;
+  --radius-input: 10px;
+  --radius-btn: 12px;
+  --radius-pill: 9999px;
+
+  --shadow-header: 0 3px 10px rgba(0, 0, 0, 0.14);
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --shadow-control: 0 2px 5px rgba(0, 0, 0, 0.06);
+  --shadow-pill: 0 1px 4px rgba(0, 0, 0, 0.08);
+  --shadow-btn: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+  min-inline-size: 0;
+}
+
+.sr-only,
+.state-radio,
+.chip-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+2. HEADER & NAVBAR (PILL ACCENT)
+   ========================================================================== */
+.site-header {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  width: 100%;
+  position: relative;
+  z-index: 10;
+  box-shadow: var(--shadow-header);
+}
+
+.navbar {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 6px;
+}
+
+.nav-link {
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #F2F7F4;
+  transition: color 0.15s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-secondary);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-pill-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.icon-pill-btn:hover {
+  background-color: var(--color-secondary-hover);
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: var(--shadow-btn);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pill-btn-accent {
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.pill-btn-accent:hover {
+  background-color: var(--color-secondary-hover);
+}
+
+/* ==========================================================================
+3. LAYOUT UTAMA HALAMAN TAMBAH LAPAK
+   ========================================================================== */
+.page-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+
+.page-title {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 18px;
+  letter-spacing: -0.01em;
+}
+
+.listing-form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.form-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 14px;
+}
+
+/* ==========================================================================
+4. KARTU 1 (KATEGORI) & KARTU 2 (UNGGAH MEDIA)
+   ========================================================================== */
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 18px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-input-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: var(--shadow-pill);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.category-pill:hover {
+  border-color: var(--color-primary);
+}
+
+.helper-text {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  margin-top: 8px;
+}
+
+/* Logika Pure CSS Tab Kategori (:checked) */
+#kat-elektronik:checked ~ .form-column label[for="kat-elektronik"],
+#kat-pakaian:checked ~ .form-column label[for="kat-pakaian"],
+#kat-buku:checked ~ .form-column label[for="kat-buku"] {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-surface);
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(29, 86, 47, 0.24);
+}
+
+.detail-panel {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#kat-elektronik:checked ~ .form-column .panel-elektronik,
+#kat-pakaian:checked ~ .form-column .panel-pakaian,
+#kat-buku:checked ~ .form-column .panel-buku {
+  display: flex;
+}
+
+/* Dropzone Unggah Foto / Video */
+.upload-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 140px;
+  background-color: var(--color-placeholder);
+  border: 1.5px solid var(--color-input-border);
+  border-radius: var(--radius-media);
+  color: var(--color-text-muted);
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: var(--shadow-control);
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.upload-dropzone:hover {
+  border-color: var(--color-primary);
+  background-color: #DCDCDC;
+}
+
+/* ==========================================================================
+5. ELEMEN FORMULIR, INPUT, SELECT & CHIP PILLS
+   ========================================================================== */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card > .field-group + .field-group {
+  margin-top: 14px;
+}
+
+.field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 2px;
+}
+
+.field-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cols-price {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.field-control {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-input-border);
+  border-radius: var(--radius-input);
+  outline: none;
+  box-shadow: var(--shadow-control);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field-control::placeholder {
+  color: #888888;
+  font-size: 12px;
+}
+
+.field-control:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(29, 86, 47, 0.14);
+}
+
+.field-select {
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23333333' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 14px;
+  cursor: pointer;
+}
+
+.field-textarea {
+  height: auto;
+  min-height: 76px;
+  padding: 10px 12px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.section-divider {
+  border: 0;
+  border-top: 1.5px solid #DFDFDF;
+  margin: 4px 0;
+}
+
+/* Chips Ukuran, Lubang Stop Kontak, dan Fitur */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.chip-circle,
+.chip-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-input-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: var(--shadow-pill);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chip-circle {
+  width: 30px;
+}
+
+.chip-pill {
+  padding: 0 14px;
+}
+
+.chip-circle:hover,
+.chip-pill:hover {
+  border-color: var(--color-text);
+}
+
+.chip-input:checked + .chip-circle,
+.chip-input:checked + .chip-pill {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-text);
+  font-weight: 600;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================================================================
+6. KOLOM KANAN: KARTU 5 PRATINJAU & PUBLIKASI
+   ========================================================================== */
+.preview-column {
+  position: sticky;
+  top: 24px;
+}
+
+.preview-card {
+  padding: 22px;
+}
+
+.preview-media {
+  width: 100%;
+  height: 155px;
+  background-color: var(--color-placeholder);
+  border: 1.5px solid var(--color-input-border);
+  border-radius: var(--radius-media);
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-control);
+}
+
+.preview-item-title {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 2px;
+}
+
+.preview-item-meta {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-bottom: 16px;
+}
+
+.btn-publish {
+  width: 100%;
+  padding: 11px 18px;
+  border: none;
+  border-radius: var(--radius-btn);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-publish:hover {
+  background-color: var(--color-primary-hover);
+  box-shadow: 0 4px 10px rgba(29, 86, 47, 0.25);
+}
+
+/* ==========================================================================
+7. FOOTER
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  padding: 40px 24px 24px;
+  margin-top: auto;
+}
+
+.footer-grid {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.6fr repeat(4, 1fr);
+  gap: 28px;
+}
+
+.footer-tagline {
+  font-size: 12px;
+  color: #E3ECE6;
+  margin: 12px 0 16px;
+  max-width: 210px;
+  line-height: 1.5;
+}
+
+.social-list {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-pill);
+  transition: background-color 0.15s ease;
+}
+
+.social-badge:hover {
+  background-color: var(--color-secondary-hover);
+}
+
+.footer-heading {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-surface);
+  margin-bottom: 12px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-links a {
+  font-size: 12px;
+  color: #E3ECE6;
+  transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: var(--color-secondary);
+}
+
+.footer-bottom {
+  max-width: var(--container-max);
+  margin: 32px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #D6E3DB;
+}
+
+/* ==========================================================================
+8. RESPONSIVITAS (TABLET & MOBILE)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .listing-form {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-column {
+    position: static;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+
+  .nav-list {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .page-main {
+    padding: 20px 16px 48px;
+  }
+
+  .cols-3,
+  .cols-price {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

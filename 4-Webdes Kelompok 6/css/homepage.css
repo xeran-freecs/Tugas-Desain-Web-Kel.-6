@@ -1,0 +1,448 @@
+:root {
+  --color-primary: #1D562F;
+  --color-secondary: #FEDC00;
+  --color-bg: #FFFADA;
+  --color-text: #000000;
+  --color-white: #FFFFFF;
+  --color-border: #9A9A9A;
+  --radius-pil: 9999px;
+
+  --font-heading: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.header-actions__profile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 40px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pil);
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.header-actions__profile:hover,
+.header-actions__profile[aria-current="page"] {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+}
+
+.header-actions__profile img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, figure { margin: 0; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-white);
+  height: 44px;
+  width: 144px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+.btn--outline {
+  background: var(--color-secondary);
+  color: var(--color-primary);
+  border: 3px solid var(--color-primary);
+  height: 44px;
+  width: 144px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+.btn--accent { background: var(--color-secondary); color: var(--color-text); }
+.btn--tiny {
+  background: var(--color-secondary);
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 4px 12px;
+  height: 27px;
+}
+
+/* ===== Header ===== */
+body > header {
+  width: 100%;
+  background-color: var(--color-primary);
+  padding: 10px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+body > header > a img {
+  height: 46px;
+  width: auto;
+}
+
+body > header nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Navigasi Tengah (Beranda, Jelajah, Favorit, Chat & Tawaran) */
+body > header nav[aria-label="Navigasi utama"] {
+  margin-left: 24px;
+  margin-right: auto;
+}
+
+body > header nav[aria-label="Navigasi utama"] a {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: var(--radius-pil);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+body > header nav[aria-label="Navigasi utama"] a:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--color-secondary);
+}
+
+body > header nav[aria-label="Navigasi utama"] a[aria-current="page"] {
+  color: var(--color-secondary);
+  font-weight: 700;
+}
+
+/* Pencarian (khusus Beranda) */
+body > header .search { flex-shrink: 0; }
+.search__input {
+  width: 260px;
+  height: 42px;
+  border: 0;
+  border-radius: var(--radius-pil);
+  background: var(--color-white);
+  padding: 0 22px;
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+.search__input::placeholder { color: #8A8A8A; }
+
+/* Navigasi Aksi Kanan (Notifikasi, + Jual, Profil Saya) */
+body > header nav[aria-label="Aksi pengguna"] a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pil);
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+body > header nav[aria-label="Aksi pengguna"] a:hover,
+body > header nav[aria-label="Aksi pengguna"] a[aria-current="page"] {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+}
+
+/* Tombol lonceng (lingkaran): dipilih lewat aria-label, bukan li:first-child */
+body > header nav[aria-label="Aksi pengguna"] a[aria-label="Notifikasi"] {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: var(--color-secondary);
+  justify-content: center;
+}
+
+/* ===== Hero ===== */
+.hero {
+  background: var(--color-secondary);
+  min-height: 470px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 36px 0 77px;
+}
+.hero__content { width: 500px; flex-shrink: 0; margin-top: 0; }
+.hero__eyebrow {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.hero__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 60px;
+  line-height: 60px;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+.hero__text {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 400;
+  width: 500px;
+  margin-bottom: 28px;
+}
+.hero__actions { display: flex; gap: 22px; }
+.hero__figure { margin-left: auto; width: 490px; margin-right: 24px; margin-top: 0; flex-shrink: 0; }
+
+/* ===== Categories ===== */
+.categories {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 28px 32px 0;
+}
+.section-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+}
+.categories__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.category-card {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 17px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+/* ===== Latest ===== */
+.latest { 
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 28px 32px 0;
+}
+.latest__header { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.latest__link {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-primary);
+  margin-right: 0;
+  padding-right: 2px;
+  white-space: nowrap;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 10px;
+  align-items: stretch;
+}
+.product-grid > li { display: flex; }
+.product-card {
+  width: 100%;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.product-card__figure { height: 150px; overflow: hidden; }
+.product-card__figure img { width: 100%; height: 100%; object-fit: cover; }
+.product-card__body {
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.product-card__title {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.product-card__meta {
+  font-size: 13px;
+  font-style: italic;
+  color: #333;
+  margin-top: 4px;
+  line-height: 16px;
+}
+.product-card__footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;            /* jarak ikon love ke tombol Detail */
+  padding-top: 12px;
+}
+.product-card__price {
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-right: auto;
+}
+.product-card__fav {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+}
+.product-card__fav img { display: block; width: 20px; height: 20px; }
+
+/* ===== CTA ===== */
+.cta {
+  box-sizing: border-box;
+  max-width: 1116px;
+  margin: 48px auto 24px;
+  height: 116px;
+  background: var(--color-primary);
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px 0 36px;
+  color: var(--color-white);
+}
+.cta__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.2;
+}
+.cta__desc { font-size: 20px; margin-top: 6px; }
+.btn--cta {
+  width: 184px;
+  height: 52px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  background: var(--color-primary);
+  color: var(--color-bg);
+  padding: 42px 41px 22px 35px;
+}
+.site-footer__main {
+  display: grid;
+  grid-template-columns: 309px 230px 235px 225px 1fr;
+  align-items: start;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--color-secondary);
+}
+.footer-brand__text {
+  font-size: 20px;
+  line-height: 24px;
+  width: 260px;
+  margin-top: 4px;
+}
+.footer-social { display: flex; align-items: center; gap: 36px; margin-top: 22px; padding-left: 5px; }
+.footer-social a { display: block; }
+
+.footer-col__title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--color-secondary);
+}
+.footer-col__list { margin-top: 12px; display: flex; flex-direction: column; gap: 9px; }
+.footer-col__list a { font-size: 20px; line-height: 24px; display: block; }
+.footer-col--company, .footer-col--feature { padding-top: 6px; }
+.footer-col--feature .footer-col__list { gap: 12px; }
+
+.site-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 21px;
+  font-size: 20px;
+}
+.site-footer__bottom small { font-size: 20px; }
+
+/* ===== Responsive ===== */
+@media (max-width: 1280px) {
+  .search__input { width: 240px; }
+  .categories__list,
+  .product-grid { grid-template-columns: repeat(4, 1fr); }
+  .latest__header { width: auto; }
+  .categories, .latest { padding-right: 36px; }
+  .hero__figure { width: 40%; }
+}
+
+@media (max-width: 1024px) {
+  body > header { padding: 14px 24px; }
+  body > header .search { flex: 1 1 240px; }
+  .search__input { width: 100%; }
+  .hero { height: auto; flex-direction: column; align-items: flex-start; padding: 48px 32px; gap: 32px; }
+  .hero__content, .hero__text { width: 100%; }
+  .hero__figure { width: 70%; margin: 0 auto; }
+  .categories, .latest { padding-left: 32px; padding-right: 32px; }
+  .categories__list, .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .cta { margin: 48px 32px 24px; }
+  .site-footer__main { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+}
+
+@media (max-width: 640px) {
+  .hero__title { font-size: 40px; line-height: 42px; }
+  .hero__actions { flex-wrap: wrap; }
+  body > header { padding: 12px 16px; }
+  .categories__list, .product-grid { grid-template-columns: 1fr; }
+  .cta { flex-direction: column; align-items: flex-start; height: auto; padding: 32px 24px; gap: 20px; }
+  .cta__title { font-size: 26px; }
+  .site-footer__main { grid-template-columns: 1fr; }
+  .site-footer__bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+}

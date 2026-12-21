@@ -491,14 +491,20 @@ body > header nav ul {
 }
 
 /* Navigasi Tengah (Beranda, Jelajah, Favorit, Chat & Tawaran) */
+body > header nav[aria-label="Navigasi utama"]{
+  margin-left: 24px;
+  margin-right: auto;
+}
+
 body > header nav[aria-label="Navigasi utama"] a {
   display: inline-block;
   padding: 8px 16px;
   border-radius: var(--radius-pil);
   color: var(--putih);
   font-family: var(--font-judul);
-  font-size: 0.9rem;
+  font-size: 1rem;
   font-weight: 500;
+
 }
 
 body > header nav[aria-label="Navigasi utama"] a:hover {
@@ -823,6 +829,8 @@ form[aria-label="Formulir Pengaturan dan Kontak"] legend {
 
 /* Baris Switch Notifikasi */
 form[aria-label="Formulir Pengaturan dan Kontak"] fieldset:last-of-type p {
+  clear: both;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1441,7 +1449,7 @@ body > footer section img {
 }
 
 body > footer section p {
-  font-size: 0.86rem;
+  font-size: 1rem;
   color: rgba(255, 250, 218, 0.88);
   margin-bottom: 16px;
   max-width: 240px;
@@ -1450,7 +1458,7 @@ body > footer section p {
 body > footer section ul {
   list-style: none;
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
 body > footer section ul a {
@@ -1463,14 +1471,15 @@ body > footer section ul a {
 }
 
 body > footer section ul img {
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   margin-bottom: 0;
+  object-fit: contain;
 }
 
 body > footer nav h3 {
   font-family: var(--font-judul);
-  font-size: 1rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--kuning-aksen);
   margin-bottom: 12px;
@@ -1484,8 +1493,8 @@ body > footer nav ul {
 }
 
 body > footer nav a {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.88);
+  font-size: 1rem;
+  color: rgba(255, 250, 218, 0.88);
 }
 
 body > footer nav a:hover {
@@ -1496,8 +1505,8 @@ body > footer > p {
   padding-top: 20px;
   margin-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.88);
+  font-size: 1rem;
+  color: rgba(255, 250, 218, 0.88);
 }
 
 body > footer > p:first-of-type {
@@ -1601,3 +1610,5 @@ body > footer > p:last-of-type {
     grid-template-columns: 1fr;
   }
 }
+
+

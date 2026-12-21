@@ -1569,7 +1569,7 @@ header.site-header nav.navbar a.brand-logo {
 /* Logo navbar (support svg maupun img) */
 header.site-header nav.navbar a.brand-logo svg,
 header.site-header nav.navbar a.brand-logo img {
-  height: 60px;
+  height: 65px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -2089,7 +2089,7 @@ footer.site-footer > section.footer-grid {
 /* Logo footer (support svg maupun img, menimpa aturan height: 70px Bagian 15) */
 footer.site-footer article.footer-brand svg,
 footer.site-footer article.footer-brand img {
-  height: 44px;
+  height: 65px;
   width: auto;
   display: block;
   margin-bottom: 10px;

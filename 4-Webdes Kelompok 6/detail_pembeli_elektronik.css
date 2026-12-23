@@ -1,0 +1,728 @@
+/* ==========================================================================
+1. VARIABEL WARNA & TIPOGRAFI (ROOT)
+   ========================================================================== */
+:root {
+  --hijau: #1D562F;
+  --hijau-hover: #164324;
+  --kuning: #FEDC00;
+  --kuning-hover: #E5C700;
+  --krem: #FFFADA;
+  --teks: #1E241E;
+  --putih: #FFFFFF;
+  --abu: #8C8C8C;
+  --redup: #5C5C5C;
+  --garis: rgba(29, 86, 47, 0.18);
+  --judul: 'Poppins', 'Segoe UI', Roboto, sans-serif;
+  --isi: 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --pil: 9999px;
+}
+
+/* ==========================================================================
+2. RESET & KONFIGURASI DASAR
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--isi);
+  background: var(--krem);
+  color: var(--teks);
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+input,
+select,
+button {
+  font-family: var(--isi);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+3. HEADER NAVBAR UTAMA
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 48px;
+  background: var(--hijau);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.brand img {
+  height: 60px;
+  width: auto;
+}
+
+.main-nav {
+  margin: 0 auto 0 24px;
+}
+
+.main-nav__list,
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.main-nav__link {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: var(--pil);
+  color: var(--putih);
+  font-family: var(--judul);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.main-nav__link:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--kuning);
+}
+
+.main-nav__link--active {
+  color: var(--kuning);
+  font-weight: 700;
+}
+
+.header-actions__bell,
+.header-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--pil);
+  background: var(--kuning);
+  color: var(--teks);
+  font-family: var(--judul);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.header-actions__bell {
+  width: 38px;
+  height: 38px;
+}
+
+.header-actions .btn {
+  padding: 8px 18px;
+}
+
+.header-actions .btn:hover {
+  background: var(--putih);
+  color: var(--hijau);
+}
+
+.header-actions img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+4. LAYOUT UTAMA HALAMAN DETAIL
+   ========================================================================== */
+.detail-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  padding: 8px 16px 8px 0;
+  font-family: var(--judul);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.back-link:hover {
+  color: var(--hijau);
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.detail-main,
+.detail-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.panel {
+  background: var(--putih);
+  border: 1.5px solid var(--garis);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.panel__title,
+.side-title {
+  font-family: var(--judul);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+5. GALERI FOTO
+   ========================================================================== */
+.gallery__main {
+  position: relative;
+  height: 300px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.gallery__main > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery__fav {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+}
+
+.gallery__fav:hover {
+  transform: scale(1.1);
+}
+
+.gallery__fav img {
+  width: 24px;
+  height: 24px;
+}
+
+.gallery__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.gallery__thumbs img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border: 1px solid #E5E2D0;
+  border-radius: 12px;
+}
+
+/* ==========================================================================
+6. SPESIFIKASI & DESKRIPSI
+   ========================================================================== */
+.specs__list {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  row-gap: 10px;
+  margin-top: 14px;
+  font-size: 0.9rem;
+}
+
+.specs__list dt {
+  color: var(--redup);
+  font-weight: 500;
+}
+
+.specs__list dd {
+  font-weight: 600;
+}
+
+.specs__subtitle {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #EAE6D3;
+  font-family: var(--judul);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.chip {
+  padding: 3px 14px;
+  border: 1px solid var(--hijau);
+  border-radius: var(--pil);
+  background: #D5DFD3;
+  color: var(--hijau);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.description__text {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+7. KARTU TAWARAN
+   ========================================================================== */
+.offer__name {
+  font-family: var(--judul);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.offer__price {
+  font-family: var(--judul);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--hijau);
+}
+
+.offer__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.badge {
+  padding: 3px 14px;
+  border: 1px solid var(--hijau);
+  border-radius: var(--pil);
+  font-family: var(--judul);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.badge--filled {
+  background: var(--hijau);
+  color: var(--putih);
+}
+
+.badge--outline {
+  background: var(--putih);
+  color: var(--hijau);
+}
+
+.offer__checked {
+  font-size: 0.82rem;
+  color: var(--redup);
+}
+
+.offer__label {
+  display: block;
+  margin: 18px 0 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.offer__input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1.5px solid var(--abu);
+  border-radius: 12px;
+  background: var(--putih);
+  font-family: var(--isi);
+  font-size: 0.95rem;
+}
+
+.offer__input:focus {
+  border-color: var(--hijau);
+  box-shadow: 0 0 0 3px rgba(29, 86, 47, 0.15);
+}
+
+.offer__hint {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--redup);
+}
+
+.offer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.btn-sq {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--pil);
+  font-family: var(--judul);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.14);
+}
+
+.btn-sq--accent {
+  background: var(--kuning);
+  color: var(--teks);
+}
+
+.btn-sq--accent:hover {
+  background: var(--kuning-hover);
+}
+
+.btn-sq--primary {
+  background: var(--hijau);
+  color: var(--putih);
+}
+
+.btn-sq--primary:hover {
+  background: var(--hijau-hover);
+}
+
+.btn-sq--small {
+  flex: none;
+  height: 34px;
+  padding: 0 18px;
+  font-size: 0.78rem;
+}
+
+/* ==========================================================================
+8. STATUS TRANSAKSI
+   ========================================================================== */
+.status__card {
+  margin-top: 12px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: var(--hijau);
+  color: var(--putih);
+}
+
+.status__label,
+.status__info {
+  font-size: 0.84rem;
+}
+
+.status__amount {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.status__note {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--redup);
+}
+
+/* ==========================================================================
+9. TITIK COD (WARNA SESUAI GAMBAR)
+   ========================================================================== */
+.detail-side .cod {
+  padding: 20px 22px 14px;
+  background: #FFFFFF;
+  border: 1px solid #9A9A9A;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  color: #000000;
+}
+
+.detail-side .cod h2 {
+  font-family: var(--isi);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #000000;
+}
+
+.cod__spot {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: #6B6B6B;
+}
+
+.cod__spot strong {
+  font-weight: 700;
+  color: #000000;
+}
+
+.cod__note {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background: #FFFCE8;
+  border: 1px solid #D6D2BC;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 0.86rem;
+  line-height: 1.3;
+  color: #000000;
+}
+
+/* ==========================================================================
+10. TIPS COD
+   ========================================================================== */
+.tips {
+  padding: 10px 14px;
+  background: #D5CDA9;
+  border: 1px solid #8F8A72;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  color: #000000;
+}
+
+.tips__title {
+  font-family: var(--isi);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.tips__text {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+/* ==========================================================================
+11. PENJUAL & LAPORKAN
+   ========================================================================== */
+.seller {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+.seller__avatar {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--kuning);
+  color: var(--teks);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.seller__info {
+  margin-right: auto;
+}
+
+.seller__name {
+  font-family: var(--judul);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.seller__role {
+  font-size: 0.84rem;
+  color: var(--redup);
+}
+
+.report-link {
+  align-self: center;
+  font-size: 0.82rem;
+  text-decoration: underline;
+}
+
+.report-link:hover {
+  color: #C93B3B;
+}
+
+/* ==========================================================================
+12. FOOTER UTAMA KAMAUNJ
+   ========================================================================== */
+.site-footer {
+  padding: 48px 48px 24px;
+  background: var(--hijau);
+  color: rgba(255, 250, 218, 0.88);
+}
+
+.site-footer__main,
+.site-footer__bottom {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(4, 1fr);
+  gap: 28px;
+}
+
+.footer-brand > img {
+  height: 70px;
+  width: auto;
+  margin-bottom: 12px;
+}
+
+.footer-brand__text {
+  max-width: 240px;
+  margin-bottom: 16px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 8px;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+}
+
+.footer-social img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.footer-col__title {
+  margin-bottom: 12px;
+  font-family: var(--judul);
+  font-size: 1.25rem;
+  color: var(--kuning);
+}
+
+.footer-col__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-col__list a:hover {
+  color: var(--kuning);
+}
+
+.site-footer__bottom {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.site-footer__bottom > :first-child {
+  grid-column: 1 / 4;
+  font-size: 1rem;
+}
+
+.site-footer__bottom > :last-child {
+  grid-column: 4 / 6;
+  text-align: right;
+}
+
+/* ==========================================================================
+13. RESPONSIF UNTUK LAYAR TABLET & PONSEL
+   ========================================================================== */
+@media (max-width: 920px) {
+  .site-header {
+    justify-content: center;
+    padding: 14px 20px;
+  }
+
+  .main-nav {
+    margin: 0;
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer {
+    padding: 36px 24px 20px;
+  }
+
+  .site-footer__main {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__bottom > :first-child,
+  .site-footer__bottom > :last-child {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-header {
+    position: static;
+  }
+
+  .detail-page {
+    padding: 20px 16px 40px;
+  }
+
+  .panel {
+    padding: 20px 16px;
+  }
+
+  .gallery__main {
+    height: 230px;
+  }
+
+  .specs__list {
+    grid-template-columns: 1fr;
+    row-gap: 4px;
+  }
+
+  .seller {
+    flex-wrap: wrap;
+  }
+
+  .site-footer__main {
+    grid-template-columns: 1fr;
+  }
+}

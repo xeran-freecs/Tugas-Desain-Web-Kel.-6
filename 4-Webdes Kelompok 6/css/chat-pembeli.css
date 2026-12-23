@@ -60,6 +60,12 @@ h1, h2, h3, p, figure { margin: 0; }
   cursor: pointer;
 }
 
+a.btn-sq {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* ===== Header ===== */
 body > header {
   width: 100%;
@@ -102,7 +108,8 @@ body > header nav[aria-label="Aksi pengguna"] a {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 8px 18px;
+  height: 38px;
+  padding: 0 18px;
   border-radius: var(--radius-pil);
   background-color: var(--color-secondary);
   color: var(--color-text);
@@ -161,10 +168,40 @@ body > header nav[aria-label="Aksi pengguna"] a:hover {
 
 
 /* ===== Aksi header ===== */
-body > header nav[aria-label="Aksi pengguna"] ul { gap: 12px; }
-body > header nav[aria-label="Aksi pengguna"] a { height: 44px; }
-body > header nav[aria-label="Aksi pengguna"] a.aksi-notif { width: 40px; height: 40px; padding: 0; }
-.aksi-jual__plus { font-size: 24px; font-weight: 400; line-height: 1; }
+body > header nav[aria-label="Aksi pengguna"] li { display: flex; } /* agar ketiga tombol sejajar */
+body > header nav[aria-label="Aksi pengguna"] a.aksi-notif { width: 38px; height: 38px; padding: 0; }
+/* lonceng hitam penuh, menggantikan gambar lama */
+.aksi-notif img { display: none; }
+body > header nav[aria-label="Aksi pengguna"] a.aksi-notif img { display: none; }
+.aksi-notif::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--ikon-lonceng) center / contain no-repeat;
+  mask: var(--ikon-lonceng) center / contain no-repeat;
+}
+.aksi-notif { --ikon-lonceng: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a1.5 1.5 0 0 1 1.5 1.5v.7C16.4 4.9 18 7.4 18 10.5V15l2 2.5V19H4v-1.5L6 15v-4.5c0-3.1 1.6-5.6 4.5-6.3v-.7A1.5 1.5 0 0 1 12 2zM9.5 20h5a2.5 2.5 0 0 1-5 0z'/%3E%3C/svg%3E"); }
+.aksi-jual__plus {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  font-size: 0;
+}
+.aksi-jual__plus::before,
+.aksi-jual__plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 13px;
+  height: 1.5px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.aksi-jual__plus::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
 
 /* ===== Layout ===== */
 .chat-page {
@@ -414,11 +451,10 @@ body > header nav[aria-label="Aksi pengguna"] a.aksi-notif { width: 40px; height
 .chat { min-height: 632px; }
 .chat__header { height: 64px; padding: 0 68px 0 34px; }
 .chat__penjual h2 { font-size: 20px; }
-.lapor { width: 174px; height: 36px; border-width: 2px; border-radius: 12px; font-size: 16px; }
+.lapor { width: auto; height: 36px; border-width: 2px; border-radius: 12px; font-size: 16px; }
 .chat__form { padding: 15px 15px 36px 17px; border-top-color: var(--color-line); }
 .chat__input { height: 45px; border-radius: 8px; font-size: 16px; }
 .chat__kirim { height: 45px; border-color: var(--color-secondary-border); border-radius: 8px; box-shadow: var(--shadow); font-size: 17px; }
-body > header nav[aria-label="Aksi pengguna"] a.aksi-notif { width: 38px; height: 38px; }
 
 /* ===== Responsive ===== */
 @media (max-width: 1280px) {

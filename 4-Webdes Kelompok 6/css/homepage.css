@@ -1,3 +1,4 @@
+/* homepage */
 :root {
   --color-primary: #1D562F;
   --color-secondary: #FEDC00;
@@ -5,6 +6,10 @@
   --color-text: #000000;
   --color-white: #FFFFFF;
   --color-border: #9A9A9A;
+  --color-shadow: rgba(0, 0, 0, 0.12);
+  --color-hover-light: rgba(255, 255, 255, 0.14);
+  --color-line-light: rgba(255, 255, 255, 0.18);
+  --color-footer-text: rgba(255, 250, 218, 0.88);
   --radius-pil: 9999px;
 
   --font-heading: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -28,15 +33,16 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   height: 40px;
-  padding: 12px 24px;
+  padding: 8px 18px;
   border-radius: var(--radius-pil);
   background-color: var(--color-secondary);
   color: var(--color-text);
   font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.5;
   white-space: nowrap;
 }
 
@@ -47,8 +53,8 @@ body {
 }
 
 .header-actions__profile img {
-  width: 24px;
-  height: 24px;
+  width: 16px;
+  height: 16px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -104,20 +110,21 @@ h1, h2, h3, p, figure { margin: 0; }
 body > header {
   width: 100%;
   background-color: var(--color-primary);
-  padding: 10px 32px;
+  padding: 14px 48px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 3px 10px var(--color-shadow);
+  line-height: 1.5;
 }
 
 body > header > a img {
-  height: 46px;
+  height: 60px;
   width: auto;
 }
 
@@ -143,10 +150,11 @@ body > header nav[aria-label="Navigasi utama"] a {
   font-family: var(--font-heading);
   font-size: 1rem;
   font-weight: 500;
+  transition: all 0.2s ease;
 }
 
 body > header nav[aria-label="Navigasi utama"] a:hover {
-  background-color: rgba(255, 255, 255, 0.14);
+  background-color: var(--color-hover-light);
   color: var(--color-secondary);
 }
 
@@ -159,7 +167,7 @@ body > header nav[aria-label="Navigasi utama"] a[aria-current="page"] {
 body > header .search { flex-shrink: 0; }
 .search__input {
   width: 260px;
-  height: 42px;
+  height: 38px;
   border: 0;
   border-radius: var(--radius-pil);
   background: var(--color-white);
@@ -173,6 +181,7 @@ body > header .search { flex-shrink: 0; }
 body > header nav[aria-label="Aksi pengguna"] a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   padding: 8px 18px;
   border-radius: var(--radius-pil);
@@ -181,22 +190,19 @@ body > header nav[aria-label="Aksi pengguna"] a {
   font-family: var(--font-heading);
   font-size: 0.88rem;
   font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+body > header nav[aria-label="Aksi pengguna"] a img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
 }
 
 body > header nav[aria-label="Aksi pengguna"] a:hover,
 body > header nav[aria-label="Aksi pengguna"] a[aria-current="page"] {
   background-color: var(--color-white);
   color: var(--color-primary);
-}
-
-/* Tombol lonceng (lingkaran): dipilih lewat aria-label, bukan li:first-child */
-body > header nav[aria-label="Aksi pengguna"] a[aria-label="Notifikasi"] {
-  width: 38px;
-  height: 38px;
-  padding: 0;
-  border-radius: 50%;
-  background-color: var(--color-secondary);
-  justify-content: center;
 }
 
 /* ===== Hero ===== */
@@ -373,45 +379,47 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-label="Notifikasi"] {
 
 /* ===== Footer ===== */
 .site-footer {
+  padding: 48px 48px 24px;
   background: var(--color-primary);
-  color: var(--color-bg);
-  padding: 42px 41px 22px 35px;
+  color: var(--color-footer-text);
+  line-height: 1.5;
 }
-.site-footer__main {
+.site-footer__main,
+.site-footer__bottom {
   display: grid;
-  grid-template-columns: 309px 230px 235px 225px 1fr;
-  align-items: start;
-  padding-bottom: 36px;
-  border-bottom: 1px solid var(--color-secondary);
+  grid-template-columns: 1.6fr repeat(4, 1fr);
+  gap: 28px;
 }
-.footer-brand__text {
-  font-size: 20px;
-  line-height: 24px;
-  width: 260px;
-  margin-top: 4px;
+
+.footer-brand > img { height: 70px; width: auto; margin-bottom: 12px; }
+.footer-brand__text { max-width: 240px; margin-bottom: 16px; }
+.footer-social { display: flex; gap: 8px; }
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
 }
-.footer-social { display: flex; align-items: center; gap: 36px; margin-top: 22px; padding-left: 5px; }
-.footer-social a { display: block; }
+.footer-social img { width: 30px; height: 30px; object-fit: contain; }
 
 .footer-col__title {
+  margin-bottom: 12px;
   font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 20px;
+  font-size: 1.25rem;
   color: var(--color-secondary);
 }
-.footer-col__list { margin-top: 12px; display: flex; flex-direction: column; gap: 9px; }
-.footer-col__list a { font-size: 20px; line-height: 24px; display: block; }
-.footer-col--company, .footer-col--feature { padding-top: 6px; }
-.footer-col--feature .footer-col__list { gap: 12px; }
+.footer-col__list { display: flex; flex-direction: column; gap: 8px; }
+.footer-col__list a { transition: all 0.2s ease; }
+.footer-col__list a:hover { color: var(--color-secondary); }
 
 .site-footer__bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 21px;
-  font-size: 20px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-line-light);
 }
-.site-footer__bottom small { font-size: 20px; }
+.site-footer__bottom > :first-child { grid-column: 1 / 4; font-size: 1rem; }
+.site-footer__bottom > :last-child { grid-column: 4 / 6; text-align: right; }
 
 /* ===== Responsive ===== */
 @media (max-width: 1280px) {
@@ -424,7 +432,6 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-label="Notifikasi"] {
 }
 
 @media (max-width: 1024px) {
-  body > header { padding: 14px 24px; }
   body > header .search { flex: 1 1 240px; }
   .search__input { width: 100%; }
   .hero { height: auto; flex-direction: column; align-items: flex-start; padding: 48px 32px; gap: 32px; }
@@ -433,16 +440,28 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-label="Notifikasi"] {
   .categories, .latest { padding-left: 32px; padding-right: 32px; }
   .categories__list, .product-grid { grid-template-columns: repeat(2, 1fr); }
   .cta { margin: 48px 32px 24px; }
-  .site-footer__main { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+}
+
+@media (max-width: 920px) {
+  body > header { justify-content: center; padding: 14px 20px; }
+  body > header nav[aria-label="Navigasi utama"] { margin: 0; }
+  .site-footer { padding: 36px 24px 20px; }
+  .site-footer__main { grid-template-columns: repeat(2, 1fr); }
+  .footer-brand,
+  .site-footer__bottom > * { grid-column: 1 / -1; }
+  .site-footer__bottom > :first-child,
+  .site-footer__bottom > :last-child { grid-column: 1 / -1; text-align: left; }
 }
 
 @media (max-width: 640px) {
   .hero__title { font-size: 40px; line-height: 42px; }
   .hero__actions { flex-wrap: wrap; }
-  body > header { padding: 12px 16px; }
   .categories__list, .product-grid { grid-template-columns: 1fr; }
   .cta { flex-direction: column; align-items: flex-start; height: auto; padding: 32px 24px; gap: 20px; }
   .cta__title { font-size: 26px; }
+}
+
+@media (max-width: 560px) {
+  body > header { position: static; }
   .site-footer__main { grid-template-columns: 1fr; }
-  .site-footer__bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
 }

@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Peta Titik COD Kampus — KaMaUNJ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="peta.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li>
+            <a
+              href="homepage.html"
+              class="brand-logo"
+              aria-label="KaMaUNJ Beranda"
+            >
+              <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ" />
+            </a>
+          </li>
+          <li><a href="homepage.html" class="nav-link">Beranda</a></li>
+          <li>
+            <a href="jelajah.html" class="nav-link is-active">Jelajah</a>
+          </li>
+          <li><a href="favorit.html" class="nav-link">Favorit</a></li>
+          <li><a href="chat.html" class="nav-link">Chat &amp; Tawaran</a></li>
+        </ul>
+
+        <ul class="nav-actions">
+          <li>
+            <button type="button" class="icon-pill-btn" aria-label="Notifikasi">
+              <img src="img/icon/notif.png" alt="Notifikasi" />
+            </button>
+          </li>
+          <li>
+            <a href="jual_barang.html" class="pill-btn pill-btn-accent">
+              <img src="img/icon/tambah.png" alt="" />
+              <span>Jual</span>
+            </a>
+          </li>
+          <li>
+            <a href="profil_depan.html" class="pill-btn pill-btn-accent">
+              <img src="img/icon/profile.png" alt="" />
+              <span>Profil Saya</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="cod-main">
+      <!-- State filter area & titik COD (murni CSS via :checked) -->
+      <input
+        type="radio"
+        name="filter-area"
+        id="filter-semua"
+        class="cod-radio"
+        checked
+      />
+      <input
+        type="radio"
+        name="filter-area"
+        id="filter-gedung"
+        class="cod-radio"
+      />
+      <input
+        type="radio"
+        name="filter-area"
+        id="filter-parkir"
+        class="cod-radio"
+      />
+
+      <input
+        type="radio"
+        name="titik-cod"
+        id="titik-perpus"
+        class="cod-radio"
+        checked
+      />
+      <input
+        type="radio"
+        name="titik-cod"
+        id="titik-parkir"
+        class="cod-radio"
+      />
+      <input
+        type="radio"
+        name="titik-cod"
+        id="titik-gedung-l"
+        class="cod-radio"
+      />
+
+      <section class="cod-topbar" aria-label="Navigasi kembali dan filter area">
+        <a href="jelajah.html" class="back-link">&larr; Kembali</a>
+
+        <ul class="area-filters" aria-label="Filter area COD">
+          <li>
+            <label for="filter-semua" class="filter-pill">Semua area</label>
+          </li>
+          <li>
+            <label for="filter-gedung" class="filter-pill">Area Gedung</label>
+          </li>
+          <li>
+            <label for="filter-parkir" class="filter-pill">Area Parkir</label>
+          </li>
+        </ul>
+      </section>
+
+      <section class="cod-layout" aria-label="Peta dan daftar titik COD kampus">
+        <figure class="map-card">
+          <div class="map-stage">
+            <iframe
+              class="map-frame map-perpus"
+              title="Peta Perpustakaan UNJ"
+              src="https://maps.google.com/maps?q=UPT+Perpustakaan+Universitas+Negeri+Jakarta+Kampus+A&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <iframe
+              class="map-frame map-parkir"
+              title="Peta Parkir Spiral UNJ"
+              src="https://maps.google.com/maps?q=Parkir+Spiral+UNJ+Rawamangun&amp;t=&amp;z=18&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <iframe
+              class="map-frame map-gedung-l"
+              title="Peta Gedung L UNJ"
+              src="https://maps.google.com/maps?q=Gedung+L+Fakultas+Teknik+Universitas+Negeri+Jakarta&amp;t=&amp;z=18&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+
+          <figcaption class="map-caption">
+            <p class="caption-item cap-perpus">
+              <span>Perpustakaan UNJ &mdash; Kampus A UNJ, Jl. Rawamangun Muka</span>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=UPT+Perpustakaan+Universitas+Negeri+Jakarta+Kampus+A"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka di Google Maps &nearr;
+              </a>
+            </p>
+            <p class="caption-item cap-parkir">
+              <span>Parkir Spiral &mdash; Gedung Parkir Spiral, Kampus A UNJ</span>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=Parkir+Spiral+UNJ+Rawamangun"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka di Google Maps &nearr;
+              </a>
+            </p>
+            <p class="caption-item cap-gedung-l">
+              <span>Gedung L &mdash; Fakultas Teknik, Kampus A UNJ</span>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=Gedung+L+Fakultas+Teknik+Universitas+Negeri+Jakarta"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Buka di Google Maps &nearr;
+              </a>
+            </p>
+          </figcaption>
+        </figure>
+
+        <aside class="cod-sidebar">
+          <section class="cod-panel" aria-labelledby="judul-daftar-cod">
+            <h1 id="judul-daftar-cod" class="panel-title">Daftar titik COD</h1>
+
+            <ul class="cod-list">
+              <li class="cod-item item-perpus area-gedung">
+                <label for="titik-perpus" class="cod-item-trigger">
+                  <strong class="cod-item-name">Perpustakaan UNJ</strong>
+                  <span class="cod-item-meta">
+                    Ramai, ada CCTV &middot; (08.00 - 16.00)
+                  </span>
+                </label>
+                <a href="#konfirmasi-perpus" class="select-spot-btn">
+                  Pilih titik ini
+                </a>
+              </li>
+
+              <li class="cod-item item-parkir area-parkir">
+                <label for="titik-parkir" class="cod-item-trigger">
+                  <strong class="cod-item-name">Parkir Spiral</strong>
+                  <span class="cod-item-meta">Sepi, gelap &middot; (24 jam)</span>
+                </label>
+                <a href="#konfirmasi-parkir" class="select-spot-btn">
+                  Pilih titik ini
+                </a>
+              </li>
+
+              <li class="cod-item item-gedung-l area-gedung">
+                <label for="titik-gedung-l" class="cod-item-trigger">
+                  <strong class="cod-item-name">Gedung L</strong>
+                  <span class="cod-item-meta">
+                    Ramai, penerangan cukup &middot; (08.00 - 16.00)
+                  </span>
+                </label>
+                <a href="#konfirmasi-gedung-l" class="select-spot-btn">
+                  Pilih titik ini
+                </a>
+              </li>
+            </ul>
+
+            <p id="konfirmasi-perpus" class="cod-status">
+              Titik COD terpilih: Perpustakaan UNJ
+            </p>
+            <p id="konfirmasi-parkir" class="cod-status">
+              Titik COD terpilih: Parkir Spiral
+            </p>
+            <p id="konfirmasi-gedung-l" class="cod-status">
+              Titik COD terpilih: Gedung L
+            </p>
+          </section>
+
+          <section
+            class="cod-panel tips-panel"
+            aria-labelledby="judul-tips-keamanan"
+          >
+            <h2 id="judul-tips-keamanan" class="tips-title">Tips keamanan</h2>
+            <ol class="tips-list">
+              <li>Bertemu di siang hari dan tempat ramai</li>
+              <li>Ajak teman</li>
+              <li>Cek barang sebelum bayar</li>
+              <li>Jangan bagikan data pribadi berlebihan</li>
+              <li>Laporkan jika ada yang mencurigakan</li>
+            </ol>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <section class="footer-grid" aria-label="Tautan footer KaMaUNJ">
+        <section class="footer-brand">
+          <a href="homepage.html" aria-label="KaMaUNJ Beranda">
+            <img
+              src="img/logo/logo_kecil.png"
+              alt="Logo KaMaUNJ"
+              class="footer-logo"
+            />
+          </a>
+          <p class="footer-tagline">
+            Jual beli barang preloved antar mahasiswa UNJ.
+          </p>
+          <ul class="social-list" aria-label="Media sosial KaMaUNJ">
+            <li>
+              <a href="#" class="social-btn" aria-label="Instagram KaMaUNJ">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1"></circle>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="social-btn" aria-label="Pesan KaMaUNJ">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"
+                  ></path>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                href="pengaturan_dan_kontak.html"
+                class="social-btn"
+                aria-label="Lokasi KaMaUNJ"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"
+                  ></path>
+                  <circle cx="12" cy="10" r="2.5"></circle>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                href="pengaturan_dan_kontak.html"
+                class="social-btn"
+                aria-label="Email KaMaUNJ"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                  <path d="M3 7l9 6 9-6"></path>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="footer-heading">Perusahaan</h3>
+          <ul class="footer-links">
+            <li><a href="#">Tentang</a></li>
+            <li><a href="#">Tim pengembang</a></li>
+            <li><a href="pengaturan_dan_kontak.html">Kontak</a></li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="footer-heading">Fitur</h3>
+          <ul class="footer-links">
+            <li><a href="jelajah.html">Jelajah barang</a></li>
+            <li><a href="chat.html">Chat dan tawaran</a></li>
+            <li><a href="peta.html">Titik COD kampus</a></li>
+            <li><a href="jual_barang.html">Jual barang</a></li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="footer-heading">Bantuan</h3>
+          <ul class="footer-links">
+            <li><a href="#">Pusat bantuan</a></li>
+            <li><a href="#judul-tips-keamanan">Cara COD aman</a></li>
+            <li><a href="#">Panduan jual beli</a></li>
+            <li><a href="pengaturan_dan_kontak.html">Lapor masalah</a></li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="footer-heading">Kebijakan</h3>
+          <ul class="footer-links">
+            <li><a href="#">Kebijakan privasi</a></li>
+            <li><a href="#">Syarat dan ketentuan</a></li>
+            <li><a href="registrasi.html">Verifikasi KTM</a></li>
+            <li><a href="#">Komunitas</a></li>
+          </ul>
+        </section>
+      </section>
+
+      <section class="footer-bottom" aria-label="Informasi hak cipta">
+        <p>2026 KaMaUNJ. Universitas Negeri Jakarta</p>
+        <p>Bahasa Indonesia</p>
+      </section>
+    </footer>
+  </body>
+</html>

@@ -162,7 +162,7 @@ body > header nav[aria-label="Aksi pengguna"] a:hover {
 
 
 /* ===== Aksi header (ukuran sama dengan chat tawaran pembeli) ===== */
-body > header nav[aria-label="Aksi pengguna"] li { display: flex; } /* agar ketiga tombol sejajar */
+body > header nav[aria-label="Aksi pengguna"] li { display: flex; }
 body > header nav[aria-label="Aksi pengguna"] a.aksi-notif { width: 38px; height: 38px; padding: 0; }
 body > header nav[aria-label="Aksi pengguna"] a.aksi-notif img { width: 18px; height: 18px; }
 .aksi-jual__plus {

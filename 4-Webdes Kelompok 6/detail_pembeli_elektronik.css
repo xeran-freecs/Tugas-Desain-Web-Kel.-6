@@ -720,3 +720,49 @@ button {
     grid-template-columns: 1fr;
   }
 }
+/* ==========================================================================
+14. PERBAIKAN AGAR SESUAI DESAIN
+   ========================================================================== */
+/* Urutan kolom kanan */
+.detail-side { gap: 16px; }
+.detail-side > * { order: 6; }
+.detail-side > :has(.offer__name) { order: 1; }
+.detail-side > :has(.status__card) { order: 2; }
+.detail-side > .cod { order: 3; }
+.detail-side > .tips { order: 4; }
+.detail-side > .seller { order: 5; }
+.detail-side > .report-link { order: 7; }
+
+/* Gaya kartu */
+.detail-page .panel {
+  border: 1px solid #9A9A9A;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+.detail-side .panel:not(.cod, .seller) { padding: 20px 22px; }
+.detail-side .seller { padding: 14px 18px; }
+
+/* Label status barang */
+.offer__badges .badge {
+  min-width: 100px;
+  border-radius: 7px;
+  text-align: center;
+}
+.offer__badges .badge--filled {
+  background: #B4C7B8;
+  color: var(--teks);
+}
+
+/* Kolom tawaran dan tombol */
+.offer__input { border-radius: 10px; }
+.offer__actions .btn-sq {
+  flex: 0 0 auto;
+  min-width: 108px;
+  height: 36px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+}
+.offer__actions .btn-sq:first-child {
+  background: var(--kuning);
+  color: var(--teks);
+}
+.offer__actions .btn-sq:first-child:hover { background: var(--kuning-hover); }

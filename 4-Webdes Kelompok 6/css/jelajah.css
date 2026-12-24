@@ -9,6 +9,7 @@
   --putih: #FFFFFF;
   --abu-border: #8C8C8C;
   --abu-teks-redup: #5C5C5C;
+  --hitam-teks: #000000; 
 
   --font-judul: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-isi: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -74,7 +75,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
 }
 
 .brand img {
@@ -132,7 +133,8 @@ a {
 }
 
 .header-actions .btn {
-  padding: 8px 18px;
+  padding: 0px 18px;
+  height: 38px;
 }
 
 .header-actions .btn:hover,
@@ -144,13 +146,18 @@ a {
 .header-actions__bell {
   width: 38px;
   height: 38px;
-  border-radius: 50%;
+  border-radius: var(--radius-pil);
 }
 
 .header-actions img {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   object-fit: contain;
+}
+
+.header-actions__bell:hover {
+  background-color: var(--putih);
+  color: var(--hijau-utama);
 }
 
 
@@ -471,11 +478,13 @@ a {
 
 .site-footer__bottom {
   margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .site-footer__bottom > * {
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 0;
+  border-top: 0;
   font-size: 1rem;
 }
 
@@ -487,6 +496,30 @@ a {
   grid-column: 4 / 6;
   text-align: right;
 }
+
+:focus-visible { outline: 3px solid var(--kuning-aksen); outline-offset: 2px; }
+.catalog :focus-visible { outline-color: var(--hijau-utama); }
+
+.aksi-jual__plus {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  font-size: 0;
+}
+.aksi-jual__plus::before,
+.aksi-jual__plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 13px;
+  height: 1.5px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+.aksi-jual__plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+
+
 
 
 @media (max-width: 1024px) {
@@ -500,6 +533,15 @@ a {
 }
 
 @media (max-width: 920px) {
+
+  .main-nav {
+    margin: 0;
+  }
+
+  .site-footer__bottom > * + * {
+    margin-top: 0
+  }
+
   .site-header {
     padding: 14px 20px;
     justify-content: center;
@@ -536,6 +578,9 @@ a {
 }
 
 @media (max-width: 560px) {
+  .site-header {
+    position: static;
+  }
   .site-footer__main,
   .site-footer__bottom {
     grid-template-columns: 1fr;

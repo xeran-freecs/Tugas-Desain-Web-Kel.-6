@@ -103,7 +103,7 @@ main > section:first-of-type > p a {
   font-weight: 700;
 }
 
-/* ===== Lapak Saya ===== */
+
 main > section:nth-of-type(2) h2 { padding: 8px 12px 20px; }
 
 main > section:nth-of-type(2) li {
@@ -266,11 +266,15 @@ body > header nav[aria-label="Aksi pengguna"] a {
   font-size: 0.88rem;
   font-weight: 600;
 }
-body > header nav[aria-label="Aksi pengguna"] a:hover,
-body > header nav[aria-label="Aksi pengguna"] a[aria-current="page"] {
+
+body > header nav[aria-label="Aksi pengguna"] a:hover {
   background: var(--putih);
   color: var(--hijau-utama);
 }
+body > header nav[aria-label="Aksi pengguna"] a[aria-current="page"] {
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.35);
+}
+
 body > header nav[aria-label="Aksi pengguna"] a img { width: 18px; height: 18px; object-fit: contain; }
 body > header nav[aria-label="Aksi pengguna"] a[aria-label="Notifikasi"] { width: 38px; padding: 0; }
 

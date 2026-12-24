@@ -1,6 +1,4 @@
-/* ==========================================================================
-1. VARIABEL WARNA & TIPOGRAFI (ROOT)
-   ========================================================================== */
+
 :root {
   --hijau-utama: #1D562F;
   --hijau-utama-hover: #164324;
@@ -20,9 +18,7 @@
   --radius-kartu: 16px;
 }
 
-/* ==========================================================================
-2. RESET & KONFIGURASI DASAR
-   ========================================================================== */
+
 *,
 *::before,
 *::after {
@@ -52,20 +48,16 @@ a {
   transition: all 0.2s ease;
 }
 
-/* ==========================================================================
-3. TATA LETAK SPLIT-SCREEN UTAMA (MASUK, DAFTAR, REGISTRASI, VERIFIKASI)
-   ========================================================================== */
+
 main {
   display: flex;
   min-height: 100vh;
   width: 100%;
 }
 
-/* ==========================================================================
-4. PANEL KIRI: IDENTITAS MEREK & STEPPER (<aside>)
-   ========================================================================== */
+
 main > aside {
-  width: 38.2%; /* Proporsi 490px dari 1280px pada desain Figma */
+  width: 38.2%; 
   min-width: 360px;
   background-color: var(--hijau-utama);
   color: var(--putih);
@@ -87,7 +79,7 @@ main > aside figure img {
   height: auto;
 }
 
-/* Daftar Tahapan (Stepper 1 - 4) */
+
 main > aside ol {
   list-style: none;
   counter-reset: tahap-counter;
@@ -120,7 +112,7 @@ main > aside ol li a:hover {
   color: var(--kuning-aksen);
 }
 
-/* Lingkaran Nomor Stepper */
+
 main > aside ol li::before {
   content: counter(tahap-counter);
   width: 34px;
@@ -137,7 +129,7 @@ main > aside ol li::before {
   transition: all 0.2s ease;
 }
 
-/* Status Tahap Aktif */
+
 main > aside ol li[aria-current="step"] {
   font-weight: 600;
   color: var(--putih);
@@ -149,9 +141,7 @@ main > aside ol li[aria-current="step"]::before {
   color: var(--hitam-teks);
 }
 
-/* ==========================================================================
-5. PANEL KANAN: WADAH KONTEN AUTENTIKASI (<section>)
-   ========================================================================== */
+
 main > aside + section {
   flex: 1;
   background-color: var(--krem-latar);
@@ -162,7 +152,6 @@ main > aside + section {
   padding: 48px 40px;
 }
 
-/* Pembatas Lebar Konten Formulir (Masuk, Daftar, Registrasi) */
 main > aside + section h1,
 main > aside + section h2,
 main > aside + section form {
@@ -188,14 +177,12 @@ main > aside + section h2 {
   padding-left: 16px;
 }
 
-/* Jarak Judul Khusus Halaman Registrasi (tanpa <h2>) */
+
 main > aside + section h1:has(+ form) {
   margin-bottom: 24px;
 }
 
-/* ==========================================================================
-6. FORMULIR, INPUT TEKS, IKON & UNGGAH KTM
-   ========================================================================== */
+
 form fieldset {
   border: none;
   padding: 0;
@@ -206,7 +193,6 @@ main > aside + section form fieldset {
   padding-left: 16px;
 }
 
-/* Sembunyikan legend secara visual pada form autentikasi */
 main > aside + section form legend {
   position: absolute;
   width: 1px;
@@ -216,7 +202,7 @@ main > aside + section form legend {
   white-space: nowrap;
 }
 
-/* Wadah Setiap Baris Input (<p>) */
+
 form p {
   position: relative;
   margin-bottom: 18px;
@@ -268,7 +254,7 @@ form textarea:focus {
   box-shadow: 0 0 0 3px rgba(29, 86, 47, 0.15);
 }
 
-/* Ikon di Sisi Kanan Dalam Kotak Input */
+
 form p img {
   position: absolute;
   right: 15px;
@@ -279,7 +265,7 @@ form p img {
   opacity: 0.85;
 }
 
-/* Kotak Area Unggah KTM (<input type="file">) pada registrasi.html */
+
 form input[type="file"] {
   width: 100%;
   min-height: 112px;
@@ -321,15 +307,13 @@ form input[type="file"]::file-selector-button:hover {
   color: var(--putih);
 }
 
-/* ==========================================================================
-7. TOMBOL SUBMIT & TAUTAN BAWAH FORMULIR AUTENTIKASI
-   ========================================================================== */
+
 main > aside + section form p:last-child {
   margin-top: 26px;
   margin-bottom: 14px;
 }
 
-/* Tombol Hijau Utama (Masuk & Daftar) */
+
 form button[type="submit"] {
   width: 100%;
   height: 44px;
@@ -353,7 +337,7 @@ form button[type="submit"]:active {
   transform: scale(0.99);
 }
 
-/* Tombol Kuning Khusus Halaman Registrasi ("Verifikasi") */
+
 form[action="status_verifikasi.html"] button[type="submit"] {
   background-color: var(--kuning-aksen);
   color: var(--hitam-teks);
@@ -363,7 +347,7 @@ form[action="status_verifikasi.html"] button[type="submit"]:hover {
   background-color: var(--kuning-aksen-hover);
 }
 
-/* Teks "Belum punya akun? Daftar" & "Sudah punya akun? Masuk" */
+
 main > aside + section > form + p {
   width: 100%;
   max-width: 470px;
@@ -382,9 +366,7 @@ main > aside + section > form + p a:hover {
   text-decoration: underline;
 }
 
-/* ==========================================================================
-8. HALAMAN STATUS VERIFIKASI & VERIFIKASI BERHASIL (TANPA <form>)
-   ========================================================================== */
+
 main > aside + section > figure {
   width: 104px;
   height: 104px;
@@ -459,9 +441,7 @@ main > aside + section > figure ~ p:last-child:not(:has(a)) {
   margin-bottom: 0;
 }
 
-/* ==========================================================================
-9. HEADER NAVBAR UTAMA (PROFIL, PENGATURAN, & LAPAK SAYA 1-3)
-   ========================================================================== */
+
 body > header {
   width: 100%;
   background-color: var(--hijau-utama);
@@ -490,7 +470,7 @@ body > header nav ul {
   gap: 8px;
 }
 
-/* Navigasi Tengah (Beranda, Jelajah, Favorit, Chat & Tawaran) */
+
 body > header nav[aria-label="Navigasi utama"]{
   margin-left: 24px;
   margin-right: auto;
@@ -517,7 +497,7 @@ body > header nav[aria-label="Navigasi utama"] a[aria-current="page"] {
   font-weight: 700;
 }
 
-/* Navigasi Aksi Kanan (Notifikasi, + Jual, Profil Saya) */
+
 body > header nav[aria-label="Aksi pengguna"] a {
   display: inline-flex;
   align-items: center;
@@ -562,9 +542,7 @@ body > header nav[aria-label="Aksi pengguna"] img {
   object-fit: contain;
 }
 
-/* ==========================================================================
-10. LAYOUT UTAMA HALAMAN DENGAN HEADER (PROFIL, PENGATURAN, LAPAK SAYA)
-   ========================================================================== */
+
 body > header + main {
   display: block;
   max-width: 1120px;
@@ -573,7 +551,7 @@ body > header + main {
   padding: 36px 24px 64px;
 }
 
-/* Navigasi Kembali (<- Kembali) */
+
 nav[aria-label="Navigasi kembali"] {
   margin-bottom: 22px;
 }
@@ -593,10 +571,7 @@ nav[aria-label="Navigasi kembali"] a:hover {
   color: var(--hijau-utama);
 }
 
-/* ==========================================================================
-11. HALAMAN PROFIL DEPAN (profil.html)
-   ========================================================================== */
-/* Kartu Identitas Mahasiswa (Bagian Atas) */
+
 body > header + main > section[aria-labelledby="nama-pengguna"] {
   width: 100%;
   background-color: var(--putih);
@@ -665,7 +640,7 @@ section[aria-labelledby="nama-pengguna"] > p a:hover {
   transform: translateY(-1px);
 }
 
-/* Grid 3 Kartu Bawah Profil: Lapak Saya, Favorit, Layanan & Pengaduan */
+
 body > header + main:has(> section[aria-labelledby="nama-pengguna"]) {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr;
@@ -698,7 +673,7 @@ section[aria-labelledby="judul-layanan"] h2 {
   margin-bottom: 16px;
 }
 
-/* Daftar Item Lapak Saya */
+
 section[aria-labelledby="judul-lapak-saya"] ul {
   list-style: none;
   display: flex;
@@ -737,7 +712,7 @@ section[aria-labelledby="judul-lapak-saya"] article p {
   color: var(--hijau-utama);
 }
 
-/* Pill Status Barang pada Kartu Lapak Saya */
+
 section[aria-labelledby="judul-lapak-saya"] article a {
   padding: 5px 14px;
   border-radius: var(--radius-pil);
@@ -758,7 +733,7 @@ section[aria-labelledby="judul-lapak-saya"] article a[href="lapak_saya_3.html"] 
   color: var(--abu-teks-redup);
 }
 
-/* Kartu Favorit */
+
 section[aria-labelledby="judul-favorit"] ul {
   list-style: none;
   display: grid;
@@ -774,7 +749,7 @@ section[aria-labelledby="judul-favorit"] li img {
   border: 1px solid #E5E2D0;
 }
 
-/* Kartu Layanan & Pengaduan */
+
 section[aria-labelledby="judul-layanan"] p {
   font-size: 0.88rem;
   color: var(--abu-teks-redup);
@@ -796,9 +771,7 @@ section[aria-labelledby="judul-layanan"] p a:hover {
   background-color: var(--hijau-utama-hover);
 }
 
-/* ==========================================================================
-12. HALAMAN PENGATURAN & KONTAK (pengaturan_kontak.html)
-   ========================================================================== */
+
 form[aria-label="Formulir Pengaturan dan Kontak"] {
   max-width: 780px;
   margin: 0 auto;
@@ -827,7 +800,7 @@ form[aria-label="Formulir Pengaturan dan Kontak"] legend {
   border-bottom: 1px solid #EAE6D3;
 }
 
-/* Baris Switch Notifikasi */
+
 form[aria-label="Formulir Pengaturan dan Kontak"] fieldset:last-of-type p {
   clear: both;
   width: 100%;
@@ -850,7 +823,7 @@ form[aria-label="Formulir Pengaturan dan Kontak"] input[type="checkbox"] {
   cursor: pointer;
 }
 
-/* Tombol Simpan & Batal */
+
 form[aria-label="Formulir Pengaturan dan Kontak"] > p:last-child {
   display: flex;
   align-items: center;
@@ -890,9 +863,7 @@ form[aria-label="Formulir Pengaturan dan Kontak"] > p:last-child a:hover {
   background-color: #F2EFE0;
 }
 
-/* ==========================================================================
-13. HALAMAN LAPAK SAYA 1, 2, DAN 3 (lapak_saya_1.html - lapak_saya_3.html)
-   ========================================================================== */
+
 main > article[aria-labelledby="judul-barang"] {
   max-width: 860px;
   margin: 0 auto;
@@ -903,7 +874,7 @@ main > article[aria-labelledby="judul-barang"] {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
 }
 
-/* Galeri 2 Foto Produk Sejajar */
+
 article[aria-labelledby="judul-barang"] > figure {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -920,7 +891,7 @@ article[aria-labelledby="judul-barang"] > figure img {
   background-color: #F7F7F7;
 }
 
-/* Header Info Barang & Badge Status */
+
 article[aria-labelledby="judul-barang"] > header {
   display: flex;
   flex-wrap: wrap;
@@ -975,7 +946,7 @@ article[aria-labelledby="judul-barang"] > header > p a {
   color: var(--hitam-teks);
 }
 
-/* Tab Ubah Status (Tersedia / Dipesan / Terjual) */
+
 nav[aria-label="Ubah status lapak"] {
   margin-bottom: 22px;
 }
@@ -1012,7 +983,7 @@ nav[aria-label="Ubah status lapak"] a[aria-current="page"] {
   color: var(--putih);
 }
 
-/* Banner Status Lapak Saya 1 */
+
 article[aria-labelledby="judul-barang"] > aside[aria-label="Informasi status barang"] {
   display: flex;
   flex-wrap: wrap;
@@ -1041,7 +1012,7 @@ article[aria-labelledby="judul-barang"] > aside[aria-label="Informasi status bar
   font-weight: 600;
 }
 
-/* Form Edit Lapak (Lapak Saya 1) */
+
 #form-edit-lapak {
   padding: 20px;
   border-radius: 14px;
@@ -1072,7 +1043,7 @@ article[aria-labelledby="judul-barang"] > aside[aria-label="Informasi status bar
   height: 40px;
 }
 
-/* Kartu Pesanan Aktif (Lapak Saya 2) */
+
 section[aria-labelledby="judul-pesanan-aktif"] {
   padding: 22px;
   margin-bottom: 18px;
@@ -1105,7 +1076,7 @@ section[aria-labelledby="judul-pesanan-aktif"] > p:first-of-type img {
   flex-shrink: 0;
 }
 
-/* Tombol Lanjut ke WhatsApp */
+
 section[aria-labelledby="judul-pesanan-aktif"] > p:nth-of-type(2) {
   margin-bottom: 12px;
 }
@@ -1128,7 +1099,7 @@ section[aria-labelledby="judul-pesanan-aktif"] > p:nth-of-type(2) a:hover {
   background-color: var(--hijau-utama-hover);
 }
 
-/* Tombol Tandai Selesai COD & Batalkan Pemesanan */
+
 section[aria-labelledby="judul-pesanan-aktif"] > p:nth-of-type(3) {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1159,7 +1130,6 @@ section[aria-labelledby="judul-pesanan-aktif"] > p:nth-of-type(3) a:last-child {
   color: var(--hitam-teks);
 }
 
-/* Catatan Bawah Lapak Saya 2 */
 article[aria-labelledby="judul-barang"] > section[aria-labelledby="judul-pesanan-aktif"] + p {
   padding: 12px 16px;
   margin-bottom: 18px;
@@ -1171,7 +1141,7 @@ article[aria-labelledby="judul-barang"] > section[aria-labelledby="judul-pesanan
   color: var(--abu-teks-redup);
 }
 
-/* Ringkasan Transaksi & Penilaian Pembeli (Lapak Saya 3) */
+
 section[aria-labelledby="judul-ringkasan"],
 section[aria-labelledby="judul-penilaian"] {
   padding: 20px 22px;
@@ -1206,7 +1176,7 @@ section[aria-labelledby="judul-ringkasan"] dd {
   color: var(--hitam-teks);
 }
 
-/* Bintang Penilaian Pembeli */
+
 section[aria-labelledby="judul-penilaian"] p[aria-label^="Rating"] {
   display: flex;
   align-items: center;
@@ -1228,7 +1198,7 @@ section[aria-labelledby="judul-penilaian"] blockquote {
   color: var(--hitam-teks);
 }
 
-/* Baris Tombol Aksi Bawah (Selesaikan, Arsipkan, Hapus) */
+
 article[aria-labelledby="judul-barang"] > p:last-child {
   display: flex;
   justify-content: flex-end;
@@ -1265,14 +1235,12 @@ article[aria-labelledby="judul-barang"] > p:last-child a[href="profil.html"]:hov
   color: var(--putih);
 }
 
-/* ==========================================================================
-14. HALAMAN FAVORIT (favorit.html)
-   ========================================================================== */
+
 section[aria-labelledby="judul-halaman-favorit"] {
   width: 100%;
 }
 
-/* Sembunyikan judul h1 secara visual sesuai desain Figma namun tetap ramah pembaca layar */
+
 section[aria-labelledby="judul-halaman-favorit"] > h1 {
   position: absolute;
   width: 1px;
@@ -1282,7 +1250,7 @@ section[aria-labelledby="judul-halaman-favorit"] > h1 {
   white-space: nowrap;
 }
 
-/* Grid 3 Kartu Produk Favorit */
+
 section[aria-labelledby="judul-halaman-favorit"] > ul {
   list-style: none;
   display: grid;
@@ -1307,7 +1275,7 @@ section[aria-labelledby="judul-halaman-favorit"] article:hover {
   box-shadow: 0 8px 18px rgba(29, 86, 47, 0.1);
 }
 
-/* Wadah Foto & Tombol Hati di Sudut Kanan Atas */
+
 section[aria-labelledby="judul-halaman-favorit"] figure {
   position: relative;
   margin-bottom: 14px;
@@ -1384,19 +1352,18 @@ section[aria-labelledby="judul-halaman-favorit"] hgroup p strong {
   color: var(--putih);
 }
 
-/* Pill Kuning untuk Kartu ke-2 (Dipesan) */
 section[aria-labelledby="judul-halaman-favorit"] li:nth-child(2) hgroup p strong {
   background-color: var(--kuning-aksen);
   color: var(--hitam-teks);
 }
 
-/* Pill Abu-abu untuk Kartu ke-3 (Terjual) */
+
 section[aria-labelledby="judul-halaman-favorit"] li:nth-child(3) hgroup p strong {
   background-color: #B8B8B8;
   color: var(--hitam-teks);
 }
 
-/* Harga & Nama Penjual */
+
 section[aria-labelledby="judul-halaman-favorit"] article > p:first-of-type {
   font-size: 0.92rem;
   color: var(--hitam-teks);
@@ -1408,7 +1375,7 @@ section[aria-labelledby="judul-halaman-favorit"] article > p:last-of-type {
   color: var(--abu-teks-redup);
 }
 
-/* Tombol "Hapus dari Favorit" di Bawah Grid Kartu */
+
 section[aria-labelledby="judul-halaman-favorit"] > p:last-child button {
   padding: 10px 22px;
   border: 1.5px solid rgba(29, 86, 47, 0.35);
@@ -1429,9 +1396,7 @@ section[aria-labelledby="judul-halaman-favorit"] > p:last-child button:hover {
   background-color: #FFF5F5;
 }
 
-/* ==========================================================================
-15. FOOTER UTAMA KAMAUNJ (PROFIL, PENGATURAN, FAVORIT, & LAPAK SAYA 1-3)
-   ========================================================================== */
+
 body > footer {
   width: 100%;
   background-color: var(--hijau-utama);
@@ -1518,9 +1483,7 @@ body > footer > p:last-of-type {
   text-align: right;
 }
 
-/* ==========================================================================
-16. RESPONSIF UNTUK LAYAR TABLET & PONSEL (SEMUA HALAMAN)
-   ========================================================================== */
+
 @media (max-width: 920px) {
   body > header {
     padding: 14px 20px;
@@ -1610,5 +1573,3 @@ body > footer > p:last-of-type {
     grid-template-columns: 1fr;
   }
 }
-
-

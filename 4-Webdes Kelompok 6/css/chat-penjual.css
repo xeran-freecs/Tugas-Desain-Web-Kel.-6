@@ -1,7 +1,4 @@
-/* KaMaUNJ - Chat & Tawaran (sisi penjual) | frame acuan 1280 px */
-
 :root {
-  /* Warna dasar */
   --color-primary: #1D562F;
   --color-secondary: #FEDC00;
   --color-bg: #FFFADA;
@@ -11,7 +8,6 @@
   --color-muted: #6B6B66;
   --color-shadow: rgba(0, 0, 0, 0.2);
 
-  /* Warna turunan: chat */
   --color-primary-soft: #4A7859;
   --color-secondary-dark: #E9C800;
   --color-secondary-border: #C9A900;
@@ -22,7 +18,6 @@
   --color-soft-green: #BECAB5;
   --color-report-bg: #B2C3B5;
 
-  /* Warna turunan: inbox */
   --color-ink: #2C2B2A;
   --color-thread-active: #E6E3DA;
   --color-pill-yellow: #FFF3A6;
@@ -30,28 +25,23 @@
   --color-status: #FFC300;
   --color-tag-sell: #EEE292;
 
-  /* Warna turunan: kartu tawaran */
   --color-offer-bg: #FFEC78;
   --color-offer-border: #E5A800;
   --color-offer-title: #F58A1F;
   --color-offer-note: #7D7440;
 
-  /* Header & footer (sama dengan homepage) */
   --color-hover-light: rgba(255, 255, 255, 0.14);
   --color-line-light: rgba(255, 255, 255, 0.18);
   --color-footer-text: rgba(255, 250, 218, 0.88);
   --radius-pil: 9999px;
 
-  /* Tipografi */
   --font-heading: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Efek & tata letak */
   --shadow: 0 3px 4px var(--color-shadow);
   --side: max(0px, (100% - 1280px) / 2);
 }
 
-/* ===== Reset ===== */
 *,
 *::before,
 *::after {
@@ -120,7 +110,6 @@ body {
   white-space: nowrap;
 }
 
-/* ===== Header ===== */
 body > header {
   position: sticky;
   top: 0;
@@ -208,7 +197,6 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-label="Notifikasi"] {
   border-radius: 50%;
 }
 
-/* ===== Layout halaman ===== */
 .chat-page {
   display: grid;
   grid-template-columns: 318px minmax(0, 1fr);
@@ -217,7 +205,6 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-label="Notifikasi"] {
   padding: 26px calc(var(--side) + 62px) 73px calc(var(--side) + 60px);
 }
 
-/* ===== Inbox ===== */
 .inbox {
   min-height: 383px;
   padding: 19px 30px 20px 19px;
@@ -399,7 +386,6 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-label="Notifikasi"] {
   background: var(--color-pill-yellow);
 }
 
-/* ===== Panel chat ===== */
 .chat {
   display: flex;
   flex-direction: column;
@@ -462,7 +448,6 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-label="Notifikasi"] {
   height: 20px;
 }
 
-/* Barang yang dibicarakan */
 .chat__product {
   display: flex;
   align-items: center;
@@ -560,7 +545,6 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-label="Notifikasi"] {
   font-weight: 700;
 }
 
-/* Riwayat pesan */
 .chat__messages {
   display: flex;
   flex: 1;
@@ -698,7 +682,6 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-label="Notifikasi"] {
   color: var(--color-white);
 }
 
-/* Kolom ketik */
 .chat__composer {
   display: flex;
   gap: 7px;
@@ -732,7 +715,6 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-label="Notifikasi"] {
   font-weight: 700;
 }
 
-/* ===== Footer ===== */
 .site-footer {
   padding: 48px 48px 24px;
   background: var(--color-primary);
@@ -814,7 +796,6 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-label="Notifikasi"] {
   text-align: right;
 }
 
-/* ===== Responsif ===== */
 @media (max-width: 1150px) {
   .chat-page {
     grid-template-columns: minmax(0, 1fr);

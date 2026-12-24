@@ -40,7 +40,6 @@ a {
   text-decoration: none;
 }
 
-/* Radio tersembunyi (posisi fixed agar halaman tidak lompat saat label diklik) */
 .cod-radio {
   position: fixed;
   top: 0;
@@ -51,7 +50,6 @@ a {
   pointer-events: none;
 }
 
-/* Header & Navbar */
 header.site-header {
   background-color: var(--hijau-utama);
   position: sticky;
@@ -160,7 +158,6 @@ header.site-header nav.navbar .pill-btn-accent:hover {
   background-color: var(--kuning-terang);
 }
 
-/* Main Content */
 .cod-main {
   flex: 1;
   width: 100%;
@@ -197,7 +194,6 @@ header.site-header nav.navbar .pill-btn-accent:hover {
   color: var(--hijau-gelap);
 }
 
-/* Filter Area */
 .area-filters {
   list-style: none;
   display: flex;
@@ -229,7 +225,6 @@ header.site-header nav.navbar .pill-btn-accent:hover {
   border-color: var(--hijau-utama);
 }
 
-/* Filter aktif (pure CSS) */
 .cod-main:has(#filter-semua:checked) label[for="filter-semua"],
 .cod-main:has(#filter-gedung:checked) label[for="filter-gedung"],
 .cod-main:has(#filter-parkir:checked) label[for="filter-parkir"] {
@@ -248,13 +243,11 @@ header.site-header nav.navbar .pill-btn-accent:hover {
   outline-offset: 2px;
 }
 
-/* Menyembunyikan kartu yang tidak sesuai filter */
 .cod-main:has(#filter-gedung:checked) .cod-item:not(.area-gedung),
 .cod-main:has(#filter-parkir:checked) .cod-item:not(.area-parkir) {
   display: none;
 }
 
-/* Map Card */
 .cod-layout {
   align-items: start;
 }
@@ -270,7 +263,6 @@ header.site-header nav.navbar .pill-btn-accent:hover {
   flex-direction: column;
 }
 
-/* Peta ditumpuk dengan visibility (bukan display:none) agar Google Maps tidak error ukuran 0x0 */
 .map-stage {
   position: relative;
   width: 100%;
@@ -331,7 +323,6 @@ header.site-header nav.navbar .pill-btn-accent:hover {
   text-decoration: underline;
 }
 
-/* Sidebar */
 .cod-sidebar {
   display: flex;
   flex-direction: column;
@@ -421,7 +412,6 @@ header.site-header nav.navbar .pill-btn-accent:hover {
   background-color: var(--kuning-terang);
 }
 
-/* Kartu titik COD aktif (pure CSS) */
 .cod-main:has(#titik-perpus:checked) .item-perpus,
 .cod-main:has(#titik-parkir:checked) .item-parkir,
 .cod-main:has(#titik-gedung-l:checked) .item-gedung-l {
@@ -443,7 +433,6 @@ header.site-header nav.navbar .pill-btn-accent:hover {
   display: inline-flex;
 }
 
-/* Pesan konfirmasi setelah klik "Pilih titik ini" (pure CSS via :target) */
 .cod-status {
   display: none;
   margin: 12px 0 0;
@@ -461,7 +450,6 @@ header.site-header nav.navbar .pill-btn-accent:hover {
   display: block;
 }
 
-/* Tips Panel */
 .tips-panel {
   background-color: var(--krem-tips);
   border-color: var(--border-tips);
@@ -485,7 +473,6 @@ header.site-header nav.navbar .pill-btn-accent:hover {
   color: #3d2c28;
 }
 
-/* Footer */
 .site-footer {
   background-color: var(--hijau-utama);
   color: #f2f7f4;
@@ -580,7 +567,6 @@ header.site-header nav.navbar .pill-btn-accent:hover {
   margin: 0;
 }
 
-/* Responsive */
 @media (max-width: 960px) {
   .cod-topbar,
   .cod-layout {

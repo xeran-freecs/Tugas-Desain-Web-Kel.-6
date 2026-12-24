@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Konfirmasi Pesanan - Chat &amp; Tawaran | KaMaUNJ</title>
+  <title>Konfirmasi Pesanan | KaMaUNJ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style-kama.css">
+  <link rel="stylesheet" href="css/chat-konfirmasi-penjual.css">
 </head>
 <body>
 
@@ -21,15 +21,15 @@
         <li><a href="homepage.html" class="main-nav__link">Beranda</a></li>
         <li><a href="jelajah.html" class="main-nav__link">Jelajah</a></li>
         <li><a href="favorit.html" class="main-nav__link">Favorit</a></li>
-        <li><a href="chat.html" class="main-nav__link main-nav__link--active" aria-current="page">Chat &amp; Tawaran</a></li>
+        <li><a href="chat-pembeli.html" class="main-nav__link main-nav__link--active" aria-current="page">Chat &amp; Tawaran</a></li>
       </ul>
     </nav>
 
-    <nav class="header-actions" aria-label="Aksi pengguna">
+    <nav aria-label="Aksi pengguna">
       <ul>
-        <li><a href="#notifikasi" class="header-actions__bell" aria-label="Notifikasi"><img src="img/icon/notif.png" alt="" width="20" height="20"></a></li>
-        <li><a href="#jual" class="btn btn--accent btn--sell"><img src="img/icon/tambah.png" alt="" width="28" height="28">Jual</a></li>
-        <li><a href="profil_depan.html" class="btn btn--accent btn--profile"><img src="img/icon/profile.png" alt="" width="28" height="28">Profil Saya</a></li>
+        <li><a href="#notifikasi" class="aksi-notif" aria-label="Notifikasi"><img src="img/icon/notif.png" alt="" width="24" height="24"></a></li>
+        <li><a href="jual_barang.html" class="aksi-jual"><small class="aksi-jual__plus" aria-hidden="true">+</small>Jual</a></li>
+        <li><a href="profil_depan.html"><img src="img/icon/profile.png" alt="" width="16" height="16">Profil Saya</a></li>
       </ul>
     </nav>
   </header>
@@ -95,7 +95,8 @@
           <p class="chat__online">Online</p>
         </section>
         <a href="#laporkan" class="chat__report">
-          <img src="img/icon/alert.png" alt="" width="20" height="20">Laporkan Penjual
+          <img src="img/icon/alert.png" alt="" width="20" height="20">
+          Laporkan Penjual
         </a>
       </header>
 
@@ -107,8 +108,8 @@
           <h3 class="chat__product-name"><strong>Tas rajut</strong> • Rp 65.000</h3>
           <p class="chat__product-meta">Bisa nego • dicek 2 jam lalu</p>
         </article>
-        <ul class="chat__status-list" aria-label="Status barang">
-          <li class="chip-status chip-status--active" aria-current="true">Tersedia</li>
+        <ul class="chat__status-list">
+          <li class="chip-status chip-status--active">Tersedia</li>
           <li class="chip-status">Dipesan</li>
           <li class="chip-status">Terjual</li>
         </ul>
@@ -126,49 +127,60 @@
         </article>
 
         <section class="offer">
-          <article class="offer__card">
+          <article class="offer__card offer__card--accepted">
             <h3 class="offer__title">
-              <img src="img/icon/tag.png" alt="" width="22" height="22">Tawaran harga masuk
+              <img src="img/icon/tag.png" alt="" width="22" height="22">
+              Tawaran harga masuk
             </h3>
             <p class="offer__amount">Rp 50.000</p>
             <p class="offer__note">Harga awal Rp 65.000 • selisih Rp 15.000</p>
           </article>
-          <time class="offer__time" datetime="2026-12-10T10:29">10.29 AM</time>
+          <time class="offer__time" datetime="10:29">10.29 AM</time>
         </section>
 
-        <p class="offer__actions">
-          <button type="button" class="btn-sq btn-sq--primary offer__btn">Terima</button>
-          <button type="button" class="btn-sq btn-sq--accent offer__btn">Counter</button>
-          <button type="button" class="btn-sq btn-sq--danger offer__btn">Tolak</button>
+        <ul class="offer__actions" aria-label="Aksi penawaran">
+          <li class="offer__action-item">
+            <a href="chat_konfirmasi_penjual.html" class="btn-sq btn-sq--primary offer__btn">Terima</a>
+          </li>
+          <li class="offer__action-item">
+            <button type="button" class="btn-sq btn-sq--accent offer__btn" data-action="counter">Counter</button>
+          </li>
+          <li class="offer__action-item">
+            <button type="button" class="btn-sq btn-sq--danger offer__btn" data-action="reject">Tolak</button>
+          </li>
+        </ul>
+
+        <p class="chat__event">
+          <time datetime="10:29">10.29 AM</time>
+          <strong>tawaran Rp 50.000 diterima</strong>
         </p>
 
-        <p class="chat-event">
-          <time class="chat-event__time" datetime="2026-12-10T10:29">10.29 AM</time>
-          <span class="chat-event__text">tawaran Rp 50.000 diterima</span>
-        </p>
-
-        <section class="order-confirm">
-          <time class="order-confirm__time" datetime="2026-12-10T10:29">10.29 AM</time>
-          <article class="order-confirm__card">
-            <h3 class="order-confirm__title">Konfirmasi pesanan</h3>
-            <dl class="order-confirm__list">
-              <dt>Barang</dt><dd>Tas rajut</dd>
-              <dt>Pembeli</dt><dd>Keysha</dd>
-              <dt>Harga sepakat</dt><dd><strong>Rp 50.000</strong></dd>
-              <dt>Titik COD</dt><dd>Perpustakaan UNJ</dd>
+        <section class="offer offer--end">
+          <time class="offer__time" datetime="10:29">10.29 AM</time>
+          <article class="confirm-card" aria-labelledby="konfirmasi-title">
+            <h3 id="konfirmasi-title" class="confirm-card__title">Konfirmasi pesanan</h3>
+            <dl class="confirm-card__list">
+              <dt>Barang</dt>
+              <dd>Tas rajut</dd>
+              <dt>Pembeli</dt>
+              <dd>Keysha</dd>
+              <dt>Harga sepakat</dt>
+              <dd class="confirm-card__price">Rp 50.000</dd>
+              <dt>Titik COD</dt>
+              <dd>Perpustakaan UNJ</dd>
             </dl>
-            <p class="order-confirm__actions">
-              <a href="chat-konfirmasi-penjual.html" class="btn-sq btn-sq--primary offer__btn">Terima</a>Konfirmasi dipesan</button>
-              <button type="button" class="order-confirm__btn order-confirm__btn--ghost">Batal</button>
+            <p class="confirm-card__actions">
+              <a href="chat-selesai-penjual.html" class="btn-sq btn-sq--primary">Konfirmasi Dipesan</a>
+              <button type="button" class="btn-sq btn-sq--outline">Batal</button>
             </p>
-            <p class="order-confirm__note"><strong>Setelah konfirmasi dipesan:</strong> status barang akan berubah dari tersedia jadi dipesan</p>
+            <p class="confirm-card__note"><strong>Setelah konfirmasi dipesan:</strong> status barang akan berubah dari tersedia jadi dipesan</p>
           </article>
         </section>
       </section>
 
       <form class="chat__composer" action="#">
         <label for="pesan" class="visually-hidden">Ketik pesan</label>
-        <input type="text" id="pesan" name="pesan" class="chat__input" placeholder="Ketik pesan...">
+        <input type="text" id="pesan" class="chat__input" placeholder="Ketik pesan...">
         <button type="submit" class="chat__send">Kirim</button>
       </form>
     </section>
@@ -181,9 +193,9 @@
         <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ" width="132" height="60">
         <p class="footer-brand__text">Jual beli barang preloved antar mahasiswa UNJ.</p>
         <ul class="footer-social">
-          <li><a href="#instagram" aria-label="Instagram"><img src="img/icon/instagram.png" alt="" width="40" height="40"></a></li>
-          <li><a href="#whatsapp" aria-label="WhatsApp"><img src="img/icon/whatsapp.png" alt="" width="44" height="44"></a></li>
-          <li><a href="#email" aria-label="Email"><img src="img/icon/email.png" alt="" width="44" height="32"></a></li>
+          <li><a href="https://www.instagram.com/b_erjamaah?jplx=MTRwdTI1ampkMHg2dg==" aria-label="Instagram"><img src="img/icon/instagram.png" alt="" width="40" height="40"></a></li>
+          <li><a href="https://www.instagram.com/b_erjamaah?jplx=MTRwdTI1ampkMHg2dg==" aria-label="WhatsApp"><img src="img/icon/whatsapp.png" alt="" width="44" height="44"></a></li>
+          <li><a href="https://www.instagram.com/b_erjamaah?jplx=MTRwdTI1ampkMHg2dg==" aria-label="Email"><img src="img/icon/email.png" alt="" width="44" height="32"></a></li>
         </ul>
       </article>
 
@@ -200,9 +212,9 @@
         <h2 id="f-fitur" class="footer-col__title">Fitur</h2>
         <ul class="footer-col__list">
           <li><a href="jelajah.html">Jelajah barang</a></li>
-          <li><a href="chat.html">Chat dan tawaran</a></li>
-          <li><a href="#cod">Titik COD kampus</a></li>
-          <li><a href="#jual">Jual barang</a></li>
+          <li><a href="chat-pembeli.html">Chat dan tawaran</a></li>
+          <li><a href="peta.html">Titik COD kampus</a></li>
+          <li><a href="jual_barang.html">Jual barang</a></li>
         </ul>
       </nav>
 

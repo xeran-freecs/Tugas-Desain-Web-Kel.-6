@@ -20,7 +20,7 @@
       <ul class="main-nav__list">
         <li><a href="homepage.html" class="main-nav__link">Beranda</a></li>
         <li><a href="jelajah.html" class="main-nav__link">Jelajah</a></li>
-        <li><a href="favorit.html" class="main-nav__link">Favorit</a></li>
+        <li><a href="#favorit" class="main-nav__link">Favorit</a></li>
         <li><a href="chat-tawaran-pembeli.html" class="main-nav__link main-nav__link--active" aria-current="page">Chat &amp; Tawaran</a></li>
       </ul>
     </nav>
@@ -133,17 +133,19 @@
           <p class="offer__time">10.29 AM</p>
         </li>
 
-        <ul class="offer__actions" aria-label="Aksi penawaran">
-          <li class="offer__action-item">
-            <a href="chat-konfirmasi-pembeli.html" class="btn-sq btn-sq--primary">Terima</a>
-          </li>
-          <li class="offer__action-item">
-            <button type="button" class="btn-sq btn-sq--accent offer__btn" data-action="counter">Counter</button>
-          </li>
-          <li class="offer__action-item">
-            <button type="button" class="btn-sq btn-sq--danger offer__btn" data-action="reject">Tolak</button>
-          </li>
-      </ul>
+        <li class="offer__aksi">
+          <ul class="offer__actions" aria-label="Aksi penawaran">
+            <li class="offer__action-item">
+              <a href="chat-konfirmasi-pembeli.html" class="btn-sq btn-sq--primary">Terima</a>
+            </li>
+            <li class="offer__action-item">
+              <button type="button" class="btn-sq btn-sq--accent offer__btn" data-action="counter">Tawar Lagi</button>
+            </li>
+            <li class="offer__action-item">
+              <button type="button" class="btn-sq btn-sq--danger offer__btn" data-action="reject">Tolak</button>
+            </li>
+          </ul>
+        </li>
       </ul>
 
       <form class="chat__form" action="#">

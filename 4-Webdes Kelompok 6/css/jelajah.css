@@ -1,3 +1,4 @@
+/*jelajah */
 :root {
   --hijau-utama: #1D562F;
   --hijau-utama-hover: #164324;
@@ -221,7 +222,7 @@ a {
   background-color: var(--hijau-utama);
   color: var(--putih);
   border: none;
-  border-radius: var(--radius-pil);
+  border-radius: 8px;
   font-family: var(--font-judul);
   font-size: 0.95rem;
   font-weight: 600;

@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style-kama.css">
+  <link rel="stylesheet" href="css/chat-penjual.css">
 </head>
 <body>
 
@@ -25,19 +25,13 @@
       </ul>
     </nav>
 
-    <section class="header-actions" aria-label="Aksi akun">
-      <a href="#notifikasi" class="header-actions__bell" aria-label="Notifikasi">
-        <img src="img/icon/notif.png" alt="" width="20" height="20">
-      </a>
-      <a href="#jual" class="btn btn--accent btn--sell">
-        <img src="img/icon/tambah.png" alt="" width="28" height="28">
-        Jual
-      </a>
-      <a href="profil_depan.html" class="btn btn--accent btn--profile">
-        <img src="img/icon/profile.png" alt="" width="28" height="28">
-        Profil Saya
-      </a>
-    </section>
+    <nav class="header-actions" aria-label="Aksi pengguna">
+      <ul>
+        <li><a href="#notifikasi" class="header-actions__bell" aria-label="Notifikasi"><img src="img/icon/notif.png" alt="" width="20" height="20"></a></li>
+        <li><a href="#jual" class="btn btn--accent btn--sell"><img src="img/icon/tambah.png" alt="" width="28" height="28">Jual</a></li>
+        <li><a href="profil_depan.html" class="btn btn--accent btn--profile"><img src="img/icon/profile.png" alt="" width="28" height="28">Profil Saya</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main class="chat-page">
@@ -146,7 +140,7 @@
 
        <ul class="offer__actions" aria-label="Aksi penawaran">
           <li class="offer__action-item">
-            <a href="chat_konfirmasi_penjual.html" class="btn-sq btn-sq--primary offer__btn">Terima</a>
+            <a href="chat-konfirmasi-penjual.html" class="btn-sq btn-sq--primary offer__btn">Terima</a>
           </li>
           <li class="offer__action-item">
             <button type="button" class="btn-sq btn-sq--accent offer__btn" data-action="counter">Counter</button>

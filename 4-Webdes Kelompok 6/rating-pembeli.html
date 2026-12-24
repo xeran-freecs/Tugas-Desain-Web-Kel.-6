@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beri Penilaian | KaMaUNJ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/rating-pembeli.css">
+</head>
+<body>
+  <header>
+    <a href="homepage.html" aria-label="KaMaUNJ - Beranda"><img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ"></a>
+    <nav aria-label="Navigasi utama">
+      <ul>
+        <li><a href="homepage.html">Beranda</a></li>
+        <li><a href="jelajah.html">Jelajah</a></li>
+        <li><a href="homepage.html#favorit">Favorit</a></li>
+        <li><a href="chat-pembeli.html" aria-current="page">Chat &amp; Tawaran</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Aksi pengguna">
+      <ul>
+        <li><a href="#notifikasi" class="lonceng" aria-label="Notifikasi"><img src="img/icon/notif.png" alt=""></a></li>
+        <li><a href="jual_barang.html"><img src="img/icon/tambah.png" alt="">Jual</a></li>
+        <li><a href="profil_depan.html"><img src="img/icon/profile.png" alt="">Profil Saya</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <a href="chat-pembeli.html" class="kembali"><span aria-hidden="true">←</span> Kembali</a>
+    <div class="tata-letak">
+      <form class="panel form" action="#">
+        <h1>Beri penilaian untuk produk</h1>
+        <p>Penilaianmu membantu mahasiswa lain memilih penjual yang terpercaya</p>
+
+        <fieldset>
+          <legend><strong>Bagaimana transaksinya?</strong></legend>
+          <div class="bintang">
+            <input type="radio" name="nilai" id="b5" value="5"><label for="b5" aria-label="5 bintang">☆</label>
+            <input type="radio" name="nilai" id="b4" value="4" checked><label for="b4" aria-label="4 bintang">☆</label>
+            <input type="radio" name="nilai" id="b3" value="3"><label for="b3" aria-label="3 bintang">☆</label>
+            <input type="radio" name="nilai" id="b2" value="2"><label for="b2" aria-label="2 bintang">☆</label>
+            <input type="radio" name="nilai" id="b1" value="1"><label for="b1" aria-label="1 bintang">☆</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><strong>Apa yang berkesan?</strong> (Pilih satu atau lebih)</legend>
+          <div class="pilihan">
+            <label><input type="checkbox" name="kesan" value="deskripsi" checked><span>Sesuai deskripsi</span></label>
+            <label><input type="checkbox" name="kesan" value="responsif" checked><span>Responsif</span></label>
+            <label><input type="checkbox" name="kesan" value="ramah"><span>Ramah</span></label>
+          </div>
+        </fieldset>
+
+        <label for="ulasan"><strong>Ulasan</strong> (Opsional)</label>
+        <textarea id="ulasan" name="ulasan" placeholder="Ceritakan pengalamanmu"></textarea>
+        <label class="tampil">Tampilkan nama saya di ulasan <input type="checkbox" name="tampil" checked></label>
+
+        <div class="aksi">
+          <button type="submit" class="tombol kuning">Kirim penilaian</button>
+          <a href="chat-pembeli.html" class="tombol putih">Nanti saja</a>
+        </div>
+      </form>
+
+      <aside>
+        <section class="panel">
+          <h2>Transaksi ini</h2>
+          <div class="produk">
+            <img src="img/product/buku_tokyo&amp;perayaankesedihan.jpeg" alt="Buku Tokyo dan Perayaan Kesedihan">
+            <div>
+              <h3>Buku Tokyo dan Perayaan Kesedihan</h3>
+              <p>Rp 23.000 COD depan teh poci kantin biru<br>Selesai Senin, 26 Oktober 2026</p>
+            </div>
+          </div>
+          <div class="penjual">
+            <span class="avatar" aria-hidden="true">D</span>
+            <p>Dea<br>Penjual • FT 2025</p>
+            <a href="chat-pembeli.html" class="tombol kuning">Chat</a>
+          </div>
+          <a href="#laporkan" class="lapor">Laporkan barang ini</a>
+        </section>
+
+        <section class="panel">
+          <h2>Setelah dikirim</h2>
+          <p class="terkirim">Terima kasih, penilaianmu terkirim</p>
+          <a href="jelajah.html" class="tombol hijau">Cari barang lain</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="kolom">
+      <div>
+        <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ" class="logo">
+        <p>Jual beli barang preloved antar mahasiswa UNJ.</p>
+        <ul class="sosial">
+          <li><a href="#instagram" aria-label="Instagram"><img src="img/icon/instagram.png" alt=""></a></li>
+          <li><a href="#whatsapp" aria-label="WhatsApp"><img src="img/icon/whatsapp.png" alt=""></a></li>
+          <li><a href="#email" aria-label="Email"><img src="img/icon/email.png" alt=""></a></li>
+        </ul>
+      </div>
+      <nav><h2>Perusahaan</h2><ul><li><a href="#tentang">Tentang</a></li><li><a href="#tim">Tim pengembang</a></li><li><a href="#kontak">Kontak</a></li></ul></nav>
+      <nav><h2>Fitur</h2><ul><li><a href="jelajah.html">Jelajah barang</a></li><li><a href="chat-pembeli.html">Chat dan tawaran</a></li><li><a href="peta.html">Titik COD kampus</a></li><li><a href="jual_barang.html">Jual barang</a></li></ul></nav>
+      <nav><h2>Bantuan</h2><ul><li><a href="#pusat-bantuan">Pusat bantuan</a></li><li><a href="#cod-aman">Cara COD aman</a></li><li><a href="#panduan">Panduan jual beli</a></li><li><a href="#lapor">Lapor masalah</a></li></ul></nav>
+      <nav><h2>Kebijakan</h2><ul><li><a href="#privasi">Kebijakan privasi</a></li><li><a href="#syarat">Syarat dan ketentuan</a></li><li><a href="#ktm">Verifikasi KTM</a></li><li><a href="#komunitas">Komunitas</a></li></ul></nav>
+    </div>
+    <div class="bawah"><small>2026 KaMaUNJ. Universitas Negeri Jakarta</small><span>Bahasa Indonesia</span></div>
+  </footer>
+</body>
+</html>

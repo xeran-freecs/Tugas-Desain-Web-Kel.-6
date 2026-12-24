@@ -1,4 +1,3 @@
-/* penilaian pembeli */
 :root {
   --hijau: #1D562F;
   --kuning: #FEDC00;
@@ -37,7 +36,6 @@ img {
   max-width: 100%;
 }
 
-/* ===== Header (sama dengan homepage) ===== */
 body > header {
   position: sticky;
   top: 0;
@@ -105,7 +103,6 @@ header nav img {
   object-fit: contain;
 }
 
-/* ===== Isi halaman ===== */
 main {
   max-width: 1188px;
   margin: 0 auto;
@@ -385,7 +382,6 @@ aside h2 {
   font-weight: 700;
 }
 
-/* ===== Footer ===== */
 .site-footer {
   padding: 40px 36px 24px;
   background: var(--hijau);

@@ -1,6 +1,3 @@
-/* ==========================================================================
-1. VARIABEL WARNA & TIPOGRAFI (ROOT)
-   ========================================================================== */
 :root {
   --hijau: #1D562F;
   --hijau-hover: #164324;
@@ -17,9 +14,6 @@
   --pil: 9999px;
 }
 
-/* ==========================================================================
-2. RESET & KONFIGURASI DASAR
-   ========================================================================== */
 *,
 *::before,
 *::after {
@@ -704,10 +698,6 @@ button {
     grid-template-columns: 1fr;
   }
 }
-/* ==========================================================================
-14. PERBAIKAN AGAR SESUAI DESAIN
-   ========================================================================== */
-/* Urutan kolom kanan */
 .detail-side { gap: 16px; }
 .detail-side > * { order: 6; }
 .detail-side > :has(.offer__name) { order: 1; }
@@ -717,7 +707,6 @@ button {
 .detail-side > .seller { order: 5; }
 .detail-side > .report-link { order: 7; }
 
-/* Gaya kartu */
 .detail-page .panel {
   border: 1px solid #9A9A9A;
   border-radius: 10px;
@@ -726,7 +715,6 @@ button {
 .detail-side .panel:not(.cod, .seller) { padding: 20px 22px; }
 .detail-side .seller { padding: 14px 18px; }
 
-/* Label status barang */
 .offer__badges .badge {
   min-width: 100px;
   border-radius: 7px;
@@ -737,7 +725,6 @@ button {
   color: var(--teks);
 }
 
-/* Kolom tawaran dan tombol */
 .offer__input { border-radius: 10px; }
 .offer__actions .btn-sq {
   flex: 0 0 auto;

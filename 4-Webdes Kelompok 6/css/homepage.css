@@ -1,4 +1,3 @@
-/* homepage */
 :root {
   --color-primary: #1D562F;
   --color-secondary: #FEDC00;
@@ -69,7 +68,6 @@ h1, h2, h3, p, figure { margin: 0; }
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* ===== Buttons ===== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -106,7 +104,6 @@ h1, h2, h3, p, figure { margin: 0; }
   height: 27px;
 }
 
-/* ===== Header ===== */
 body > header {
   width: 100%;
   background-color: var(--color-primary);
@@ -136,7 +133,6 @@ body > header nav ul {
   gap: 8px;
 }
 
-/* Navigasi Tengah (Beranda, Jelajah, Favorit, Chat & Tawaran) */
 body > header nav[aria-label="Navigasi utama"] {
   margin-left: 24px;
   margin-right: auto;
@@ -163,7 +159,6 @@ body > header nav[aria-label="Navigasi utama"] a[aria-current="page"] {
   font-weight: 700;
 }
 
-/* Pencarian (khusus Beranda) */
 body > header .search { flex-shrink: 0; }
 .search__input {
   width: 260px;
@@ -177,7 +172,6 @@ body > header .search { flex-shrink: 0; }
 }
 .search__input::placeholder { color: #8A8A8A; }
 
-/* Navigasi Aksi Kanan (Notifikasi, + Jual, Profil Saya) */
 body > header nav[aria-label="Aksi pengguna"] a {
   display: inline-flex;
   align-items: center;
@@ -205,7 +199,6 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-current="page"] {
   color: var(--color-primary);
 }
 
-/* ===== Hero ===== */
 .hero {
   background: var(--color-secondary);
   min-height: 470px;
@@ -241,7 +234,6 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-current="page"] {
 .hero__actions { display: flex; gap: 22px; }
 .hero__figure { margin-left: auto; width: 490px; margin-right: 24px; margin-top: 0; flex-shrink: 0; }
 
-/* ===== Categories ===== */
 .categories {
   max-width: 1240px;
   margin-inline: auto;
@@ -271,7 +263,6 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-current="page"] {
   font-weight: 500;
 }
 
-/* ===== Latest ===== */
 .latest { 
   max-width: 1240px;
   margin-inline: auto;
@@ -329,7 +320,7 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-current="page"] {
   margin-top: auto;
   display: flex;
   align-items: center;
-  gap: 8px;            /* jarak ikon love ke tombol Detail */
+  gap: 8px;
   padding-top: 12px;
 }
 .product-card__price {
@@ -349,7 +340,6 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-current="page"] {
 }
 .product-card__fav img { display: block; width: 20px; height: 20px; }
 
-/* ===== CTA ===== */
 .cta {
   box-sizing: border-box;
   max-width: 1116px;
@@ -377,7 +367,6 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-current="page"] {
   font-size: 16px;
 }
 
-/* ===== Footer ===== */
 .site-footer {
   padding: 48px 48px 24px;
   background: var(--color-primary);
@@ -421,7 +410,6 @@ body > header nav[aria-label="Aksi pengguna"] a[aria-current="page"] {
 .site-footer__bottom > :first-child { grid-column: 1 / 4; font-size: 1rem; }
 .site-footer__bottom > :last-child { grid-column: 4 / 6; text-align: right; }
 
-/* ===== Responsive ===== */
 @media (max-width: 1280px) {
   .search__input { width: 240px; }
   .categories__list,

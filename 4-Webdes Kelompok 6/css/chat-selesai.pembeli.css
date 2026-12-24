@@ -1,4 +1,3 @@
-/* konfirmasi barang diterima - pembeli */
 :root {
   --color-primary: #1D562F;
   --color-secondary: #FEDC00;
@@ -60,7 +59,6 @@ h1, h2, h3, p, figure { margin: 0; }
   cursor: pointer;
 }
 
-/* ===== Header ===== */
 body > header {
   width: 100%;
   background-color: var(--color-primary);
@@ -118,7 +116,6 @@ body > header nav[aria-label="Aksi pengguna"] a:hover {
   color: var(--color-primary);
 }
 
-/* ===== Footer ===== */
 .site-footer {
   padding: 48px 48px 24px;
   background: var(--color-primary);
@@ -145,7 +142,6 @@ body > header nav[aria-label="Aksi pengguna"] a:hover {
 .site-footer__bottom > :first-child { grid-column: 1 / 4; font-size: 1rem; }
 .site-footer__bottom > :last-child { grid-column: 4 / 6; text-align: right; }
 
-/* ===== Responsive header & footer ===== */
 @media (max-width: 920px) {
   body > header { justify-content: center; padding: 14px 20px; }
   body > header nav[aria-label="Navigasi utama"] { margin: 0; }
@@ -161,7 +157,6 @@ body > header nav[aria-label="Aksi pengguna"] a:hover {
 }
 
 
-/* ===== Aksi header (ukuran sama dengan chat tawaran pembeli) ===== */
 body > header nav[aria-label="Aksi pengguna"] li { display: flex; }
 body > header nav[aria-label="Aksi pengguna"] a.aksi-notif { width: 38px; height: 38px; padding: 0; }
 body > header nav[aria-label="Aksi pengguna"] a.aksi-notif img { width: 18px; height: 18px; }
@@ -178,7 +173,7 @@ body > header nav[aria-label="Aksi pengguna"] a.aksi-notif img { width: 18px; he
   top: 50%;
   left: 50%;
   width: 13px;
-  height: 1.5px;   /* tebal garis */
+  height: 1.5px;
   background: currentColor;
   transform: translate(-50%, -50%);
 }
@@ -186,7 +181,6 @@ body > header nav[aria-label="Aksi pengguna"] a.aksi-notif img { width: 18px; he
   transform: translate(-50%, -50%) rotate(90deg);
 }
 
-/* ===== Layout ===== */
 .chat-page {
   display: grid;
   grid-template-columns: 318px minmax(0, 1fr);
@@ -201,7 +195,6 @@ body > header nav[aria-label="Aksi pengguna"] a.aksi-notif img { width: 18px; he
   border-radius: 10px;
 }
 
-/* ===== Inbox ===== */
 .inbox {
   min-height: 384px;
   padding: 22px 20px;
@@ -281,7 +274,6 @@ body > header nav[aria-label="Aksi pengguna"] a.aksi-notif img { width: 18px; he
 }
 .percakapan__status--muda { background: var(--color-pill-yellow); }
 
-/* ===== Header chat ===== */
 .chat { overflow: hidden; }
 .chat__header {
   display: flex;
@@ -315,7 +307,6 @@ body > header nav[aria-label="Aksi pengguna"] a.aksi-notif img { width: 18px; he
   line-height: 18px;
 }
 
-/* ===== Info produk ===== */
 .chat__produk {
   display: flex;
   align-items: center;
@@ -346,7 +337,6 @@ body > header nav[aria-label="Aksi pengguna"] a.aksi-notif img { width: 18px; he
 .chat__titik { padding: 7px 19px; background: var(--color-notice); color: var(--color-muted); font-size: 12px; }
 .chat__titik small { font-size: 12px; font-weight: 700; }
 
-/* ===== Isi pesan ===== */
 .chat__pesan {
   display: flex;
   flex-direction: column;
@@ -384,7 +374,6 @@ body > header nav[aria-label="Aksi pengguna"] a.aksi-notif img { width: 18px; he
 }
 .barang_diterima:hover { background: var(--color-primary); }
 
-/* ===== Kartu konfirmasi ===== */
 .kartu {
   width: 584px;
   max-width: 100%;
@@ -423,7 +412,6 @@ body > header nav[aria-label="Aksi pengguna"] a.aksi-notif img { width: 18px; he
 .btn--terima { flex: 1 1 260px; background: var(--color-primary); }
 .btn--masalah { flex: 0 1 168px; padding: 0 20px; background: var(--color-danger); }
 
-/* ===== Form pesan ===== */
 .chat__form {
   display: flex;
   gap: 8px;
@@ -449,7 +437,6 @@ body > header nav[aria-label="Aksi pengguna"] a.aksi-notif img { width: 18px; he
 }
 
 
-/* ===== Disamakan dengan chat penjual ===== */
 :focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
 .chat-page :focus-visible { outline-color: var(--color-primary); }
 .inbox { min-height: 383px; padding: 19px 30px 20px 19px; box-shadow: var(--shadow); }
@@ -461,7 +448,6 @@ body > header nav[aria-label="Aksi pengguna"] a.aksi-notif img { width: 18px; he
 .chat__input { height: 45px; border-radius: 8px; font-size: 16px; }
 .chat__kirim { height: 45px; border-color: var(--color-secondary-border); border-radius: 8px; box-shadow: var(--shadow); font-size: 17px; }
 
-/* ===== Responsive ===== */
 @media (max-width: 1279px) {
   .chat-page { padding-inline: 32px; }
   .kartu--kiri { margin-right: 0; }

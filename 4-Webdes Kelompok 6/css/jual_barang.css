@@ -1,4 +1,3 @@
-/* ===== ROOT ===== */
 :root {
   --hijau: #1D562F;
   --hijau-hover: #164324;
@@ -15,7 +14,6 @@
   --pil: 9999px;
 }
 
-/* ===== DASAR ===== */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 body {
   min-height: 100vh;
@@ -42,7 +40,6 @@ input, select, textarea, button { font: inherit; color: inherit; }
 .site-header :focus-visible,
 .site-footer :focus-visible { outline-color: var(--kuning); }
 
-/* ===== HEADER (sama dengan Jelajah) ===== */
 .site-header {
   position: sticky;
   top: 0;
@@ -88,7 +85,6 @@ input, select, textarea, button { font: inherit; color: inherit; }
 .header-actions .btn[aria-current="page"] { box-shadow: 0 4px 3px rgba(0, 0, 0, 0.65); }
 .header-actions__bell:hover, .header-actions .btn:hover { background: var(--putih); color: var(--hijau); }
 
-/* ===== LAYOUT ===== */
 .page-main { max-width: 1228px; margin: 0 auto; padding: 18px 24px 95px; }
 .page-title { margin-bottom: 8px; font-family: var(--judul); font-size: 1.65rem; }
 .listing-form {
@@ -108,7 +104,6 @@ input, select, textarea, button { font: inherit; color: inherit; }
 }
 .card-title { margin-bottom: 14px; font-family: var(--judul); font-size: 1.15rem; }
 
-/* ===== 1. KATEGORI ===== */
 .pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .category-pill {
   min-width: 134px;
@@ -129,7 +124,6 @@ input, select, textarea, button { font: inherit; color: inherit; }
 #kat-buku:focus-visible ~ .form-column label[for="kat-buku"] { outline: 3px solid var(--hijau); outline-offset: 2px; }
 .helper-text { margin-top: 8px; color: var(--redup); font-size: 0.85rem; }
 
-/* ===== 2. UNGGAH ===== */
 .upload-dropzone {
   display: flex;
   align-items: center;
@@ -145,7 +139,6 @@ input, select, textarea, button { font: inherit; color: inherit; }
 .upload-dropzone svg { display: none; }
 .upload-dropzone:hover, .upload-dropzone:focus-within { border-color: var(--hijau); }
 
-/* ===== 3 & 4. DETAIL ===== */
 .detail-panel { display: none; flex-direction: column; gap: 12px; }
 #kat-elektronik:checked ~ .form-column .panel-elektronik,
 #kat-pakaian:checked ~ .form-column .panel-pakaian,
@@ -192,7 +185,6 @@ input, select, textarea, button { font: inherit; color: inherit; }
 .chip-input:checked + label { background: #FFF7C7; color: var(--hitam); font-weight: 500; }
 .section-divider { display: none; }
 
-/* ===== 5. PRATINJAU ===== */
 .preview-column { position: sticky; top: 116px; margin-top: 5px; }
 .preview-card { padding: 16px 25px 14px; }
 .preview-media { height: 169px; margin-bottom: 12px; background: #D9D9D9; border-radius: 10px; }
@@ -211,7 +203,6 @@ input, select, textarea, button { font: inherit; color: inherit; }
 }
 .btn-publish:hover { background: var(--hijau-hover); }
 
-/* ===== FOOTER (sama dengan Jelajah) ===== */
 .site-footer { padding: 48px 48px 24px; background: var(--hijau); color: var(--teks-footer); }
 .site-footer__main, .site-footer__bottom { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 28px; }
 .footer-brand img { height: 70px; width: auto; margin-bottom: 12px; }
@@ -227,7 +218,6 @@ input, select, textarea, button { font: inherit; color: inherit; }
 .site-footer__bottom > :first-child { grid-column: 1 / 4; }
 .site-footer__bottom > :last-child { grid-column: 4 / 6; text-align: right; }
 
-/* ===== RESPONSIF ===== */
 @media (max-width: 920px) {
   .site-header { justify-content: center; padding: 14px 20px; }
   .main-nav { margin: 0; }

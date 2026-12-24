@@ -1,4 +1,3 @@
-/* ===== ROOT ===== */
 :root {
   --hijau: #1d562f;
   --hijau-muda: #4a7858;
@@ -15,7 +14,6 @@
   --pil: 9999px;
 }
 
-/* ===== DASAR ===== */
 *,
 *::before,
 *::after {
@@ -67,7 +65,6 @@ button {
   outline-color: var(--kuning);
 }
 
-/* ===== HEADER ===== */
 .site-header {
   position: sticky;
   top: 0;
@@ -159,13 +156,11 @@ nav[aria-label="Aksi pengguna"] img {
   transform: translate(-50%, -50%) rotate(90deg);
 }
 
-/* Sejajarkan tombol header */
 nav[aria-label="Aksi pengguna"] li {
   display: flex;
   align-items: center;
 }
 
-/* ===== LAYOUT ===== */
 .chat-page {
   display: grid;
   grid-template-columns: 319px minmax(0, 1fr);
@@ -182,7 +177,6 @@ nav[aria-label="Aksi pengguna"] li {
   border-radius: 10px;
 }
 
-/* ===== INBOX ===== */
 .inbox {
   min-height: 384px;
   padding: 18px 21px 40px;
@@ -301,7 +295,6 @@ nav[aria-label="Aksi pengguna"] li {
   background: #ffe38a;
 }
 
-/* ===== KEPALA CHAT & BARANG ===== */
 .chat {
   overflow: hidden;
 }
@@ -399,7 +392,6 @@ nav[aria-label="Aksi pengguna"] li {
   font-size: 0.72rem;
 }
 
-/* ===== PESAN ===== */
 .chat__messages {
   display: flex;
   flex-direction: column;
@@ -549,7 +541,6 @@ nav[aria-label="Aksi pengguna"] li {
   line-height: 1.3;
 }
 
-/* ===== KHUSUS HALAMAN MENUNGGU KONFIRMASI ===== */
 .chip-status--ordered {
   background: #ffee80;
   border-color: #b8a000;
@@ -580,7 +571,6 @@ nav[aria-label="Aksi pengguna"] li {
   filter: none;
 }
 
-/* ===== KOTAK KETIK ===== */
 .chat__composer {
   display: flex;
   gap: 8px;
@@ -604,7 +594,6 @@ nav[aria-label="Aksi pengguna"] li {
   font-weight: 700;
 }
 
-/* ===== FOOTER ===== */
 .site-footer {
   padding: 40px 40px 24px 35px;
   background: var(--hijau);
@@ -665,7 +654,6 @@ nav[aria-label="Aksi pengguna"] li {
   text-align: right;
 }
 
-/* ===== RESPONSIF ===== */
 @media (max-width: 1000px) {
   .chat-page {
     grid-template-columns: minmax(0, 1fr);

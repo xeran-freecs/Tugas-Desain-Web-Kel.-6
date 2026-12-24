@@ -17,9 +17,7 @@
   --radius-kartu: 16px;
 }
 
-/* ==========================================================================
-2. RESET & KONFIGURASI DASAR
-   ========================================================================== */
+
 *,
 *::before,
 *::after {
@@ -62,9 +60,7 @@ a {
   white-space: nowrap;
 }
 
-/* ==========================================================================
-3. HEADER NAVBAR UTAMA
-   ========================================================================== */
+
 .site-header {
   width: 100%;
   background-color: var(--hijau-utama);
@@ -93,7 +89,7 @@ a {
   gap: 8px;
 }
 
-/* Navigasi Tengah (Beranda, Jelajah, Favorit, Chat & Tawaran) */
+
 .main-nav {
   margin-left: 24px;
   margin-right: auto;
@@ -119,7 +115,7 @@ a {
   font-weight: 700;
 }
 
-/* Navigasi Aksi Kanan (Notifikasi, + Jual, Profil Saya) */
+
 .header-actions__bell,
 .header-actions .btn {
   display: inline-flex;
@@ -156,9 +152,7 @@ a {
   object-fit: contain;
 }
 
-/* ==========================================================================
-4. LAYOUT UTAMA HALAMAN JELAJAH
-   ========================================================================== */
+
 .catalog {
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
@@ -169,9 +163,7 @@ a {
   padding: 36px 24px 64px;
 }
 
-/* ==========================================================================
-5. PANEL FILTER
-   ========================================================================== */
+
 .filter__panel {
   padding: 24px;
   background-color: var(--putih);
@@ -241,9 +233,7 @@ a {
   background-color: var(--hijau-utama-hover);
 }
 
-/* ==========================================================================
-6. PETA COD
-   ========================================================================== */
+
 .cod-map {
   padding: 24px 24px 0;
 }
@@ -268,9 +258,7 @@ a {
   color: #444;
 }
 
-/* ==========================================================================
-7. PENCARIAN
-   ========================================================================== */
+
 .catalog-search {
   display: flex;
   gap: 10px;
@@ -295,7 +283,7 @@ a {
   background-color: var(--kuning-aksen);
   color: var(--hitam-teks);
   border: none;
-  border-radius: var(--radius-pil);
+  border-radius: 8px;
   font-family: var(--font-judul);
   font-size: 0.95rem;
   font-weight: 600;
@@ -317,9 +305,7 @@ a {
   margin: 0 2px;
 }
 
-/* ==========================================================================
-8. KARTU PRODUK
-   ========================================================================== */
+
 .product-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -399,7 +385,7 @@ a {
 
 .btn--tiny {
   padding: 5px 14px;
-  border-radius: var(--radius-pil);
+  border-radius: 6px;
   background-color: var(--kuning-aksen);
   color: var(--hitam-teks);
   font-family: var(--font-judul);
@@ -411,9 +397,7 @@ a {
   background-color: var(--kuning-aksen-hover);
 }
 
-/* ==========================================================================
-9. FOOTER UTAMA KAMAUNJ
-   ========================================================================== */
+
 .site-footer {
   width: 100%;
   background-color: var(--hijau-utama);
@@ -503,9 +487,7 @@ a {
   text-align: right;
 }
 
-/* ==========================================================================
-10. RESPONSIF UNTUK LAYAR TABLET & PONSEL
-   ========================================================================== */
+
 @media (max-width: 1024px) {
   .catalog {
     grid-template-columns: 1fr;

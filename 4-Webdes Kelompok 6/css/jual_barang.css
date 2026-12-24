@@ -228,6 +228,12 @@ body > header nav[aria-label="Aksi pengguna"] a.aksi-jual { box-shadow: 0 4px 0 
   box-shadow: 0 3px 4px var(--color-shadow);
   font-size: 15px;
 }
+.pratinjau {
+  position: sticky;
+  top: 104px;
+  margin-top: 5px;
+  padding: 17px 25px 14px;
+}
 
 @media (max-width: 920px) {
   .jual { padding: 20px 16px 48px; }

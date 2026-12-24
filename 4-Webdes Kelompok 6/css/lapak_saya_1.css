@@ -1,0 +1,328 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap");
+
+
+:root {
+  --color-primary: #1D562F;
+  --color-secondary: #FEDC00;
+  --color-bg: #FFFADA;
+  --color-text: #000000;
+  --color-white: #FFFFFF;
+  --color-border: #9A9A9A;
+  --color-muted: #555555;
+  --color-danger: #C93B3B;
+  --font-heading: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radius-pil: 9999px;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+img { max-width: 100%; height: auto; display: block; }
+ul { list-style: none; }
+a { color: var(--color-primary); text-decoration: none; transition: all 0.2s ease; }
+main a { color: inherit; }
+fieldset { border: 0; }
+
+
+body > header {
+  width: 100%;
+  background-color: var(--color-primary);
+  padding: 14px 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+body > header > a img { height: 60px; width: auto; }
+body > header nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+body > header nav[aria-label="Aksi pengguna"] li { display: flex; }
+body > header nav[aria-label="Navigasi utama"] { margin-left: 24px; margin-right: auto; }
+body > header nav[aria-label="Navigasi utama"] a {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: var(--radius-pil);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 500;
+}
+body > header nav[aria-label="Navigasi utama"] a:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--color-secondary);
+}
+body > header nav[aria-label="Navigasi utama"] a[aria-current="page"] {
+  color: var(--color-secondary);
+  font-weight: 700;
+}
+body > header nav[aria-label="Aksi pengguna"] a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: var(--radius-pil);
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+body > header nav[aria-label="Aksi pengguna"] a[aria-label="Notifikasi"] { width: 38px; padding: 0; }
+body > header nav[aria-label="Aksi pengguna"] a:hover,
+body > header nav[aria-label="Aksi pengguna"] a[aria-current="page"] {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+}
+body > header nav[aria-label="Aksi pengguna"] img { width: 18px; height: 18px; object-fit: contain; }
+
+body > header + main { max-width: 908px; margin: 0 auto; padding: 28px 24px 48px; }
+nav[aria-label="Navigasi kembali"] { margin-bottom: 18px; }
+nav[aria-label="Navigasi kembali"] a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+
+article[aria-labelledby="judul-barang"] {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 32px;
+}
+article[aria-labelledby="judul-barang"] > figure {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+article[aria-labelledby="judul-barang"] > figure img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+article[aria-labelledby="judul-barang"] > header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+article[aria-labelledby="judul-barang"] h1 {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+article[aria-labelledby="judul-barang"] > header hgroup strong {
+  font-size: 18px;
+  font-style: italic;
+  color: var(--color-primary);
+}
+article[aria-labelledby="judul-barang"] > header hgroup p:last-child {
+  font-size: 13px;
+  font-style: italic;
+  margin-top: 4px;
+}
+article[aria-labelledby="judul-barang"] > header > p { display: flex; align-items: flex-start; gap: 10px; }
+article[aria-labelledby="judul-barang"] > header > p span,
+article[aria-labelledby="judul-barang"] > header > p a {
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: var(--color-secondary);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+article[aria-labelledby="judul-barang"] > header > p span {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+
+nav[aria-label="Ubah status lapak"] { margin-bottom: 20px; }
+nav[aria-label="Ubah status lapak"] p { font-weight: 600; margin-bottom: 8px; }
+nav[aria-label="Ubah status lapak"] ul { display: flex; flex-wrap: wrap; gap: 10px; }
+nav[aria-label="Ubah status lapak"] a {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+nav[aria-label="Ubah status lapak"] a:hover,
+nav[aria-label="Ubah status lapak"] a[aria-current="page"] {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+
+article[aria-labelledby="judul-barang"] > p:last-child,
+#form-edit-lapak p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+article[aria-labelledby="judul-barang"] > p:last-child a,
+#form-edit-lapak p:last-child a,
+#form-edit-lapak button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 22px;
+  border: 3px solid var(--color-primary);
+  border-radius: 8px;
+  background: var(--color-white);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+article[aria-labelledby="judul-barang"] > p:last-child a[href="profil_depan.html"],
+#form-edit-lapak p:last-child a[href="profil_depan.html"] {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+
+
+aside[aria-label="Informasi status barang"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  background: var(--color-bg);
+  border: 2px solid var(--color-secondary);
+  border-radius: 10px;
+}
+aside[aria-label="Informasi status barang"] a {
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+#form-edit-lapak {
+  padding: 20px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+#form-edit-lapak legend {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 14px;
+}
+#form-edit-lapak p { position: relative; margin-bottom: 16px; }
+#form-edit-lapak label { display: block; font-weight: 600; margin-bottom: 6px; }
+#form-edit-lapak input,
+#form-edit-lapak select,
+#form-edit-lapak textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 44px 10px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+#form-edit-lapak textarea { min-height: 92px; resize: vertical; }
+#form-edit-lapak button[type="submit"] {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+
+body > footer {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(4, 1fr);
+  gap: 28px;
+  width: 100%;
+  padding: 48px 48px 24px;
+  background-color: var(--color-primary);
+  color: rgba(255, 250, 218, 0.88);
+}
+body > footer section img { height: 70px; width: auto; margin-bottom: 12px; }
+body > footer section p { font-size: 1rem; margin-bottom: 16px; max-width: 240px; }
+body > footer section ul { display: flex; gap: 8px; }
+body > footer section ul a {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body > footer section ul img { width: 30px; height: 30px; margin-bottom: 0; object-fit: contain; }
+body > footer h3 {
+  margin-bottom: 12px;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+}
+body > footer nav ul { display: flex; flex-direction: column; gap: 8px; }
+body > footer nav a { font-size: 1rem; color: rgba(255, 250, 218, 0.88); }
+body > footer nav a:hover { color: var(--color-secondary); }
+body > footer::before {
+  content: "";
+  order: 1;
+  grid-column: 1 / -1;
+  margin-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+body > footer > p { order: 2; margin-top: -8px; font-size: 1rem; }
+body > footer > p:first-of-type { grid-column: 1 / 4; }
+body > footer > p:last-of-type { grid-column: 4 / 6; text-align: right; }
+
+:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
+main :focus-visible { outline-color: var(--color-primary); }
+
+
+@media (max-width: 920px) {
+  body > header { padding: 14px 20px; justify-content: center; }
+  body > header nav[aria-label="Navigasi utama"] { margin: 0; }
+  body > footer { grid-template-columns: repeat(2, 1fr); padding: 36px 24px 20px; }
+  body > footer > section,
+  body > footer > p:first-of-type,
+  body > footer > p:last-of-type { grid-column: 1 / -1; text-align: left; }
+  body > footer > p:last-of-type { margin-top: 12px; }
+}
+@media (max-width: 560px) {
+  body > header { position: static; }
+  body > footer { grid-template-columns: 1fr; }
+  article[aria-labelledby="judul-barang"] { padding: 20px 16px; }
+  article[aria-labelledby="judul-barang"] > figure { grid-template-columns: 1fr; }
+}

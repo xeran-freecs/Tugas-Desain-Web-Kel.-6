@@ -445,7 +445,6 @@ aside h2 {
   font-size: inherit;
 }
 
-/* ===== Responsif ===== */
 @media (max-width: 920px) {
   body > header {
     position: static;

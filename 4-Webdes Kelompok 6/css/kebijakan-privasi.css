@@ -1,0 +1,345 @@
+:root {
+  --color-primary: #1D562F;
+  --color-secondary: #FEDC00;
+  --color-bg: #FFFADA;
+  --color-text: #000000;
+  --color-white: #FFFFFF;
+  --color-border: #9A9A9A;
+  --color-shadow: rgba(0, 0, 0, 0.12);
+  --color-hover-light: rgba(255, 255, 255, 0.14);
+  --color-line-light: rgba(255, 255, 255, 0.18);
+  --color-footer-text: rgba(255, 250, 218, 0.88);
+  --radius-pil: 9999px;
+
+  --font-heading: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.2;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, figure { margin: 0; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.header-actions__profile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pil);
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.header-actions__profile:hover,
+.header-actions__profile[aria-current="page"] {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+}
+
+.header-actions__profile img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+body > header {
+  width: 100%;
+  background-color: var(--color-primary);
+  padding: 14px 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 10px var(--color-shadow);
+  line-height: 1.5;
+}
+
+body > header > a img {
+  height: 60px;
+  width: auto;
+}
+
+body > header nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+body > header nav[aria-label="Navigasi utama"] {
+  margin-left: 24px;
+  margin-right: auto;
+}
+
+body > header nav[aria-label="Navigasi utama"] a {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: var(--radius-pil);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+body > header nav[aria-label="Navigasi utama"] a:hover {
+  background-color: var(--color-hover-light);
+  color: var(--color-secondary);
+}
+
+body > header nav[aria-label="Navigasi utama"] a[aria-current="page"] {
+  color: var(--color-secondary);
+  font-weight: 700;
+}
+
+body > header .search { flex-shrink: 0; }
+.search__input {
+  width: 260px;
+  height: 38px;
+  border: 0;
+  border-radius: var(--radius-pil);
+  background: var(--color-white);
+  padding: 0 22px;
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+.search__input::placeholder { color: #8A8A8A; }
+
+body > header nav[aria-label="Aksi pengguna"] a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pil);
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+body > header nav[aria-label="Aksi pengguna"] a img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+body > header nav[aria-label="Aksi pengguna"] a:hover,
+body > header nav[aria-label="Aksi pengguna"] a[aria-current="page"] {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+}
+
+.site-footer {
+  padding: 48px 48px 24px;
+  background: var(--color-primary);
+  color: var(--color-footer-text);
+  line-height: 1.5;
+}
+.site-footer__main,
+.site-footer__bottom {
+  display: grid;
+  grid-template-columns: 1.6fr repeat(4, 1fr);
+  gap: 28px;
+}
+
+.footer-brand > img { height: 70px; width: auto; margin-bottom: 12px; }
+.footer-brand__text { max-width: 240px; margin-bottom: 16px; }
+.footer-social { display: flex; gap: 8px; }
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+}
+.footer-social img { width: 30px; height: 30px; object-fit: contain; }
+
+.footer-col__title {
+  margin-bottom: 12px;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--color-secondary);
+}
+.footer-col__list { display: flex; flex-direction: column; gap: 8px; }
+.footer-col__list a { transition: all 0.2s ease; }
+.footer-col__list a:hover { color: var(--color-secondary); }
+
+.site-footer__bottom {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-line-light);
+}
+.site-footer__bottom > :first-child { grid-column: 1 / 4; font-size: 1rem; }
+.site-footer__bottom > :last-child { grid-column: 4 / 6; text-align: right; }
+
+/* ===== Isi Main: Pusat Bantuan ===== */
+.faq-card {
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 52px);
+  background-color: var(--color-white);
+  border: 1px solid #E6E3D3;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faq-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.faq-question {
+  font-family: var(--font-heading);
+  font-size: clamp(15px, 1.3vw, 17px);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.faq-answer {
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.15vw, 15px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.about-page {
+  box-sizing: border-box;
+  width: 100%;
+  flex: 1;
+  padding: 20px clamp(20px, 3vw, 40px) 72px;
+}
+
+.about-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.about-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.about-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  transition: color 0.2s ease;
+}
+
+.about-back img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.about-back:hover {
+  color: var(--color-primary);
+}
+
+.about-title {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 2vw, 26px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.about-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 300px;
+  padding: clamp(32px, 5vw, 56px) clamp(24px, 5vw, 64px);
+  background-color: var(--color-white);
+  border: 1px solid #E6E3D3;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.about-card__text {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.35vw, 18px);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--color-text);
+  text-align: justify;
+}
+
+@media (max-width: 1280px) {
+  .search__input { width: 240px; }
+}
+
+@media (max-width: 1024px) {
+  body > header .search { flex: 1 1 240px; }
+  .search__input { width: 100%; }
+}
+
+@media (max-width: 920px) {
+  body > header { justify-content: center; padding: 14px 20px; }
+  body > header nav[aria-label="Navigasi utama"] { margin: 0; }
+  .site-footer { padding: 36px 24px 20px; }
+  .site-footer__main { grid-template-columns: repeat(2, 1fr); }
+  .footer-brand,
+  .site-footer__bottom > * { grid-column: 1 / -1; }
+  .site-footer__bottom > :first-child,
+  .site-footer__bottom > :last-child { grid-column: 1 / -1; text-align: left; }
+}
+
+@media (max-width: 560px) {
+  body > header { position: static; }
+  .site-footer__main { grid-template-columns: 1fr; }
+}
+

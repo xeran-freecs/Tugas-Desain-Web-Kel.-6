@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Halaman Barang Favorit KaMaUNJ - Kantong Mahasiswa UNJ">
   <title>Favorit - KaMaUNJ</title>
-  <link rel="stylesheet" href="coba.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/favorit.css">
 </head>
 <body>
 
-  <!-- HEADER & NAVIGASI UTAMA -->
   <header>
     <a href="homepage.html" aria-label="Beranda KaMaUNJ">
       <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ - Kantong Mahasiswa UNJ">
@@ -19,8 +21,8 @@
       <ul>
         <li><a href="homepage.html">Beranda</a></li>
         <li><a href="jelajah.html">Jelajah</a></li>
-        <li><a href="favorit.html" aria-current="page">Favorit</a></li>
-        <li><a href="chat_tawaran.html">Chat & Tawaran</a></li>
+        <li><a href="#favorit" aria-current="page">Favorit</a></li>
+        <li><a href="chat-pembeli.html">Chat &amp; Tawaran</a></li>
       </ul>
     </nav>
 
@@ -45,13 +47,11 @@
     </nav>
   </header>
 
-  <!-- KONTEN UTAMA DAFTAR FAVORIT -->
   <main>
     <section aria-labelledby="judul-halaman-favorit">
       <h1 id="judul-halaman-favorit">Barang Favorit</h1>
 
       <ul>
-        <!-- KARTU 1: KABEL ROLL (TERSEDIA) -->
         <li>
           <article aria-labelledby="produk-kabel-roll">
             <figure>
@@ -62,18 +62,15 @@
                 <img src="img/icon/heart-red.png" alt="Ikon hati favorit">
               </button>
             </figure>
-
             <hgroup>
               <h2 id="produk-kabel-roll"><a href="detail_produk.html">Kabel Roll</a></h2>
               <p><strong>Tersedia</strong></p>
             </hgroup>
-
             <p><strong>Rp. 30.000</strong></p>
             <p>Penjual : Jimmy</p>
           </article>
         </li>
 
-        <!-- KARTU 2: TAS RAJUT (DIPESAN) -->
         <li>
           <article aria-labelledby="produk-tas-rajut">
             <figure>
@@ -84,18 +81,15 @@
                 <img src="img/icon/heart-red.png" alt="Ikon hati favorit">
               </button>
             </figure>
-
             <hgroup>
               <h2 id="produk-tas-rajut"><a href="detail_produk.html">Tas Rajut</a></h2>
               <p><strong>Dipesan</strong></p>
             </hgroup>
-
             <p><strong>Rp. 65.000</strong></p>
             <p>Penjual : Nisa</p>
           </article>
         </li>
 
-        <!-- KARTU 3: APAR (TERJUAL) -->
         <li>
           <article aria-labelledby="produk-apar">
             <figure>
@@ -106,34 +100,30 @@
                 <img src="img/icon/heart-red.png" alt="Ikon hati favorit">
               </button>
             </figure>
-
             <hgroup>
               <h2 id="produk-apar"><a href="detail_produk.html">Apar</a></h2>
               <p><strong>Terjual</strong></p>
             </hgroup>
-
             <p><strong>Rp. 219.000</strong></p>
             <p>Penjual : Raya</p>
           </article>
         </li>
       </ul>
 
-      <!-- TOMBOL AKSI HAPUS DARI FAVORIT -->
       <p>
         <button type="button">Hapus dari Favorit</button>
       </p>
     </section>
   </main>
 
-  <!-- FOOTER -->
   <footer>
     <section aria-label="Tentang KaMaUNJ">
       <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ">
       <p>Jual beli barang preloved antar mahasiswa UNJ.</p>
       <ul>
-        <li><a href="#" aria-label="Instagram KaMaUNJ"><img src="img/icon/instagram.png" alt="Instagram"></a></li>
-        <li><a href="#" aria-label="WhatsApp KaMaUNJ"><img src="img/icon/whatsapp.png" alt="WhatsApp"></a></li>
-        <li><a href="#" aria-label="Email KaMaUNJ"><img src="img/icon/email.png" alt="Email"></a></li>
+        <li><a href="https://www.instagram.com/b_erjamaah?jplx=MTRwdTI1ampkMHg2dg==" aria-label="Instagram KaMaUNJ"><img src="img/icon/instagram.png" alt="Instagram"></a></li>
+        <li><a href="https://www.instagram.com/b_erjamaah?jplx=MTRwdTI1ampkMHg2dg==" aria-label="WhatsApp KaMaUNJ"><img src="img/icon/whatsapp.png" alt="WhatsApp"></a></li>
+        <li><a href="https://www.instagram.com/b_erjamaah?jplx=MTRwdTI1ampkMHg2dg==" aria-label="Email KaMaUNJ"><img src="img/icon/email.png" alt="Email"></a></li>
       </ul>
     </section>
 
@@ -150,9 +140,9 @@
       <h3>Fitur</h3>
       <ul>
         <li><a href="jelajah.html">Jelajah barang</a></li>
-        <li><a href="chat_tawaran.html">Chat dan tawaran</a></li>
-        <li><a href="titik_cod.html">Titik COD kampus</a></li>
-        <li><a href="jual_produk.html">Jual barang</a></li>
+        <li><a href="chat-pembeli.html">Chat dan tawaran</a></li>
+        <li><a href="peta.html">Titik COD kampus</a></li>
+        <li><a href="jual_barang.html">Jual barang</a></li>
       </ul>
     </nav>
 

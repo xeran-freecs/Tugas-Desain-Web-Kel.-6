@@ -401,7 +401,8 @@ body > header nav[aria-label="Aksi pengguna"] a.aksi-notif img { width: 18px; he
 .offer__card--counter .offer__title { color: var(--color-white); }
 .offer__card--counter .offer__amount { margin-top: 6px; color: var(--color-secondary); }
 .offer__time { font-size: 13px; white-space: nowrap; }
-.offer__actions { align-self: flex-start; display: flex; flex-wrap: wrap; gap: 8px; padding: 0 7px; }
+.offer__aksi { align-self: stretch; text-align: left; }
+.offer__actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 7px; }
 .btn-sq { width: 100px; height: 38px; border: 0; border-radius: 8px; font-size: 18px; font-weight: 600; }
 .btn-sq--primary { background: var(--color-primary); color: var(--color-white); }
 .btn-sq--accent { width: 121px; background: var(--color-secondary); }

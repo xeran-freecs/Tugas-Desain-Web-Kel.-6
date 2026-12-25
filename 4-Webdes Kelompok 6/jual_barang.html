@@ -3,16 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tambah Lapak | KaMaUNJ</title>
+  <title>Tambah Lapak - KaMaUNJ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/jual_barang.css">
 </head>
 <body>
-  
+
   <header class="site-header">
-    <a href="homepage.html" class="brand" aria-label="KaMaUNJ - Beranda"><img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ"></a>
+    <a href="homepage.html" class="brand" aria-label="KaMaUNJ - Beranda">
+      <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ" width="165" height="54">
+    </a>
+
     <nav class="main-nav" aria-label="Navigasi utama">
       <ul class="main-nav__list">
         <li><a href="homepage.html" class="main-nav__link">Beranda</a></li>
@@ -21,1065 +24,153 @@
         <li><a href="chat-pembeli.html" class="main-nav__link">Chat &amp; Tawaran</a></li>
       </ul>
     </nav>
-    <section class="header-actions" aria-label="Aksi akun">
-      <a href="#notifikasi" class="header-actions__bell" aria-label="Notifikasi"><img src="img/icon/notif.png" alt="" width="16" height="16"></a>
-      <a href="jual_barang.html" class="btn btn--sell" aria-current="page"><img src="img/icon/tambah.png" alt="" width="16" height="16">Jual</a>
-      <a href="profil_depan.html" class="btn btn--profile"><img src="img/icon/profile.png" alt="" width="16" height="16">Profil Saya</a>
-    </section>
+
+    <nav aria-label="Aksi pengguna">
+      <ul>
+        <li><a href="#notifikasi" class="aksi-notif" aria-label="Notifikasi"><img src="img/icon/notif.png" alt="" width="16" height="16"></a></li>
+        <li><a href="jual_barang.html" class="aksi-jual" aria-current="page"><small class="aksi-jual__plus" aria-hidden="true">+</small>Jual</a></li>
+        <li><a href="profil_depan.html"><img src="img/icon/profile.png" alt="" width="16" height="16">Profil Saya</a></li>
+      </ul>
+    </nav>
   </header>
 
-    <main class="page-main">
-      <h1 class="page-title">Tambah Lapak</h1>
-
-      <form
-        class="listing-form"
-        action="#"
-        method="post"
-        enctype="multipart/form-data"
-      >
-        <!-- Kontrol State Kategori Pure CSS (:checked) -->
-        <input
-          type="radio"
-          name="kategori_barang"
-          id="kat-elektronik"
-          value="elektronik"
-          class="state-radio"
-          checked
-        />
-        <input
-          type="radio"
-          name="kategori_barang"
-          id="kat-pakaian"
-          value="pakaian"
-          class="state-radio"
-        />
-        <input
-          type="radio"
-          name="kategori_barang"
-          id="kat-buku"
-          value="buku"
-          class="state-radio"
-        />
-
-        <section class="form-column" aria-label="Pengisian Data Barang">
-          <!-- KARTU 1: KATEGORI BARANG -->
-          <section class="card" aria-labelledby="heading-kategori">
-            <h2 id="heading-kategori" class="card-title">1. Kategori barang</h2>
-            <fieldset class="pill-row">
-              <legend class="sr-only">Pilih kategori barang</legend>
-              <label for="kat-elektronik" class="category-pill"
-                >Elektronik</label
-              >
-              <label for="kat-pakaian" class="category-pill">Pakaian</label>
-              <label for="kat-buku" class="category-pill">Buku</label>
-            </fieldset>
-            <p class="helper-text">
-              Isian detail menyesuaikan kategori yang dipilih.
-            </p>
-          </section>
-
-          <!-- KARTU 2: UNGGAH FOTO / VIDEO -->
-          <section class="card" aria-labelledby="heading-unggah">
-            <h2 id="heading-unggah" class="card-title">
-              2. Unggah foto / video
-            </h2>
-            <label for="media-upload" class="upload-dropzone">
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="17 8 12 3 7 8" />
-                <line x1="12" y1="3" x2="12" y2="15" />
-              </svg>
-              <span>Unggah barang dan produk</span>
-              <input
-                type="file"
-                id="media-upload"
-                name="media_produk"
-                accept="image/*,video/*"
-                multiple
-                class="sr-only"
-              />
-            </label>
-          </section>
-
-          <!-- KARTU 3: DETAIL BARANG (DINAMIS SESUAI KATEGORI) -->
-          <section class="card" aria-labelledby="heading-detail">
-            <h2 id="heading-detail" class="card-title">3. Detail barang</h2>
-
-            <!-- ================= VARIAN 1: ELEKTRONIK ================= -->
-            <fieldset class="detail-panel panel-elektronik">
-              <legend class="sr-only">Detail barang kategori Elektronik</legend>
-
-              <p class="field-group">
-                <label for="el-nama" class="field-label">Nama barang</label>
-                <input
-                  type="text"
-                  id="el-nama"
-                  name="el_nama"
-                  class="field-control"
-                />
-              </p>
-
-              <fieldset class="field-grid cols-3">
-                <legend class="sr-only">Jenis, Merk, dan Lama Pemakaian</legend>
-                <p class="field-group">
-                  <label for="el-jenis" class="field-label">Jenis</label>
-                  <select
-                    id="el-jenis"
-                    name="el_jenis"
-                    class="field-control field-select"
-                  >
-                    <option value="" selected disabled></option>
-                    <option value="stop-kontak">Stop Kontak / Terminal</option>
-                    <option value="charger">Charger &amp; Adaptor</option>
-                    <option value="audio">Headset / Speaker</option>
-                    <option value="aksesoris-laptop">Aksesoris Laptop</option>
-                  </select>
-                </p>
-                <p class="field-group">
-                  <label for="el-merk" class="field-label">Merk</label>
-                  <select
-                    id="el-merk"
-                    name="el_merk"
-                    class="field-control field-select"
-                  >
-                    <option value="" selected disabled></option>
-                    <option value="uticon">Uticon</option>
-                    <option value="broco">Broco</option>
-                    <option value="xiaomi">Xiaomi</option>
-                    <option value="ugreen">Ugreen</option>
-                    <option value="lainnya">Lainnya</option>
-                  </select>
-                </p>
-                <p class="field-group">
-                  <label for="el-lama" class="field-label"
-                    >Lama pemakaian</label
-                  >
-                  <select
-                    id="el-lama"
-                    name="el_lama"
-                    class="field-control field-select"
-                  >
-                    <option value="" selected disabled></option>
-                    <option value="kurang-3-bulan">&lt; 3 bulan</option>
-                    <option value="3-6-bulan">3 - 6 bulan</option>
-                    <option value="6-12-bulan">6 - 12 bulan</option>
-                    <option value="lebih-1-tahun">&gt; 1 tahun</option>
-                  </select>
-                </p>
-              </fieldset>
-
-              <fieldset class="field-group">
-                <legend class="field-label">Jumlah lubang stop kontak</legend>
-                <p class="chip-row">
-                  <input
-                    type="radio"
-                    name="jumlah_lubang"
-                    id="lubang-1"
-                    value="1"
-                    class="chip-input"
-                  />
-                  <label for="lubang-1" class="chip-circle">1</label>
-
-                  <input
-                    type="radio"
-                    name="jumlah_lubang"
-                    id="lubang-2"
-                    value="2"
-                    class="chip-input"
-                  />
-                  <label for="lubang-2" class="chip-circle">2</label>
-
-                  <input
-                    type="radio"
-                    name="jumlah_lubang"
-                    id="lubang-3"
-                    value="3"
-                    class="chip-input"
-                  />
-                  <label for="lubang-3" class="chip-circle">3</label>
-
-                  <input
-                    type="radio"
-                    name="jumlah_lubang"
-                    id="lubang-4"
-                    value="4"
-                    class="chip-input"
-                    checked
-                  />
-                  <label for="lubang-4" class="chip-circle">4</label>
-
-                  <input
-                    type="radio"
-                    name="jumlah_lubang"
-                    id="lubang-5"
-                    value="5"
-                    class="chip-input"
-                  />
-                  <label for="lubang-5" class="chip-circle">5</label>
-
-                  <input
-                    type="radio"
-                    name="jumlah_lubang"
-                    id="lubang-6"
-                    value="6-plus"
-                    class="chip-input"
-                  />
-                  <label for="lubang-6" class="chip-pill">6 atau lebih</label>
-                </p>
-              </fieldset>
-
-              <fieldset class="field-grid cols-3">
-                <legend class="sr-only">Spesifikasi kabel dan steker</legend>
-                <p class="field-group">
-                  <label for="el-kabel" class="field-label"
-                    >Panjang kabel (meter)</label
-                  >
-                  <input
-                    type="text"
-                    id="el-kabel"
-                    name="el_kabel"
-                    class="field-control"
-                  />
-                </p>
-                <p class="field-group">
-                  <label for="el-daya" class="field-label"
-                    >Daya maksimal (opsional)</label
-                  >
-                  <input
-                    type="text"
-                    id="el-daya"
-                    name="el_daya"
-                    class="field-control"
-                  />
-                </p>
-                <p class="field-group">
-                  <label for="el-steker" class="field-label">Tipe steker</label>
-                  <select
-                    id="el-steker"
-                    name="el_steker"
-                    class="field-control field-select"
-                  >
-                    <option value="" selected disabled></option>
-                    <option value="eu-2-pin">Standar Indonesia (2 Pin)</option>
-                    <option value="uk-3-pin">Steker Kaki 3 (UK)</option>
-                    <option value="universal">Universal</option>
-                  </select>
-                </p>
-              </fieldset>
-
-              <fieldset class="field-group">
-                <legend class="field-label">Fitur</legend>
-                <p class="chip-row">
-                  <input
-                    type="checkbox"
-                    name="el_fitur"
-                    id="fitur-saklar"
-                    value="saklar-on-off"
-                    class="chip-input"
-                  />
-                  <label for="fitur-saklar" class="chip-pill"
-                    >Saklar on/off</label
-                  >
-
-                  <input
-                    type="checkbox"
-                    name="el_fitur"
-                    id="fitur-overload"
-                    value="overload"
-                    class="chip-input"
-                  />
-                  <label for="fitur-overload" class="chip-pill"
-                    >Pengaman overload/sekring</label
-                  >
-
-                  <input
-                    type="checkbox"
-                    name="el_fitur"
-                    id="fitur-saklar-ok"
-                    value="saklar-berfungsi"
-                    class="chip-input"
-                  />
-                  <label for="fitur-saklar-ok" class="chip-pill"
-                    >Saklar berfungsi</label
-                  >
-
-                  <input
-                    type="checkbox"
-                    name="el_fitur"
-                    id="fitur-gulung"
-                    value="kabel-digulung"
-                    class="chip-input"
-                  />
-                  <label for="fitur-gulung" class="chip-pill"
-                    >Kabel bisa digulung</label
-                  >
-                </p>
-              </fieldset>
-
-              <fieldset class="field-group">
-                <legend class="field-label">
-                  Kondisi fisik &amp; keamanan
-                </legend>
-                <p class="chip-row">
-                  <input
-                    type="checkbox"
-                    name="el_keamanan"
-                    id="aman-kabel"
-                    value="kabel-aman"
-                    class="chip-input"
-                  />
-                  <label for="aman-kabel" class="chip-pill"
-                    >Kabel tidak terkelupas</label
-                  >
-
-                  <input
-                    type="checkbox"
-                    name="el_keamanan"
-                    id="aman-lubang"
-                    value="lubang-berfungsi"
-                    class="chip-input"
-                  />
-                  <label for="aman-lubang" class="chip-pill"
-                    >Semua lubang berfungsi</label
-                  >
-                </p>
-              </fieldset>
-
-              <hr class="section-divider" />
-
-              <p class="field-group">
-                <label for="el-kondisi" class="field-label">Kondisi</label>
-                <select
-                  id="el-kondisi"
-                  name="el_kondisi"
-                  class="field-control field-select"
-                >
-                  <option value="bekas-baik" selected>Bekas - Baik</option>
-                  <option value="bekas-seperti-baru">
-                    Bekas - Seperti Baru
-                  </option>
-                  <option value="bekas-cukup">Bekas - Cukup</option>
-                </select>
-              </p>
-
-              <p class="field-group">
-                <label for="el-kekurangan" class="field-label"
-                  >Kekurangan</label
-                >
-                <textarea
-                  id="el-kekurangan"
-                  name="el_kekurangan"
-                  rows="3"
-                  class="field-control field-textarea"
-                ></textarea>
-              </p>
-
-              <fieldset class="field-grid cols-price">
-                <legend class="sr-only">Harga dan opsi negosiasi</legend>
-                <p class="field-group">
-                  <label for="el-harga" class="field-label">Harga (Rp)</label>
-                  <input
-                    type="number"
-                    id="el-harga"
-                    name="el_harga"
-                    class="field-control"
-                  />
-                </p>
-                <p class="field-group">
-                  <label for="el-nego" class="field-label">Label nego</label>
-                  <select
-                    id="el-nego"
-                    name="el_nego"
-                    class="field-control field-select"
-                  >
-                    <option value="bisa-nego" selected>Bisa nego</option>
-                    <option value="harga-pas">Harga pas</option>
-                  </select>
-                </p>
-              </fieldset>
-
-              <p class="field-group">
-                <label for="el-harga-min" class="field-label"
-                  >Harga minimal (Privat)</label
-                >
-                <input
-                  type="text"
-                  id="el-harga-min"
-                  name="el_harga_min"
-                  placeholder="misal. 50000"
-                  class="field-control"
-                />
-              </p>
-            </fieldset>
-
-            <!-- ================= VARIAN 2: PAKAIAN ================= -->
-            <fieldset class="detail-panel panel-pakaian">
-              <legend class="sr-only">Detail barang kategori Pakaian</legend>
-
-              <p class="field-group">
-                <label for="pk-nama" class="field-label">Nama barang</label>
-                <input
-                  type="text"
-                  id="pk-nama"
-                  name="pk_nama"
-                  class="field-control"
-                />
-              </p>
-
-              <fieldset class="field-grid cols-3">
-                <legend class="sr-only">
-                  Jenis, Merk, dan Peruntukan Pakaian
-                </legend>
-                <p class="field-group">
-                  <label for="pk-jenis" class="field-label">Jenis</label>
-                  <select
-                    id="pk-jenis"
-                    name="pk_jenis"
-                    class="field-control field-select"
-                  >
-                    <option value="" selected disabled></option>
-                    <option value="kemeja">Kemeja</option>
-                    <option value="kaos">Kaos</option>
-                    <option value="jaket-hoodie">Jaket / Hoodie</option>
-                    <option value="celana-rok">Celana / Rok</option>
-                    <option value="almamater-pdh">Almamater / PDH</option>
-                  </select>
-                </p>
-                <p class="field-group">
-                  <label for="pk-merk" class="field-label">Merk</label>
-                  <select
-                    id="pk-merk"
-                    name="pk_merk"
-                    class="field-control field-select"
-                  >
-                    <option value="" selected disabled></option>
-                    <option value="uniqlo">Uniqlo</option>
-                    <option value="hm">H&amp;M</option>
-                    <option value="erigo">Erigo</option>
-                    <option value="lokal">Brand Lokal / Tanpa Merk</option>
-                  </select>
-                </p>
-                <p class="field-group">
-                  <label for="pk-untuk" class="field-label">Untuk</label>
-                  <select
-                    id="pk-untuk"
-                    name="pk_untuk"
-                    class="field-control field-select"
-                  >
-                    <option value="" selected disabled></option>
-                    <option value="pria">Pria</option>
-                    <option value="wanita">Wanita</option>
-                    <option value="unisex">Unisex</option>
-                  </select>
-                </p>
-              </fieldset>
-
-              <fieldset class="field-group">
-                <legend class="field-label">Ukuran</legend>
-                <p class="chip-row">
-                  <input
-                    type="radio"
-                    name="ukuran_pakaian"
-                    id="uk-xs"
-                    value="XS"
-                    class="chip-input"
-                  />
-                  <label for="uk-xs" class="chip-circle">XS</label>
-
-                  <input
-                    type="radio"
-                    name="ukuran_pakaian"
-                    id="uk-s"
-                    value="S"
-                    class="chip-input"
-                  />
-                  <label for="uk-s" class="chip-circle">S</label>
-
-                  <input
-                    type="radio"
-                    name="ukuran_pakaian"
-                    id="uk-m"
-                    value="M"
-                    class="chip-input"
-                  />
-                  <label for="uk-m" class="chip-circle">M</label>
-
-                  <input
-                    type="radio"
-                    name="ukuran_pakaian"
-                    id="uk-l"
-                    value="L"
-                    class="chip-input"
-                    checked
-                  />
-                  <label for="uk-l" class="chip-circle">L</label>
-
-                  <input
-                    type="radio"
-                    name="ukuran_pakaian"
-                    id="uk-xl"
-                    value="XL"
-                    class="chip-input"
-                  />
-                  <label for="uk-xl" class="chip-circle">XL</label>
-
-                  <input
-                    type="radio"
-                    name="ukuran_pakaian"
-                    id="uk-xxl"
-                    value="XXL"
-                    class="chip-input"
-                  />
-                  <label for="uk-xxl" class="chip-circle">XXL</label>
-
-                  <input
-                    type="radio"
-                    name="ukuran_pakaian"
-                    id="uk-all"
-                    value="All size"
-                    class="chip-input"
-                  />
-                  <label for="uk-all" class="chip-pill">All size</label>
-                </p>
-              </fieldset>
-
-              <fieldset class="field-grid cols-3">
-                <legend class="sr-only">Dimensi dan bahan pakaian</legend>
-                <p class="field-group">
-                  <label for="pk-ld" class="field-label"
-                    >Lingkar dada (cm)</label
-                  >
-                  <input
-                    type="number"
-                    id="pk-ld"
-                    name="pk_ld"
-                    class="field-control"
-                  />
-                </p>
-                <p class="field-group">
-                  <label for="pk-panjang" class="field-label"
-                    >Panjang (cm)</label
-                  >
-                  <input
-                    type="number"
-                    id="pk-panjang"
-                    name="pk_panjang"
-                    class="field-control"
-                  />
-                </p>
-                <p class="field-group">
-                  <label for="pk-bahan" class="field-label">Bahan</label>
-                  <input
-                    type="text"
-                    id="pk-bahan"
-                    name="pk_bahan"
-                    class="field-control"
-                  />
-                </p>
-              </fieldset>
-
-              <p class="field-group">
-                <label for="pk-warna" class="field-label">Warna</label>
-                <input
-                  type="text"
-                  id="pk-warna"
-                  name="pk_warna"
-                  class="field-control"
-                />
-              </p>
-
-              <hr class="section-divider" />
-
-              <p class="field-group">
-                <label for="pk-kondisi" class="field-label">Kondisi</label>
-                <select
-                  id="pk-kondisi"
-                  name="pk_kondisi"
-                  class="field-control field-select"
-                >
-                  <option value="bekas-baik" selected>Bekas - Baik</option>
-                  <option value="bekas-seperti-baru">
-                    Bekas - Seperti Baru
-                  </option>
-                  <option value="bekas-cukup">Bekas - Cukup</option>
-                </select>
-              </p>
-
-              <p class="field-group">
-                <label for="pk-kekurangan" class="field-label"
-                  >Kekurangan</label
-                >
-                <textarea
-                  id="pk-kekurangan"
-                  name="pk_kekurangan"
-                  rows="3"
-                  class="field-control field-textarea"
-                ></textarea>
-              </p>
-
-              <fieldset class="field-grid cols-price">
-                <legend class="sr-only">Harga dan opsi negosiasi</legend>
-                <p class="field-group">
-                  <label for="pk-harga" class="field-label">Harga (Rp)</label>
-                  <input
-                    type="number"
-                    id="pk-harga"
-                    name="pk_harga"
-                    class="field-control"
-                  />
-                </p>
-                <p class="field-group">
-                  <label for="pk-nego" class="field-label">Label nego</label>
-                  <select
-                    id="pk-nego"
-                    name="pk_nego"
-                    class="field-control field-select"
-                  >
-                    <option value="bisa-nego" selected>Bisa nego</option>
-                    <option value="harga-pas">Harga pas</option>
-                  </select>
-                </p>
-              </fieldset>
-
-              <p class="field-group">
-                <label for="pk-harga-min" class="field-label"
-                  >Harga minimal (Privat)</label
-                >
-                <input
-                  type="text"
-                  id="pk-harga-min"
-                  name="pk_harga_min"
-                  placeholder="misal. 50000"
-                  class="field-control"
-                />
-              </p>
-            </fieldset>
-
-            <!-- ================= VARIAN 3: BUKU ================= -->
-            <fieldset class="detail-panel panel-buku">
-              <legend class="sr-only">Detail barang kategori Buku</legend>
-
-              <p class="field-group">
-                <label for="bk-nama" class="field-label">Nama barang</label>
-                <input
-                  type="text"
-                  id="bk-nama"
-                  name="bk_nama"
-                  class="field-control"
-                />
-              </p>
-
-              <fieldset class="field-grid cols-3">
-                <legend class="sr-only">
-                  Kategori, Penulis, dan Tahun Terbit Buku
-                </legend>
-                <p class="field-group">
-                  <label for="bk-jenis" class="field-label">Jenis buku</label>
-                  <select
-                    id="bk-jenis"
-                    name="bk_jenis"
-                    class="field-control field-select"
-                  >
-                    <option value="" selected disabled></option>
-                    <option value="buku-kuliah">Buku Kuliah / Referensi</option>
-                    <option value="modul-diktat">
-                      Modul / Diktat Praktikum
-                    </option>
-                    <option value="novel-sastra">Novel / Sastra</option>
-                    <option value="persiapan-tes">Buku Persiapan Tes</option>
-                  </select>
-                </p>
-                <p class="field-group">
-                  <label for="bk-penulis" class="field-label"
-                    >Penulis / Penerbit</label
-                  >
-                  <input
-                    type="text"
-                    id="bk-penulis"
-                    name="bk_penulis"
-                    class="field-control"
-                  />
-                </p>
-                <p class="field-group">
-                  <label for="bk-tahun" class="field-label">Tahun terbit</label>
-                  <input
-                    type="number"
-                    id="bk-tahun"
-                    name="bk_tahun"
-                    class="field-control"
-                  />
-                </p>
-              </fieldset>
-
-              <fieldset class="field-group">
-                <legend class="field-label">Jenis sampul</legend>
-                <p class="chip-row">
-                  <input
-                    type="radio"
-                    name="sampul_buku"
-                    id="sampul-soft"
-                    value="Softcover"
-                    class="chip-input"
-                    checked
-                  />
-                  <label for="sampul-soft" class="chip-pill">Softcover</label>
-
-                  <input
-                    type="radio"
-                    name="sampul_buku"
-                    id="sampul-hard"
-                    value="Hardcover"
-                    class="chip-input"
-                  />
-                  <label for="sampul-hard" class="chip-pill">Hardcover</label>
-
-                  <input
-                    type="radio"
-                    name="sampul_buku"
-                    id="sampul-jilid"
-                    value="Jilid Spiral"
-                    class="chip-input"
-                  />
-                  <label for="sampul-jilid" class="chip-pill"
-                    >Jilid Spiral / Diktat</label
-                  >
-                </p>
-              </fieldset>
-
-              <fieldset class="field-group">
-                <legend class="field-label">Kondisi fisik buku</legend>
-                <p class="chip-row">
-                  <input
-                    type="checkbox"
-                    name="bk_fisik"
-                    id="bk-lengkap"
-                    value="halaman-lengkap"
-                    class="chip-input"
-                  />
-                  <label for="bk-lengkap" class="chip-pill"
-                    >Halaman lengkap</label
-                  >
-
-                  <input
-                    type="checkbox"
-                    name="bk_fisik"
-                    id="bk-coretan"
-                    value="bebas-coretan"
-                    class="chip-input"
-                  />
-                  <label for="bk-coretan" class="chip-pill"
-                    >Bebas coretan / stabilo</label
-                  >
-
-                  <input
-                    type="checkbox"
-                    name="bk_fisik"
-                    id="bk-original"
-                    value="original"
-                    class="chip-input"
-                  />
-                  <label for="bk-original" class="chip-pill"
-                    >Cetakan original</label
-                  >
-                </p>
-              </fieldset>
-
-              <hr class="section-divider" />
-
-              <p class="field-group">
-                <label for="bk-kondisi" class="field-label">Kondisi</label>
-                <select
-                  id="bk-kondisi"
-                  name="bk_kondisi"
-                  class="field-control field-select"
-                >
-                  <option value="bekas-baik" selected>Bekas - Baik</option>
-                  <option value="bekas-seperti-baru">
-                    Bekas - Seperti Baru
-                  </option>
-                  <option value="bekas-cukup">Bekas - Cukup</option>
-                </select>
-              </p>
-
-              <p class="field-group">
-                <label for="bk-kekurangan" class="field-label"
-                  >Kekurangan</label
-                >
-                <textarea
-                  id="bk-kekurangan"
-                  name="bk_kekurangan"
-                  rows="3"
-                  class="field-control field-textarea"
-                ></textarea>
-              </p>
-
-              <fieldset class="field-grid cols-price">
-                <legend class="sr-only">Harga dan opsi negosiasi</legend>
-                <p class="field-group">
-                  <label for="bk-harga" class="field-label">Harga (Rp)</label>
-                  <input
-                    type="number"
-                    id="bk-harga"
-                    name="bk_harga"
-                    class="field-control"
-                  />
-                </p>
-                <p class="field-group">
-                  <label for="bk-nego" class="field-label">Label nego</label>
-                  <select
-                    id="bk-nego"
-                    name="bk_nego"
-                    class="field-control field-select"
-                  >
-                    <option value="bisa-nego" selected>Bisa nego</option>
-                    <option value="harga-pas">Harga pas</option>
-                  </select>
-                </p>
-              </fieldset>
-
-              <p class="field-group">
-                <label for="bk-harga-min" class="field-label"
-                  >Harga minimal (Privat)</label
-                >
-                <input
-                  type="text"
-                  id="bk-harga-min"
-                  name="bk_harga_min"
-                  placeholder="misal. 50000"
-                  class="field-control"
-                />
-              </p>
-            </fieldset>
-          </section>
-
-          <!-- KARTU 4: OPSI TRANSAKSI & TITIK COD -->
-          <section class="card" aria-labelledby="heading-transaksi">
-            <h2 id="heading-transaksi" class="card-title">
-              4. Opsi transaksi &amp; titik COD
-            </h2>
-
-            <p class="field-group">
-              <label for="metode-serah" class="field-label"
-                >Metode serah terima</label
-              >
-              <select
-                id="metode-serah"
-                name="metode_serah"
-                class="field-control field-select"
-              >
-                <option value="cod-kampus" selected>COD di kampus</option>
-                <option value="antar-kos">Antar sekitar kampus / kos</option>
-                <option value="ekspedisi">Kirim ekspedisi</option>
-              </select>
-            </p>
-
-            <p class="field-group">
-              <label for="titik-cod" class="field-label">Titik COD</label>
-              <select
-                id="titik-cod"
-                name="titik_cod"
-                class="field-control field-select"
-              >
-                <option value="perpustakaan-unj" selected>
-                  Perpustakaan UNJ
-                </option>
-                <option value="gedung-dewi-sartika">
-                  Lobby Gedung Dewi Sartika
-                </option>
-                <option value="kantin-blok-m">Kantin Blok M UNJ</option>
-                <option value="gerbang-utama">
-                  Gerbang Utama Kampus A UNJ
-                </option>
-              </select>
-            </p>
-          </section>
-        </section>
-
-        <!-- KOLOM KANAN: PRATINJAU & PUBLIKASI -->
-        <aside class="preview-column" aria-label="Pratinjau dan Publikasi">
-          <section
-            class="card preview-card"
-            aria-labelledby="heading-pratinjau"
-          >
-            <h2 id="heading-pratinjau" class="card-title">
-              5. Pratinjau &amp; publikasi
-            </h2>
-
-            <figure class="preview-media" aria-label="Pratinjau foto produk">
-              <figcaption class="sr-only">
-                Belum ada foto produk yang diunggah
-              </figcaption>
-            </figure>
-
-            <h3 class="preview-item-title">Nama barang</h3>
-            <p class="preview-item-meta">Rp 0 | COD di kampus</p>
-
-            <button type="submit" class="btn-publish">Publikasi listing</button>
-          </section>
-        </aside>
-      </form>
-    </main>
-
-    <footer class="site-footer">
-      <section class="footer-grid" aria-label="Informasi dan Tautan KaMaUNJ">
-        <article class="footer-brand">
-          <svg
-            width="92"
-            height="32"
-            viewBox="0 0 92 32"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            role="img"
-            aria-label="Logo KaMaUNJ"
-          >
-            <text
-              x="0"
-              y="21"
-              fill="#FEDC00"
-              font-family="Poppins, sans-serif"
-              font-weight="800"
-              font-size="20"
-              letter-spacing="-0.5"
-            >
-              KaMa
-            </text>
-            <rect x="59" y="13" width="31" height="15" rx="4" fill="#FEDC00" />
-            <text
-              x="63"
-              y="24"
-              fill="#1D562F"
-              font-family="Poppins, sans-serif"
-              font-weight="800"
-              font-size="10.5"
-            >
-              UNJ
-            </text>
-          </svg>
-          <p class="footer-tagline">
-            Jual beli barang preloved antar mahasiswa UNJ.
-          </p>
-          <ul class="social-list">
-            <li>
-              <a href="#" class="social-badge" aria-label="Instagram KaMaUNJ">
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                </svg>
-              </a>
-            </li>
-            <li>
-              <a
-                href="#"
-                class="social-badge"
-                aria-label="Komunitas Kampus KaMaUNJ"
-              >
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <line x1="2" y1="12" x2="22" y2="12" />
-                  <path
-                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
-                  />
-                </svg>
-              </a>
-            </li>
-            <li>
-              <a href="#" class="social-badge" aria-label="Email KaMaUNJ">
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-                  />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg>
-              </a>
-            </li>
-          </ul>
+  <main class="jual">
+    <h1 class="jual__judul">Tambah Lapak</h1>
+    <form class="lapak" action="#">
+      <section class="lapak__kolom">
+        <article class="kartu">
+          <h2>1. Kategori barang</h2>
+        <ul class="pilihan pilihan--kategori">
+          <li><input type="radio" id="kategori-1" name="kategori" value="Elektronik" class="visually-hidden" checked><label for="kategori-1">Elektronik</label></li>
+          <li><input type="radio" id="kategori-2" name="kategori" value="Pakaian" class="visually-hidden"><label for="kategori-2">Pakaian</label></li>
+          <li><input type="radio" id="kategori-3" name="kategori" value="Buku" class="visually-hidden"><label for="kategori-3">Buku</label></li>
+        </ul>
+          <p class="catatan">Isian detail menyesuaikan kategori yang dipilih</p>
         </article>
 
-        <nav class="footer-col" aria-label="Perusahaan">
-          <h2 class="footer-heading">Perusahaan</h2>
-          <ul class="footer-links">
-            <li><a href="#">Tentang</a></li>
-            <li><a href="#">Tim pengembang</a></li>
-            <li><a href="#">Kontak</a></li>
-          </ul>
-        </nav>
+        <article class="kartu">
+          <h2>2. Unggah foto / video</h2>
+          <input type="file" id="media" name="media" class="visually-hidden" accept="image/*,video/*" multiple>
+          <label for="media" class="unggah">Unggah foto / video produk</label>
+        </article>
 
-        <nav class="footer-col" aria-label="Fitur">
-          <h2 class="footer-heading">Fitur</h2>
-          <ul class="footer-links">
-            <li><a href="#">Jelajah barang</a></li>
-            <li><a href="#">Chat dan tawaran</a></li>
-            <li><a href="#">Titik COD kampus</a></li>
-            <li><a href="jual-barang.html">Jual barang</a></li>
-          </ul>
-        </nav>
+        <article class="kartu">
+          <h2>3. Detail barang</h2>
+          <p class="isian"><label for="nama">Nama barang</label><input type="text" id="nama" name="nama"></p>
+          <section class="baris baris--tiga">
+            <p class="isian"><label for="jenis">Jenis</label><select id="jenis" name="jenis"><option></option><option>Stop kontak</option><option>Charger</option><option>Lainnya</option></select></p>
+            <p class="isian"><label for="merk">Merk</label><input type="text" id="merk" name="merk"></p>
+            <p class="isian"><label for="lama">Lama pemakaian</label><select id="lama" name="lama"><option></option><option>Kurang dari 6 bulan</option><option>6–12 bulan</option><option>Lebih dari 1 tahun</option></select></p>
+          </section>
+          <h3>Jumlah lubang stop kontak</h3>
+        <ul class="pilihan pilihan--angka">
+          <li><input type="radio" id="lubang-1" name="lubang" value="1" class="visually-hidden"><label for="lubang-1">1</label></li>
+          <li><input type="radio" id="lubang-2" name="lubang" value="2" class="visually-hidden"><label for="lubang-2">2</label></li>
+          <li><input type="radio" id="lubang-3" name="lubang" value="3" class="visually-hidden"><label for="lubang-3">3</label></li>
+          <li><input type="radio" id="lubang-4" name="lubang" value="4" class="visually-hidden" checked><label for="lubang-4">4</label></li>
+          <li><input type="radio" id="lubang-5" name="lubang" value="5" class="visually-hidden"><label for="lubang-5">5</label></li>
+          <li><input type="radio" id="lubang-6" name="lubang" value="6 atau lebih" class="visually-hidden"><label for="lubang-6">6 atau lebih</label></li>
+        </ul>
+          <section class="baris baris--kabel">
+            <p class="isian"><label for="panjang">Panjang kabel (meter)</label><input type="text" id="panjang" name="panjang"></p>
+            <p class="isian"><label for="daya">Daya maksimal (opsional)</label><input type="text" id="daya" name="daya"></p>
+            <p class="isian"><label for="steker">Tipe steker</label><input type="text" id="steker" name="steker"></p>
+          </section>
+          <h3>Fitur</h3>
+        <ul class="pilihan pilihan--besar">
+          <li><input type="checkbox" id="fitur-1" name="fitur" value="Saklar on/off" class="visually-hidden"><label for="fitur-1">Saklar on/off</label></li>
+          <li><input type="checkbox" id="fitur-2" name="fitur" value="Pengaman overload/sekring" class="visually-hidden"><label for="fitur-2">Pengaman overload/sekring</label></li>
+          <li><input type="checkbox" id="fitur-3" name="fitur" value="Saklar berfungsi" class="visually-hidden"><label for="fitur-3">Saklar berfungsi</label></li>
+          <li><input type="checkbox" id="fitur-4" name="fitur" value="Kabel bisa digulung" class="visually-hidden"><label for="fitur-4">Kabel bisa digulung</label></li>
+        </ul>
+          <h3>Kondisi fisik &amp; keamanan</h3>
+        <ul class="pilihan pilihan--besar pilihan--fisik">
+          <li><input type="checkbox" id="fisik-1" name="fisik" value="Kabel tidak terkelupas" class="visually-hidden"><label for="fisik-1">Kabel tidak terkelupas</label></li>
+          <li><input type="checkbox" id="fisik-2" name="fisik" value="Semua lubang berfungsi" class="visually-hidden"><label for="fisik-2">Semua lubang berfungsi</label></li>
+        </ul>
+          <p class="isian"><label for="kondisi">Kondisi</label><select id="kondisi" name="kondisi"><option>Bekas - Baik</option><option>Bekas - Seperti baru</option><option>Bekas - Cukup</option><option>Baru</option></select></p>
+          <p class="isian"><label for="kurang">Kekurangan</label><textarea id="kurang" name="kurang" rows="4"></textarea></p>
+          <section class="baris baris--dua">
+            <p class="isian"><label for="harga">Harga (Rp)</label><input type="text" id="harga" name="harga" inputmode="numeric"></p>
+            <p class="isian"><label for="nego">Label nego</label><select id="nego" name="nego"><option>Bisa nego</option><option>Harga pas</option></select></p>
+          </section>
+          <p class="isian"><label for="minimal">Harga minimal (Privat)</label><input type="text" id="minimal" name="minimal" inputmode="numeric" placeholder="misal. 50000"></p>
+        </article>
 
-        <nav class="footer-col" aria-label="Bantuan">
-          <h2 class="footer-heading">Bantuan</h2>
-          <ul class="footer-links">
-            <li><a href="#">Pusat bantuan</a></li>
-            <li><a href="#">Cara COD aman</a></li>
-            <li><a href="#">Panduan jual beli</a></li>
-            <li><a href="#">Lapor masalah</a></li>
-          </ul>
-        </nav>
-
-        <nav class="footer-col" aria-label="Kebijakan">
-          <h2 class="footer-heading">Kebijakan</h2>
-          <ul class="footer-links">
-            <li><a href="#">Kebijakan privasi</a></li>
-            <li><a href="#">Syarat dan ketentuan</a></li>
-            <li><a href="#">Verifikasi KTM</a></li>
-            <li><a href="#">Komunitas</a></li>
-          </ul>
-        </nav>
+        <article class="kartu">
+          <h2>4. Opsi transaksi &amp; titik COD</h2>
+          <p class="isian"><label for="metode">Metode serah terima</label><select id="metode" name="metode"><option>COD di kampus</option></select></p>
+          <p class="isian"><label for="titik">Titik COD</label><select id="titik" name="titik"><option>Perpustakaan UNJ</option><option>Kantin biru</option></select></p>
+        </article>
       </section>
 
-      <section class="footer-bottom" aria-label="Hak Cipta">
-        <p>2026 KaMaUNJ, Universitas Negeri Jakarta</p>
-        <p>Bahasa Indonesia</p>
+      <section class="kartu pratinjau">
+        <h2>5. Pratinjau &amp; publikasi</h2>
+        <p class="pratinjau__foto" aria-hidden="true"></p>
+        <h3>Nama barang</h3>
+        <p class="pratinjau__info">Rp 0 | COD di kampus</p>
+        <button type="submit" class="btn pratinjau__tombol">Publikasi listing</button>
       </section>
-    </footer>
-  </body>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <section class="site-footer__main">
+      <article class="footer-brand">
+        <img src="img/logo/logo_kecil.png" alt="Logo KaMaUNJ" width="132" height="60">
+        <p class="footer-brand__text">Jual beli barang preloved antar mahasiswa UNJ.</p>
+        <ul class="footer-social">
+          <li><a href="https://www.instagram.com/b_erjamaah?jplx=MTRwdTI1ampkMHg2dg==" aria-label="Instagram"><img src="img/icon/instagram.png" alt="" width="40" height="40"></a></li>
+          <li><a href="https://www.instagram.com/b_erjamaah?jplx=MTRwdTI1ampkMHg2dg==" aria-label="WhatsApp"><img src="img/icon/whatsapp.png" alt="" width="44" height="44"></a></li>
+          <li><a href="https://www.instagram.com/b_erjamaah?jplx=MTRwdTI1ampkMHg2dg==" aria-label="Email"><img src="img/icon/email.png" alt="" width="44" height="32"></a></li>
+        </ul>
+      </article>
+
+      <nav class="footer-col footer-col--company" aria-labelledby="f-perusahaan">
+        <h2 id="f-perusahaan" class="footer-col__title">Perusahaan</h2>
+        <ul class="footer-col__list">
+          <li><a href="tentang.html">Tentang</a></li>
+          <li><a href="#tim">Tim pengembang</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col footer-col--feature" aria-labelledby="f-fitur">
+        <h2 id="f-fitur" class="footer-col__title">Fitur</h2>
+        <ul class="footer-col__list">
+          <li><a href="jelajah.html">Jelajah barang</a></li>
+          <li><a href="chat-pembeli.html">Chat dan tawaran</a></li>
+          <li><a href="peta.html">Titik COD kampus</a></li>
+          <li><a href="jual_barang.html">Jual barang</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="f-bantuan">
+        <h2 id="f-bantuan" class="footer-col__title">Bantuan</h2>
+        <ul class="footer-col__list">
+          <li><a href="pusat-bantuan.html">Pusat bantuan</a></li>
+          <li><a href="#cod-aman">Cara COD aman</a></li>
+          <li><a href="#panduan">Panduan jual beli</a></li>
+          <li><a href="#lapor">Lapor masalah</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-labelledby="f-kebijakan">
+        <h2 id="f-kebijakan" class="footer-col__title">Kebijakan</h2>
+        <ul class="footer-col__list">
+          <li><a href="kebijakan-privasi.html">Kebijakan privasi</a></li>
+          <li><a href="#syarat">Syarat dan ketentuan</a></li>
+          <li><a href="#ktm">Verifikasi KTM</a></li>
+          <li><a href="#komunitas">Komunitas</a></li>
+        </ul>
+      </nav>
+    </section>
+
+    <section class="site-footer__bottom">
+      <small>2026 KaMaUNJ. Universitas Negeri Jakarta</small>
+      <p class="site-footer__lang">Bahasa Indonesia</p>
+    </section>
+  </footer>
+
+</body>
 </html>
